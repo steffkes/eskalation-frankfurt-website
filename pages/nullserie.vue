@@ -54,9 +54,9 @@ const zuletzt = computed(() => {
 
 // status: "abgelaufen" (grau) · "aktiv" (gold) · ohne = kommt noch (normal)
 const gebuehren = [
-  { preis: "45 €", label: "Volllast", text: "ab 01.01.*" },
-  { preis: "40 €", label: "Normalbetrieb", text: "bis 31.12.*" },
-  { preis: "35 €", label: "Anlauf", text: "bis 13.12.*" },
+  { preis: "50 €", label: "Volllast", text: "ab 01.01.*" },
+  { preis: "45 €", label: "Normalbetrieb", text: "bis 31.12.*" },
+  { preis: "40 €", label: "Anlauf", text: "bis 13.12.*" },
 ];
 </script>
 
@@ -300,7 +300,7 @@ const gebuehren = [
         <p class="kaltstart-kopf">
           <span class="fakt-label">Nur jetzt</span>
           <span class="kaltstart-titel">Kaltstart</span>
-          <span class="kaltstart-preis">30 €</span>
+          <span class="kaltstart-preis">35 €</span>
         </p>
 
         <div class="content">
@@ -322,18 +322,18 @@ const gebuehren = [
               oben.
             </li>
             <li>
-              Kann der Wettkampf nicht stattfinden, bekommst du die 30&nbsp;€
-              komplett zurück. Persönliche Gründe sind nicht abgedeckt. Dafür
+              Kann der Wettkampf nicht stattfinden, bekommst du deinen
+              Kaltstart komplett zurück. Persönliche Gründe sind nicht abgedeckt. Dafür
               kannst du den Code auch 2028 einlösen.
             </li>
           </ul>
         </div>
 
         <a
-          href="https://buy.stripe.com/3cIeVc8pgeGR7la9M78ww00"
+          href="https://buy.stripe.com/14A5kC9tk56h8pecYj8ww01"
           class="button is-medium is-fullwidth cta mt-4"
         >
-          Kaltstart sichern · 30&nbsp;€
+          Kaltstart sichern · 35&nbsp;€
         </a>
         <p class="kaltstart-fuss is-size-7 has-text-grey mt-2">
           <template v-if="kaltstart?.count">
