@@ -120,6 +120,17 @@ useHead({
 
       <slot />
 
+      <footer class="section py-0">
+        <div class="container is-max-desktop">
+          <div class="content">
+            <h2>Die Partner</h2>
+            <p>Vielen Dank für eure sportliche Unterstützung!</p>
+
+            <PartnerGrid class="mt-2" />
+          </div>
+        </div>
+      </footer>
+
       <CompetitionsFooter
         :event="event"
         imprint="/impressum"
