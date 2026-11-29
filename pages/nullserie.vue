@@ -63,35 +63,40 @@ const gebuehren = [
 <template>
   <section class="section">
     <div class="container is-max-desktop">
-      <div class="content">
-        <p class="is-size-4 has-text-weight-bold mb-3">
-          Die Nullserie.
-        </p>
+      <div class="columns is-desktop intro-reel">
+        <div class="column content">
+          <p class="is-size-4 has-text-weight-bold mb-3">Die Nullserie.</p>
 
-        <p class="is-size-5">
-          In der Industrie heißen so die ersten Stücke vom Band, bevor in Serie
-          gefertigt wird. Echt, aber noch nicht fertig.
-        </p>
+          <p class="is-size-5">
+            In der Industrie heißen so die ersten Stücke vom Band, bevor in
+            Serie gefertigt wird. Echt, aber noch nicht fertig.
+          </p>
 
-        <p class="is-size-5 has-text-weight-bold">
-          Echte Zeit. Echte Wertung. Echte Sieger.<br />
-          Und eine Treppe, die nicht auf dich wartet.
-        </p>
-        <p>
-          Die Nullserie ist ein echter Wettkampf, in Größe und Ablauf so, wie er
-          später sein soll. Aber sie ist die erste ihrer Art.
-        </p>
-        <p>
-          <strong>Rechne mit Ruckeln.</strong> Startzeiten verschieben sich.
-          Regeln werden vor Ort nachjustiert. Nicht jeder Ablauf sitzt beim
-          ersten Mal.
-        </p>
+          <p class="is-size-5 has-text-weight-bold">
+            Echte Zeit. Echte Wertung. Echte Sieger.<br />
+            Und eine Treppe, die nicht auf dich wartet.
+          </p>
 
-        <p>
-          Genau dafür ist sie da: Die Kinderkrankheiten sollen jetzt auffallen
-          – nicht erst im Regelbetrieb. Was wir hier lernen, legt Startabstände,
-          Abläufe und Cut-offs für die Serie fest.
-        </p>
+          <p>
+            Die Nullserie ist ein echter Wettkampf, in Größe und Ablauf so, wie
+            er später sein soll. Aber sie ist die erste ihrer Art.
+          </p>
+          <p>
+            <strong>Rechne mit Ruckeln.</strong> Startzeiten verschieben sich.
+            Regeln werden vor Ort nachjustiert. Nicht jeder Ablauf sitzt beim
+            ersten Mal.
+          </p>
+
+          <p>
+            Genau dafür ist sie da: Die Kinderkrankheiten sollen jetzt auffallen
+            – nicht erst im Regelbetrieb. Was wir hier lernen, legt
+            Startabstände, Abläufe und Cut-offs für die Serie fest.
+          </p>
+        </div>
+
+        <div class="column is-narrow">
+          <InstagramEmbed url="https://www.instagram.com/reel/DgNxVs3NIkp/" />
+        </div>
       </div>
 
       <div class="columns is-mobile is-gapless fakten mb-6">
@@ -139,8 +144,11 @@ const gebuehren = [
 
         <p>
           Und es ist unser Dankeschön: Wer schon mal bei uns am Start war, darf
-          als Erstes ran. <strong>Bevor die Treppe allen anderen
-          entgegenfährt, fährt sie dir entgegen.</strong>
+          als Erstes ran.
+          <strong
+            >Bevor die Treppe allen anderen entgegenfährt, fährt sie dir
+            entgegen.</strong
+          >
         </p>
       </div>
 
@@ -153,8 +161,8 @@ const gebuehren = [
           mal ein erstes Mal mit uns gelaufen sind.
         </p>
         <p class="mb-4">
-          Trag dich trotzdem ein: Wir melden uns, wenn Eskalation Essen
-          losgeht – und spätestens, wenn die Treppe in Frankfurt 2028 allen
+          Trag dich trotzdem ein: Wir melden uns, wenn Eskalation Essen losgeht
+          – und spätestens, wenn die Treppe in Frankfurt 2028 allen
           entgegenfährt.
         </p>
         <InterestForm nullserie />
@@ -169,9 +177,9 @@ const gebuehren = [
           <strong>Gültige G 26.3 – oder kein Start.</strong>
         </p>
         <p>
-          Bei anderen Wettkämpfen brauchst du sie nur, wenn du mit Maske
-          läufst. Bei Eskalation nicht: Eine Treppe, die dir entgegenkommt, geht
-          ans Limit. Deshalb gilt die G 26.3 hier immer für alle.
+          Bei anderen Wettkämpfen brauchst du sie nur, wenn du mit Maske läufst.
+          Bei Eskalation nicht: Eine Treppe, die dir entgegenkommt, geht ans
+          Limit. Deshalb gilt die G 26.3 hier immer für alle.
         </p>
       </div>
 
@@ -180,7 +188,8 @@ const gebuehren = [
       <div class="content">
         <p>
           Die Treppe gehört uns nicht allein. Wir laufen im Wechsel mit dem
-          laufenden Betrieb: <strong>15 Minuten wir, 15 Minuten Besucher.</strong>
+          laufenden Betrieb:
+          <strong>15 Minuten wir, 15 Minuten Besucher.</strong>
           Dazwischen wird die Treppe geleert und umgestellt.
         </p>
       </div>
@@ -191,34 +200,43 @@ const gebuehren = [
         <h3 class="is-size-5">1. Kalibrierung – die Treppe steht</h3>
         <p>
           Alle laufen. Du läufst sie hoch wie eine normale Treppe, gegen die
-          Uhr. <strong>Deine Zeit legt deinen Startplatz in der Abnahme
-          fest.</strong>
+          Uhr.
+          <strong
+            >Deine Zeit legt deinen Startplatz in der Abnahme fest.</strong
+          >
         </p>
         <p>
-          Wahrscheinlich bist du
-          nicht allein auf der Treppe. Hinter dir geht es los, sobald eine feste
-          Zeit um ist – oder sobald du eine Markierung passierst. Die liegt auf
-          halber oder Dreiviertel-Höhe.
+          Wahrscheinlich bist du nicht allein auf der Treppe. Hinter dir geht es
+          los, sobald eine feste Zeit um ist – oder sobald du eine Markierung
+          passierst. Die liegt auf halber oder Dreiviertel-Höhe.
           <span class="tag is-warning is-light">wird festgelegt</span>
         </p>
 
         <h3 class="is-size-5">2. Abnahme – die Treppe fährt abwärts</h3>
         <p>
-          Jetzt fährt sie dir entgegen. <strong>Dein Ziel: oben ankommen. Ihr
-          Ziel: dich wieder nach unten bringen.</strong>
+          Jetzt fährt sie dir entgegen.
+          <strong
+            >Dein Ziel: oben ankommen. Ihr Ziel: dich wieder nach unten
+            bringen.</strong
+          >
         </p>
         <p>
           Immer nur eine Person auf der Treppe. Frauen und Männer haben je eine
           Startliste nach Kalibrierungszeit.
-          <strong>Gestartet wird abwechselnd aus beiden, jeweils die Schnellsten
-          zuerst.</strong>
+          <strong
+            >Gestartet wird abwechselnd aus beiden, jeweils die Schnellsten
+            zuerst.</strong
+          >
         </p>
 
         <h3 class="is-size-5">Feierabend</h3>
         <p>
           Zu einer festen Uhrzeit ist Schluss. Danach startet niemand mehr zur
-          Abnahme. <strong>Ein Anrecht auf einen Start gibt es nicht – je
-          schneller deine Kalibrierung, desto sicherer dein Start.</strong>
+          Abnahme.
+          <strong
+            >Ein Anrecht auf einen Start gibt es nicht – je schneller deine
+            Kalibrierung, desto sicherer dein Start.</strong
+          >
           <span class="tag is-warning is-light">Uhrzeit wird festgelegt</span>
         </p>
       </div>
@@ -233,13 +251,12 @@ const gebuehren = [
         </p>
         <ul>
           <li>
-            Wer nach <strong>60 Sekunden</strong> die Hälfte noch nicht
-            erreicht hat.
+            Wer nach <strong>60 Sekunden</strong> die Hälfte noch nicht erreicht
+            hat.
           </li>
           <li>
             Wer stehen bleibt, wird angezählt: Nach
-            <strong>fünf Sekunden ohne Fortschritt</strong> ist der Lauf
-            vorbei.
+            <strong>fünf Sekunden ohne Fortschritt</strong> ist der Lauf vorbei.
           </li>
         </ul>
 
@@ -322,8 +339,8 @@ const gebuehren = [
               oben.
             </li>
             <li>
-              Kann der Wettkampf nicht stattfinden, bekommst du deinen
-              Kaltstart komplett zurück. Persönliche Gründe sind nicht abgedeckt. Dafür
+              Kann der Wettkampf nicht stattfinden, bekommst du deinen Kaltstart
+              komplett zurück. Persönliche Gründe sind nicht abgedeckt. Dafür
               kannst du den Code auch 2028 einlösen.
             </li>
           </ul>
@@ -519,6 +536,10 @@ const gebuehren = [
   font-weight: 800;
   line-height: 1;
   color: #8c6a22;
+}
+
+.intro-reel .is-narrow {
+  min-width: 326px;
 }
 
 .wettkaempfe {
