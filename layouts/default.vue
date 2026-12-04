@@ -25,7 +25,16 @@ useSeoMeta({
 
 const activeNavbar = ref(false);
 const toggleNavbar = () => (activeNavbar.value = !activeNavbar.value);
+// close the mobile menu after navigating
+watch(
+  () => route.path,
+  () => (activeNavbar.value = false),
+);
 
+const navigation = [
+  { to: "/", label: "Startseite" },
+  { to: "/wertung", label: "Regeln & Wertung" },
+];
 
 useHead({
   titleTemplate: (pageTitle) =>
@@ -115,6 +124,37 @@ useHead({
             <h1 class="title">{{ event.name }}</h1>
             <p class="subtitle">{{ subline }}</p>
           </div>
+
+          <nav class="navbar is-transparent" aria-label="Hauptnavigation">
+            <div class="navbar-brand">
+              <a
+                role="button"
+                class="navbar-burger"
+                :class="{ 'is-active': activeNavbar }"
+                aria-label="Menü"
+                :aria-expanded="activeNavbar"
+                @click="toggleNavbar"
+              >
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+              </a>
+            </div>
+
+            <div class="navbar-menu" :class="{ 'is-active': activeNavbar }">
+              <div class="navbar-start">
+                <NuxtLink
+                  v-for="item in navigation"
+                  :key="item.to"
+                  :to="item.to"
+                  class="navbar-item"
+                  :class="{ 'is-selected': route.path === item.to }"
+                  >{{ item.label }}</NuxtLink
+                >
+              </div>
+            </div>
+          </nav>
         </div>
       </section>
 
@@ -142,4 +182,16 @@ useHead({
 
 <style>
 @import url("bulma");
+
+/* navigation: active page in the gold accent, burger in text colour */
+.navbar-burger {
+  color: inherit;
+}
+.navbar-item.is-selected,
+.navbar-item.is-selected:hover {
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 #dab15e;
+}
 </style>

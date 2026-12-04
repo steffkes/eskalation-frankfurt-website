@@ -5,7 +5,6 @@ const text =
 
 useSeoMeta({
   title: "Regeln & Wertung",
-  robots: "noindex, nofollow",
   description: text,
   ogTitle: titel,
   ogDescription: text,
