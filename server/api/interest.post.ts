@@ -1,5 +1,6 @@
 import Airtable from "airtable";
 import * as z from "zod";
+import type { H3Event } from "h3";
 
 const required = z.string().trim().min(1).max(200);
 
@@ -12,6 +13,20 @@ const Schema = z.strictObject({
   // honeypot: hidden in the form, only bots fill it in
   website: z.string().optional(),
 });
+
+// page the form was sent from, taken from the Referer header; without query
+// and hash, so no tracking parameters end up in Airtable. Without a usable
+// Referer we fall back to this request's origin: the path is lost, but the
+// domain still tells which site it came from.
+function pageUrl(event: H3Event) {
+  try {
+    const url = new URL(getRequestHeader(event, "referer") ?? "");
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.origin + url.pathname;
+    }
+  } catch {}
+  return getRequestURL(event).origin;
+}
 
 export default defineEventHandler(async (event) => {
   const result = Schema.safeParse(await readBody(event));
@@ -32,7 +47,7 @@ export default defineEventHandler(async (event) => {
     await new Airtable()
       .base("appNZZJx2wyLsROCg")
       .table("tblkn6qNqYB98nImM")
-      .create(nullserie ? { ...data, nullserie } : data);
+      .create({ ...data, ...(nullserie && { nullserie }), url: pageUrl(event) });
 
     return setResponseStatus(event, 202);
   } catch (error) {
