@@ -171,10 +171,7 @@ useHead({
         </div>
       </footer>
 
-      <CompetitionsFooter
-        :event="event"
-        class="px-6 pb-6"
-      />
+      <CompetitionsFooter :event="event" class="px-6 pb-6" />
     </div>
   </div>
 </template>
