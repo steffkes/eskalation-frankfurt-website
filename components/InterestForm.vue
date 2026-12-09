@@ -65,7 +65,7 @@ async function contactForm() {
         "
         target="_blank"
         rel="noopener"
-        >Schick's an deine Wache 📲</a
+        >Schick's an deine Wache</a
       >
     </p>
   </div>

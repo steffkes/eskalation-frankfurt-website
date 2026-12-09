@@ -127,10 +127,7 @@ const gebuehren = stufen
       </div>
 
       <div class="vormerken mb-6">
-        <p class="vormerken-kopf">
-          <span class="fakt-label">In ein paar Tagen</span>
-          <span class="vormerken-titel">Die Anmeldung öffnet bald</span>
-        </p>
+        <p class="vormerken-titel">Die Anmeldung öffnet bald</p>
         <p class="mb-4">
           Du warst bei einem unserer Wettkämpfe dabei? Trag dich jetzt ein –
           sobald die Anmeldung offen ist, sagen wir dir als Erstes Bescheid.
@@ -375,10 +372,7 @@ const gebuehren = stufen
       </details>
 
       <div class="vormerken mt-6">
-        <p class="vormerken-kopf">
-          <span class="fakt-label">In ein paar Tagen</span>
-          <span class="vormerken-titel">Die Anmeldung öffnet bald</span>
-        </p>
+        <p class="vormerken-titel">Die Anmeldung öffnet bald</p>
         <p class="mb-4">
           Du warst bei einem unserer Wettkämpfe dabei? Trag dich jetzt ein –
           sobald die Anmeldung offen ist, sagen wir dir als Erstes Bescheid.
@@ -559,28 +553,10 @@ const gebuehren = stufen
   padding: 1rem 1.25rem;
 }
 
-.vormerken-kopf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.vormerken .fakt-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.1em 0.5em;
-  border-radius: 3px;
-  background: #dab15e;
-  color: #09090b;
-}
-
 .vormerken-titel {
   font-size: 1.25rem;
   font-weight: 800;
+  margin-bottom: 0.5rem;
 }
 
 .kaltstart {

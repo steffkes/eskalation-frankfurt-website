@@ -179,6 +179,13 @@ useHead({
 <style>
 @import url("bulma");
 
+/* Bulma primary = Eskalation-Gold #dab15e */
+:root {
+  --bulma-primary-h: 40deg;
+  --bulma-primary-s: 63%;
+  --bulma-primary-l: 61%;
+}
+
 /* navigation: active page in the gold accent, burger in text colour */
 .navbar-burger {
   color: inherit;
