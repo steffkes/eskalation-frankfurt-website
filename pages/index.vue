@@ -18,7 +18,7 @@ const fakten = [
         </p>
 
         <p class="is-size-5">
-          Der Treppenlauf für Feuerwehrleute gegen die Rolltreppe – im Februar
+          Der Treppenlauf für Feuerwehrleute gegen die Rolltreppe – am 27. Februar
           2027 auf der langen Rolltreppe im MyZeil in Frankfurt, unter der
           gläsernen Kuppel.
         </p>
@@ -121,8 +121,8 @@ const fakten = [
       </p>
 
       <p>
-        <strong>Februar 2027.</strong> An einem Wochenende – der genaue Termin
-        folgt. Wer sich einträgt, erfährt ihn zuerst.
+        <strong>Samstag, 27. Februar 2027.</strong> Wer sich einträgt, hört
+        als Erstes von uns.
       </p>
     </div>
 

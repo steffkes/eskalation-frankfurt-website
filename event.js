@@ -4,8 +4,9 @@ export const event = {
   "@type": "SportsEvent",
   url: "https://eskalation-frankfurt.de",
   name: "Eskalation Frankfurt",
+  startDate: "2027-02-27",
   description:
-    "Der Treppenlauf für Feuerwehrleute gegen die Rolltreppe: rauf, während sie runterfährt. Voraussichtlich an einem Samstag im Februar 2027 im MyZeil in Frankfurt am Main.",
+    "Der Treppenlauf für Feuerwehrleute gegen die Rolltreppe: rauf, während sie runterfährt. Am Samstag, 27. Februar 2027 im MyZeil in Frankfurt am Main.",
   location: {
     "@type": "Place",
     name: "MyZeil",
