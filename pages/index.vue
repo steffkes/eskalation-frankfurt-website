@@ -58,8 +58,8 @@ const fakten = [
         </figure>
         <figure class="column">
           <img
-            src="/images/myzeil/blick-vom-ziel.jpg"
-            alt="Blick vom Ziel auf die Rolltreppe mit Menschen darauf"
+            src="/images/testlauf/treppe-leer.jpg"
+            alt="Die leere Rolltreppe im MyZeil, von unten gesehen"
             loading="lazy"
           />
           <figcaption class="has-text-grey-dark is-size-7">
@@ -93,9 +93,13 @@ const fakten = [
 
       <div class="galerie mb-5">
         <img
-          src="/images/myzeil/letzte-stufen.jpg"
-          alt="Die letzten Stufen vor dem Ziel, unter dem Glasdach"
-          class="breit"
+          src="/images/testlauf/finale-von-unten.jpg"
+          alt="Feuerwehrmann mit Atemschutzgerät läuft die abwärts fahrende Rolltreppe hinauf, von hinten gesehen"
+          loading="lazy"
+        />
+        <img
+          src="/images/testlauf/kurz-vorm-ziel.jpg"
+          alt="Feuerwehrmann kurz vor dem oberen Ende der Rolltreppe, beide Hände am Handlauf"
           loading="lazy"
         />
       </div>
