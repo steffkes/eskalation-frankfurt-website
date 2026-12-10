@@ -40,12 +40,8 @@ const fakten = [
       <div class="hinweis mb-5">
         <p class="hinweis-titel">2027: nur auf Einladung</p>
         <p>
-          Die erste Ausgabe ist die <strong>Nullserie</strong>. Mitlaufen kann
-          nur, wer schon bei einem dieser Wettkämpfe am Start war:
-          <strong
-            >Schanzenlauf Oberstdorf, Schachmatt Ulm, Fire Trail Nesselwang,
-            Münsterturmlauf Ulm oder Munich Sunrise.</strong
-          >
+          Die erste Ausgabe ist die <strong>Nullserie</strong> – dabei sein
+          kann nur, wer eingeladen ist.
         </p>
         <p class="mb-0">
           <strong>Ab 2028 ist die Treppe offen für alle.</strong>
@@ -175,8 +171,8 @@ const fakten = [
 
     <div class="content">
       <p>
-        <strong>Du warst bei einem der Wettkämpfe oben dabei?</strong> Trag
-        dich ein – wir melden uns per WhatsApp, sobald die Anmeldung zur
+        <strong>Du hast eine Einladung zur Nullserie?</strong> Trag dich
+        ein – wir melden uns per WhatsApp, sobald die Anmeldung zur
         Nullserie offen ist.
       </p>
       <p>
