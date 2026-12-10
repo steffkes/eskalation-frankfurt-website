@@ -37,6 +37,21 @@ const fakten = [
         </div>
       </div>
 
+      <div class="hinweis mb-5">
+        <p class="hinweis-titel">2027: nur auf Einladung</p>
+        <p>
+          Die erste Ausgabe ist die <strong>Nullserie</strong>. Mitlaufen kann
+          nur, wer schon bei einem dieser Wettkämpfe am Start war:
+          <strong
+            >Schanzenlauf Oberstdorf, Schachmatt Ulm, Fire Trail Nesselwang,
+            Münsterturmlauf Ulm oder Munich Sunrise.</strong
+          >
+        </p>
+        <p class="mb-0">
+          <strong>Ab 2028 ist die Treppe offen für alle.</strong>
+        </p>
+      </div>
+
       <p class="mb-6">
         <a href="#mitmachen" class="button is-medium is-fullwidth cta">
           Ich will mitlaufen!
@@ -77,18 +92,27 @@ const fakten = [
       <div class="content">
         <ol>
           <li>
-            <strong>Qualifying:</strong> Die Rolltreppe steht still – du läufst
-            sie hoch wie eine normale Treppe. Bleib unter der Cut-off-Zeit und
-            du bist im Finale.
+            <strong>Kalibrierung:</strong> Die Rolltreppe steht still – du
+            läufst sie hoch wie eine normale Treppe, gegen die Uhr. Deine Zeit
+            legt deinen Startplatz in der zweiten Runde fest.
           </li>
           <li>
-            <strong>Finale:</strong> Jetzt fährt sie nach unten – und du läufst
-            trotzdem rauf. Auch hier zählt die Cut-off-Zeit: Wer sie reißt, ist
-            raus.
+            <strong>Abnahme:</strong> Jetzt fährt sie nach unten – und du
+            läufst trotzdem rauf. Wer nach 60 Sekunden die Hälfte nicht
+            geschafft hat oder stehen bleibt, gegen den hat die Treppe gewonnen.
           </li>
         </ol>
 
-        <p>Cut-off-Zeiten und Wertung geben wir rechtzeitig bekannt.</p>
+        <p>
+          Gelaufen wird in kompletter Einsatzkleidung, mit Atemschutzgerät auf
+          dem Rücken, aber ohne Maske. Eine gültige G 26.3 brauchen alle.
+        </p>
+
+        <p>
+          <NuxtLink to="/wertung" class="has-text-weight-bold"
+            >Alle Regeln, Ausrüstung und Wertung →</NuxtLink
+          >
+        </p>
       </div>
 
       <div class="galerie mb-5">
@@ -125,8 +149,8 @@ const fakten = [
       </p>
 
       <p>
-        <strong>Samstag, 27. Februar 2027.</strong> Wer sich einträgt, hört
-        als Erstes von uns.
+        <strong>Samstag, 27. Februar 2027</strong> – die Nullserie, nur auf
+        Einladung. Ab 2028 für alle.
       </p>
     </div>
 
@@ -151,9 +175,14 @@ const fakten = [
 
     <div class="content">
       <p>
-        Trag dich ein und sichere dir die Infos als Erste:r – wir melden uns per
-        WhatsApp, sobald Termin und Anmeldung stehen. Deine Daten nutzen wir nur
-        dafür ツ
+        <strong>Du warst bei einem der Wettkämpfe oben dabei?</strong> Trag
+        dich ein – wir melden uns per WhatsApp, sobald die Anmeldung zur
+        Nullserie offen ist.
+      </p>
+      <p>
+        <strong>Noch nicht?</strong> Trag dich trotzdem ein: Wir melden uns,
+        wenn Eskalation Essen losgeht – und spätestens, wenn die Treppe in
+        Frankfurt 2028 allen entgegenfährt. Deine Daten nutzen wir nur dafür ツ
       </p>
 
       <InterestForm />
@@ -241,6 +270,22 @@ const fakten = [
 
 .galerie.quadrat img {
   aspect-ratio: 1 / 1;
+}
+
+.hinweis {
+  border: 3px solid #dab15e;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+
+.hinweis p + p {
+  margin-top: 0.5rem;
+}
+
+.hinweis-titel {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
 }
 
 #mitmachen {
