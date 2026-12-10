@@ -18,6 +18,15 @@
   filter: grayscale(1);
   mix-blend-mode: multiply;
 }
+
+/* dark mode: multiply would turn the logos black on the dark background,
+   so invert them to light grey and drop the (now dark) background via screen */
+@media (prefers-color-scheme: dark) {
+  .as-grid img {
+    filter: grayscale(1) invert(1);
+    mix-blend-mode: screen;
+  }
+}
 .as-grid img.invert {
   filter: invert(1);
 }
