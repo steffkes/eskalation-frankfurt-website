@@ -1,0 +1,53 @@
+// Startgebühr der Nullserie: Stufen, Fristen und Stripe Payment Links.
+// Einzige Quelle für Preisliste (/nullserie), Weiterleitung zur Anmeldung
+// und Verkaufszahl (/api/tickets). Die Links zum Bezahlen selbst stehen nur
+// serverseitig in server/middleware/anmeldung.ts.
+// bis = letzter Tag der Stufe (einschließlich), Europe/Berlin.
+export const stufen = [
+  {
+    key: "kaltstart",
+    preis: "35 €",
+    label: "Kaltstart",
+    text: "ausverkauft",
+    ausverkauft: true,
+    paymentLinks: [
+      "plink_1Ud5ciCygSthEvGEn2WmNpPO", // 30 €, bis Nov 2026
+      "plink_1Uh6oXCygSthEvGEMwvmCN0q", // 35 €
+    ],
+  },
+  {
+    key: "anlauf",
+    preis: "45 €",
+    label: "Anlauf",
+    text: "bis 24.12.",
+    bis: "2026-12-24",
+    paymentLinks: ["plink_1UlVquCygSthEvGEDjqfwIxW"],
+  },
+  {
+    key: "normalbetrieb",
+    preis: "50 €",
+    label: "Normalbetrieb",
+    text: "bis 10.01.",
+    bis: "2027-01-10",
+    paymentLinks: ["plink_1UlVrGCygSthEvGE85i3QLem"],
+  },
+  {
+    key: "volllast",
+    preis: "55 €",
+    label: "Volllast",
+    text: "ab 11.01.",
+    paymentLinks: ["plink_1UlW4ICygSthEvGEdGgbv8dq"],
+  },
+];
+
+// heutiges Datum in Frankfurt als YYYY-MM-DD (vergleichbar mit `bis`).
+// Welcher Tag es ist, bestimmt die Zeitzone; "sv-SE" liefert nur das
+// ISO-Format. Später: Temporal.Now.plainDateISO("Europe/Berlin").toString()
+export function heute() {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+}
+
+// Index der Stufe, die heute gilt
+export function aktiveStufe(tag = heute()) {
+  return stufen.findIndex((s) => !s.ausverkauft && (!s.bis || tag <= s.bis));
+}

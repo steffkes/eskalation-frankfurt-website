@@ -1,4 +1,6 @@
 <script setup>
+import { stufen, aktiveStufe } from "~/startgebuehr.js";
+
 const nullserieTitel = "Eskalation Frankfurt · Nullserie";
 const nullserieText =
   "Der Treppenlauf für Feuerwehrleute gegen die Rolltreppe – am 27. Februar 2027 im MyZeil Frankfurt. Die erste Ausgabe: echt, aber noch nicht fertig. Nur auf Einladung.";
@@ -23,18 +25,18 @@ const wettkaempfe = [
   { name: "Fire Trail Nesselwang", jahr: "2026" },
 ];
 
-// Kaltstart: wie oft gebucht, wann zuletzt – nur im Browser, damit die
-// Seite nicht auf Stripe wartet; bei Fehler oder 0 wird nichts angezeigt
-const { data: kaltstart } = useFetch("/api/kaltstart", {
+// verkaufte Startplätze insgesamt und wann zuletzt – nur im Browser, damit die Seite nicht
+// auf Stripe wartet; bei Fehler wird keine Zahl angezeigt
+const { data: tickets } = useFetch("/api/tickets", {
   server: false,
   lazy: true,
 });
 
 const relativ = new Intl.RelativeTimeFormat("de", { numeric: "auto" });
 const zuletzt = computed(() => {
-  if (!kaltstart.value?.last) return null;
-  const sekunden = (new Date(kaltstart.value.last) - Date.now()) / 1000;
-  const stufen = [
+  if (!tickets.value?.last) return null;
+  let wert = (new Date(tickets.value.last) - Date.now()) / 1000;
+  const einheiten = [
     [60, "second"],
     [60, "minute"],
     [24, "hour"],
@@ -43,8 +45,7 @@ const zuletzt = computed(() => {
     [12, "month"],
     [Infinity, "year"],
   ];
-  let wert = sekunden;
-  for (const [teiler, einheit] of stufen) {
+  for (const [teiler, einheit] of einheiten) {
     if (Math.abs(wert) < teiler) {
       return relativ.format(Math.round(wert), einheit);
     }
@@ -52,18 +53,11 @@ const zuletzt = computed(() => {
   }
 });
 
-// Startgebühr in zeitlicher Reihenfolge; bis = letzter Tag (einschließlich).
+// Startgebühr: Stufen, Fristen und Payment Links in startgebuehr.js
 // status: "abgelaufen" (grau) · "aktiv" (gold) · ohne = kommt noch (normal)
-const stufen = [
-  { preis: "45 €", label: "Anlauf", text: "bis 24.12.", bis: "2026-12-24" },
-  { preis: "50 €", label: "Normalbetrieb", text: "bis 10.01.", bis: "2027-01-10" },
-  { preis: "55 €", label: "Volllast", text: "ab 11.01." },
-];
-const heute = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: "Europe/Berlin",
-}).format(new Date()); // YYYY-MM-DD
-const aktiv = stufen.findIndex((s) => !s.bis || heute <= s.bis);
-// angezeigt wird die teuerste Stufe links
+const aktiv = aktiveStufe();
+const aktuell = stufen[aktiv];
+// angezeigt wird die teuerste Stufe oben
 const gebuehren = stufen
   .map((s, i) => ({
     ...s,
@@ -124,15 +118,6 @@ const gebuehren = stufen
           <p class="fakt-zahl">MyZeil</p>
           <p class="fakt-text">Frankfurt</p>
         </div>
-      </div>
-
-      <div class="vormerken mb-6">
-        <p class="vormerken-titel">Die Anmeldung öffnet bald</p>
-        <p class="mb-4">
-          Du warst bei einem unserer Wettkämpfe dabei? Trag dich jetzt ein –
-          sobald die Anmeldung offen ist, sagen wir dir als Erstes Bescheid.
-        </p>
-        <InterestForm />
       </div>
 
       <h2 class="title is-4">Nur auf Einladung</h2>
@@ -314,71 +299,37 @@ const gebuehren = stufen
 
       <h2 class="title is-4 mt-6">Startgebühr</h2>
 
-      <div class="columns is-mobile is-gapless fakten mb-3">
-        <div
+      <ul class="gebuehren mb-3">
+        <li
           v-for="g in gebuehren"
-          :key="g.preis"
-          class="column has-text-centered gebuehr"
+          :key="g.key"
+          class="gebuehr"
           :class="g.status"
         >
-          <p class="fakt-label">{{ g.label || " " }}</p>
-          <p class="fakt-zahl">{{ g.preis }}</p>
-          <p class="fakt-text">{{ g.text }}</p>
-        </div>
-      </div>
+          <span class="gebuehr-name">
+            <span class="fakt-label">{{ g.label }}</span>
+            <span class="fakt-text">{{ g.text }}</span>
+          </span>
+          <span class="fakt-zahl">{{ g.preis }}</span>
+        </li>
+      </ul>
 
       <p class="is-size-7 has-text-grey">
         Je früher du dich anmeldest, desto günstiger. Wer zu spät kommt, zahlt
         drauf.
       </p>
 
-      <details class="kaltstart abgelaufen mt-5">
-        <summary>
-          <span class="kaltstart-kopf">
-            <span class="fakt-label">Ausverkauft</span>
-            <span class="kaltstart-titel">Kaltstart</span>
-            <span class="kaltstart-preis">35 €</span>
-          </span>
-          <span class="kaltstart-fuss is-size-7 has-text-grey">
-            <span v-if="kaltstart?.count" class="kaltstart-stand"
-              ><strong>{{ kaltstart.count }}×</strong> gebucht, zuletzt
-              {{ zuletzt }}</span
-            >
-            <span class="kaltstart-mehr">Bedingungen</span>
-          </span>
-        </summary>
+      <p v-if="aktuell" class="mt-5 mb-2">
+        <a href="/nullserie/anmeldung" class="button is-medium is-fullwidth cta">
+          Jetzt anmelden – {{ aktuell.preis }}
+        </a>
+      </p>
 
-        <div class="content mt-4">
-          <p>
-            <strong>Alle Kaltstarts sind weg.</strong> Danke an alle, die uns
-            so früh vertraut haben! Für euren Kaltstart gilt:
-          </p>
-          <ul>
-            <li>
-              Gilt als <strong>volle Startgebühr</strong> – für die Nullserie
-              2027 oder den Wettkampf 2028.
-            </li>
-            <li>
-              Du bekommst einen Gutscheincode und zahlst damit bei der
-              Registrierung.
-            </li>
-            <li>
-              Kann der Wettkampf nicht stattfinden, bekommst du deinen Kaltstart
-              komplett zurück. Persönliche Gründe sind nicht abgedeckt. Dafür
-              kannst du den Code auch 2028 einlösen.
-            </li>
-          </ul>
-        </div>
-      </details>
-
-      <div class="vormerken mt-6">
-        <p class="vormerken-titel">Die Anmeldung öffnet bald</p>
-        <p class="mb-4">
-          Du warst bei einem unserer Wettkämpfe dabei? Trag dich jetzt ein –
-          sobald die Anmeldung offen ist, sagen wir dir als Erstes Bescheid.
-        </p>
-        <InterestForm />
-      </div>
+      <p v-if="tickets?.count" class="verkauft has-text-centered is-size-7">
+        <strong>{{ tickets.count }}×</strong> gebucht<template v-if="zuletzt"
+          >, zuletzt {{ zuletzt }}</template
+        >
+      </p>
 
       <h2 class="title is-4 mt-6">Was noch offen ist</h2>
 
@@ -423,30 +374,61 @@ const gebuehren = stufen
   color: #7a7a7a;
 }
 
-.gebuehr.abgelaufen {
-  opacity: 0.4;
+.gebuehren {
+  border-top: 3px solid #dab15e;
+  border-bottom: 3px solid #dab15e;
+}
+
+.gebuehr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+}
+
+.gebuehr + .gebuehr {
+  border-top: 1px solid #ececec;
+}
+
+.gebuehr-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
 }
 
 .gebuehr .fakt-label {
-  display: inline-block;
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.1em 0.5em;
-  margin-bottom: 0.2rem;
   border-radius: 3px;
   background: #f4f4f5;
   color: #4a4a4a;
 }
 
+.gebuehr .fakt-zahl {
+  text-align: right;
+  font-size: clamp(1.3rem, 6vw, 1.75rem);
+}
+
+.verkauft {
+  color: #4a4a4a;
+}
+
+.verkauft strong {
+  color: #8c6a22;
+}
+
+.gebuehr.abgelaufen {
+  opacity: 0.4;
+}
+
 .gebuehr.aktiv .fakt-label {
   background: #dab15e;
   color: #09090b;
-}
-
-.gebuehr.aktiv .fakt-zahl {
-  font-size: clamp(1.7rem, 8.5vw, 2.6rem);
 }
 
 .gebuehr.aktiv .fakt-text {
@@ -467,56 +449,6 @@ const gebuehren = stufen
 }
 
 .regeln-link {
-  color: #8c6a22;
-}
-
-/* ausverkauft: grau wie eine abgelaufene Stufe; aufgeklappt bleibt der
-   Text gut lesbar */
-.kaltstart.abgelaufen {
-  border-color: #e5e5e5;
-}
-.kaltstart.abgelaufen summary {
-  opacity: 0.4;
-}
-
-.kaltstart summary {
-  display: block;
-  cursor: pointer;
-  list-style: none;
-}
-.kaltstart summary::-webkit-details-marker {
-  display: none;
-}
-
-.kaltstart-fuss {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  justify-content: space-between;
-}
-
-.kaltstart-mehr {
-  margin-left: auto;
-  color: #8c6a22;
-  font-weight: 600;
-}
-.kaltstart-mehr::after {
-  content: " ▾";
-}
-.kaltstart[open] .kaltstart-mehr::after {
-  content: " ▴";
-}
-
-.kaltstart-stand {
-  color: #4a4a4a;
-  white-space: nowrap;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-.kaltstart-stand strong {
   color: #8c6a22;
 }
 
@@ -545,56 +477,6 @@ const gebuehren = stufen
 
 .warteliste[open] summary::after {
   content: "–";
-}
-
-.vormerken {
-  border: 3px solid #dab15e;
-  border-radius: 6px;
-  padding: 1rem 1.25rem;
-}
-
-.vormerken-titel {
-  font-size: 1.25rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-}
-
-.kaltstart {
-  border: 3px solid #dab15e;
-  border-radius: 6px;
-  padding: 1rem 1.25rem;
-}
-
-.kaltstart-kopf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.kaltstart .fakt-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.1em 0.5em;
-  border-radius: 3px;
-  background: #dab15e;
-  color: #09090b;
-}
-
-.kaltstart-titel {
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-.kaltstart-preis {
-  margin-left: auto;
-  font-size: clamp(1.7rem, 8.5vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1;
-  color: #8c6a22;
 }
 
 .intro-reel .is-narrow {
