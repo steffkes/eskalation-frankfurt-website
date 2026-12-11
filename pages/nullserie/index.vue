@@ -306,11 +306,23 @@ const gebuehren = stufen
           class="gebuehr"
           :class="g.status"
         >
-          <span class="gebuehr-name">
-            <span class="fakt-label">{{ g.label }}</span>
-            <span class="fakt-text">{{ g.text }}</span>
+          <span class="gebuehr-zeile">
+            <span v-if="g.key === 'kaltstart'" class="gebuehr-name">
+              <span class="label-zeile">
+                <span class="fakt-label">{{ g.label }}</span>
+                <span class="fakt-text">{{ g.text }}</span>
+              </span>
+              <span class="fakt-text">
+                Die Maschine war noch kalt, nicht mal der Termin stand fest. Wer
+                da schon eingestiegen ist, hat uns blind vertraut. Danke dafür!
+              </span>
+            </span>
+            <span v-else class="gebuehr-name">
+              <span class="fakt-label">{{ g.label }}</span>
+              <span class="fakt-text">{{ g.text }}</span>
+            </span>
+            <span class="fakt-zahl">{{ g.preis }}</span>
           </span>
-          <span class="fakt-zahl">{{ g.preis }}</span>
         </li>
       </ul>
 
@@ -379,12 +391,18 @@ const gebuehren = stufen
   border-bottom: 3px solid #dab15e;
 }
 
-.gebuehr {
+.gebuehr-zeile {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.6rem 0.75rem;
+}
+
+.label-zeile {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
 .gebuehr + .gebuehr {
@@ -422,7 +440,8 @@ const gebuehren = stufen
   color: #8c6a22;
 }
 
-.gebuehr.abgelaufen {
+.gebuehr.abgelaufen .gebuehr-name,
+.gebuehr.abgelaufen .fakt-zahl {
   opacity: 0.4;
 }
 
