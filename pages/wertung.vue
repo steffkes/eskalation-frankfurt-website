@@ -78,6 +78,10 @@ useSeoMeta({
           Bei Eskalation immer: Eine Treppe, die dir entgegenkommt, geht ans
           Limit.
         </p>
+        <p>
+          Du kommst nicht aus Deutschland? Dann gilt das gleichwertige ärztliche
+          Attest aus deinem Land – die Tauglichkeit für Atemschutzgeräteträger.
+        </p>
 
         <p class="mb-2"><strong>Was nicht mitläuft</strong></p>
         <ul>

@@ -101,7 +101,8 @@ const fakten = [
 
         <p>
           Gelaufen wird in kompletter Einsatzkleidung, mit Atemschutzgerät auf
-          dem Rücken, aber ohne Maske. Eine gültige G 26.3 brauchen alle.
+          dem Rücken, aber ohne Maske. Eine gültige G 26.3 – oder das
+          Gegenstück aus deinem Land – brauchen alle.
         </p>
 
         <p>

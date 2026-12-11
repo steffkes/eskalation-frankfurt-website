@@ -32,8 +32,8 @@ useSeoMeta({
         <h2 class="title is-5">Bis dahin</h2>
         <ul>
           <li>
-            <strong>G 26.3 prüfen.</strong> Gültig am Wettkampftag – oder kein
-            Start.
+            <strong>G 26.3 prüfen</strong> – oder das Gegenstück aus deinem Land.
+            Gültig am Wettkampftag – oder kein Start.
           </li>
           <li>
             <NuxtLink to="/wertung">Regeln und Ausrüstung</NuxtLink> lesen.

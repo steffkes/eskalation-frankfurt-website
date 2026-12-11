@@ -187,6 +187,10 @@ const gebuehren = stufen
           Bei Eskalation nicht: Eine Treppe, die dir entgegenkommt, geht ans
           Limit. Deshalb gilt die G 26.3 hier immer für alle.
         </p>
+        <p>
+          Du kommst nicht aus Deutschland? Dann gilt das gleichwertige ärztliche
+          Attest aus deinem Land – die Tauglichkeit für Atemschutzgeräteträger.
+        </p>
       </div>
 
       <h2 class="title is-4 mt-6">Der Takt</h2>
