@@ -371,7 +371,7 @@ const gebuehren = stufen
 
 .fakt-text {
   font-size: 0.8rem;
-  color: #7a7a7a;
+  color: var(--bulma-text-weak);
 }
 
 .gebuehren {
@@ -384,11 +384,11 @@ const gebuehren = stufen
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.6rem 0;
+  padding: 0.6rem 0.75rem;
 }
 
 .gebuehr + .gebuehr {
-  border-top: 1px solid #ececec;
+  border-top: 1px solid var(--bulma-border-weak);
 }
 
 .gebuehr-name {
@@ -405,8 +405,8 @@ const gebuehren = stufen
   letter-spacing: 0.05em;
   padding: 0.1em 0.5em;
   border-radius: 3px;
-  background: #f4f4f5;
-  color: #4a4a4a;
+  background: var(--bulma-scheme-main-ter);
+  color: var(--bulma-text-strong);
 }
 
 .gebuehr .fakt-zahl {
@@ -415,7 +415,7 @@ const gebuehren = stufen
 }
 
 .verkauft {
-  color: #4a4a4a;
+  color: var(--bulma-text);
 }
 
 .verkauft strong {
@@ -431,8 +431,12 @@ const gebuehren = stufen
   color: #09090b;
 }
 
+.gebuehr.aktiv {
+  background: rgba(218, 177, 94, 0.12);
+}
+
 .gebuehr.aktiv .fakt-text {
-  color: #09090b;
+  color: var(--bulma-text-strong);
   font-weight: 600;
 }
 
@@ -453,7 +457,7 @@ const gebuehren = stufen
 }
 
 .warteliste {
-  background: #f5f5f5;
+  background: var(--bulma-scheme-main-bis);
   border-radius: 6px;
   padding: 1rem 1.25rem;
 }
@@ -488,5 +492,14 @@ const gebuehren = stufen
   margin-left: 0;
   border-left: 3px solid #dab15e;
   padding-left: 1rem;
+}
+
+/* dunkles Gold ist auf dunklem Grund zu schwach */
+@media (prefers-color-scheme: dark) {
+  .fakt-zahl,
+  .verkauft strong,
+  .regeln-link {
+    color: #dab15e;
+  }
 }
 </style>
