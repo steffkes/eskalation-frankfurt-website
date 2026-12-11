@@ -1,6 +1,6 @@
 <script setup>
-// race result: Event-ID und Anmeldeformular eintragen, sobald angelegt –
-// solange leer, zeigt die Seite nur den Hinweis statt des iframes
+// race result: Anmeldeformular eintragen, sobald angelegt – und dann
+// server/middleware/anmeldung.ts löschen (leitet bis dahin zu Stripe weiter)
 const anmeldung = "";
 
 useSeoMeta({
