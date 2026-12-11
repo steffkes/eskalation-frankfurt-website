@@ -1,7 +1,33 @@
 <script setup>
 // nullserie: form on /nullserie for people who weren't at one of the past
 // competitions but still want in; flags the Airtable entry automatically
-const { nullserie } = defineProps({ nullserie: Boolean });
+// en: English texts (for /en/pilot-run, only together with nullserie)
+const { nullserie, en } = defineProps({ nullserie: Boolean, en: Boolean });
+const t = en
+  ? {
+      dankeTitel: "Thanks, you're on the list!",
+      danke: "We'll be in touch as soon as Essen kicks off or Frankfurt opens to everyone in 2028.",
+      fehler: "That didn't work. Please check your details and try again – or just email us.",
+      name: "Name",
+      nameHinweis: "Your name",
+      wache: "Fire brigade / station",
+      wacheHinweis: "e.g. FF Musterstadt",
+      handy: "Mobile number",
+      handyHinweis: "For WhatsApp",
+      senden: "Let me know when it starts!",
+    }
+  : {
+      dankeTitel: "Danke, du stehst auf der Liste!",
+      danke: "Wir melden uns, sobald es in Essen losgeht oder Frankfurt 2028 für alle fährt.",
+      fehler: "Das hat leider nicht geklappt. Prüf bitte deine Angaben und versuch es nochmal – oder schreib uns direkt eine E-Mail.",
+      name: "Name",
+      nameHinweis: "Dein Name",
+      wache: "Feuerwehr / Wache",
+      wacheHinweis: "z.B. FF Musterstadt",
+      handy: "Handynummer",
+      handyHinweis: "Für WhatsApp",
+      senden: "Sagt mir Bescheid, wenn's losgeht!",
+    };
 
 const { event, subline } = await useEvent();
 
@@ -40,8 +66,7 @@ async function contactForm() {
 <template>
   <div v-if="isSent && nullserie" class="notification is-success">
     <p>
-      <strong>Danke, du stehst auf der Liste!</strong> Wir melden uns, sobald
-      es in Essen losgeht oder Frankfurt 2028 für alle fährt.
+      <strong>{{ t.dankeTitel }}</strong> {{ t.danke }}
     </p>
   </div>
 
@@ -72,8 +97,7 @@ async function contactForm() {
 
   <form v-else @submit.prevent="contactForm">
     <div v-if="hasError" class="notification is-danger is-light">
-      Das hat leider nicht geklappt. Prüf bitte deine Angaben und versuch es
-      nochmal – oder schreib uns direkt eine E-Mail.
+      {{ t.fehler }}
     </div>
 
     <div style="position: absolute; left: -10000px" aria-hidden="true">
@@ -86,13 +110,13 @@ async function contactForm() {
     <div class="columns">
       <div class="column">
         <div class="field">
-          <label class="label">Name *</label>
+          <label class="label">{{ t.name }} *</label>
           <div class="control">
             <input
               v-model="name"
               type="text"
               class="input"
-              placeholder="Dein Name"
+              :placeholder="t.nameHinweis"
               required
               :disabled="isLoading"
             />
@@ -100,13 +124,13 @@ async function contactForm() {
         </div>
 
         <div class="field">
-          <label class="label">Feuerwehr / Wache *</label>
+          <label class="label">{{ t.wache }} *</label>
           <div class="control">
             <input
               v-model="origin"
               type="text"
               class="input"
-              placeholder="z.B. FF Musterstadt"
+              :placeholder="t.wacheHinweis"
               required
               :disabled="isLoading"
             />
@@ -115,13 +139,13 @@ async function contactForm() {
       </div>
       <div class="column">
         <div class="field">
-          <label class="label">Handynummer *</label>
+          <label class="label">{{ t.handy }} *</label>
           <div class="control">
             <input
               v-model="phone"
               type="tel"
               class="input"
-              placeholder="Für WhatsApp"
+              :placeholder="t.handyHinweis"
               required
               :disabled="isLoading"
             />
@@ -136,7 +160,7 @@ async function contactForm() {
               'is-loading': isLoading,
             }"
           >
-            Sagt mir Bescheid, wenn's losgeht!
+            {{ t.senden }}
           </button>
         </div>
       </div>
