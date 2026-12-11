@@ -84,7 +84,7 @@ const gebuehren = stufen
           </p>
 
           <p>
-            Die Nullserie ist ein echter Wettkampf, in Größe und Ablauf so, wie
+            Die Nullserie ist ein echter Wettkampf, in Größe und Ablauf, so wie
             er später sein soll. Aber sie ist die erste ihrer Art.
           </p>
           <p>
@@ -140,7 +140,7 @@ const gebuehren = stufen
         </p>
         <p>
           Jeder dieser Wettkämpfe war neu, als du ihn gelaufen bist. Du weißt,
-          dass beim ersten Mal nicht alles glatt läuft. Und du bist trotzdem
+          dass beim ersten Mal nicht alles glatt läuft. Dennoch bist du
           gestartet. Genau diese Einstellung braucht die Nullserie.
         </p>
         <p>
@@ -149,7 +149,7 @@ const gebuehren = stufen
         </p>
 
         <p>
-          Und es ist unser Dankeschön: Wer schon mal bei uns am Start war, darf
+          Unser Dankeschön an dich: Wer schon einmal bei uns am Start war, darf
           als Erstes ran.
           <strong
             >Bevor die Treppe allen anderen entgegenfährt, fährt sie dir
