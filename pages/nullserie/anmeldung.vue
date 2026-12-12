@@ -16,9 +16,9 @@ useSeoMeta({
 
       <p class="mb-4">
         Bitte beachtet
-        <NuxtLink to="/nullserie">die Startgebühr und Bedingungen</NuxtLink>
+        <NuxtLink to="/">die Startgebühr und Bedingungen</NuxtLink>
         sowie
-        <NuxtLink to="/nullserie/regeln">die Regeln und Ausrüstung</NuxtLink>. Gültige
+        <NuxtLink to="/regeln">die Regeln und Ausrüstung</NuxtLink>. Gültige
         G 26.3 oder Gegenstück aus deinem Land – oder kein Start.
       </p>
 

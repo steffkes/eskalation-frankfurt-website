@@ -1,6 +1,6 @@
 <script setup>
 // Ziel nach erfolgreicher Zahlung (Stripe Payment Link → Nach der Zahlung →
-// Weiterleitung): /nullserie/angemeldet?session_id={CHECKOUT_SESSION_ID}
+// Weiterleitung): https://nullserie.eskalation-frankfurt.de/angemeldet?session_id={CHECKOUT_SESSION_ID}
 // Die Session-ID wird nicht ausgewertet.
 
 useSeoMeta({
@@ -36,7 +36,7 @@ useSeoMeta({
             Gültig am Wettkampftag – oder kein Start.
           </li>
           <li>
-            <NuxtLink to="/nullserie/regeln">Regeln und Ausrüstung</NuxtLink> lesen.
+            <NuxtLink to="/regeln">Regeln und Ausrüstung</NuxtLink> lesen.
           </li>
           <li>
             Zeitplan, Cut-offs und Feierabend folgen per Mail.

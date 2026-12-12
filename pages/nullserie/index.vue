@@ -1,5 +1,5 @@
 <script setup>
-definePageMeta({ sprachen: { de: "/nullserie", en: "/en/pilot-run" } });
+definePageMeta({ sprachen: { de: "/", en: "/en" } });
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
 
 const nullserieTitel = "Eskalation Frankfurt · Nullserie";
@@ -296,7 +296,7 @@ const gebuehren = stufen
           Jahr ohne weitere Unterteilung.
         </p>
         <p>
-          <NuxtLink to="/nullserie/regeln" class="has-text-weight-bold regeln-link"
+          <NuxtLink to="/regeln" class="has-text-weight-bold regeln-link"
             >Alle Regeln, Ausrüstung und Ergebnislisten →</NuxtLink
           >
         </p>
@@ -337,7 +337,7 @@ const gebuehren = stufen
       </p>
 
       <p v-if="aktuell" class="mt-5 mb-2">
-        <a href="/nullserie/anmeldung" class="button is-medium is-fullwidth cta">
+        <a href="/anmeldung" class="button is-medium is-fullwidth cta">
           Jetzt anmelden – {{ aktuell.preis }}
         </a>
       </p>

@@ -1,9 +1,13 @@
 <script setup>
+import { istNullserie } from "~/nullserie.js";
 const { event, subline } = await useEvent();
 
 const activeModal = ref(false);
 
 const route = useRoute();
+const requestUrl = useRequestURL();
+const aufNullserie = istNullserie(requestUrl.host);
+const origin = aufNullserie ? requestUrl.origin : event.url;
 
 const shareTitle = event.name + " · " + subline;
 
@@ -13,7 +17,7 @@ useSeoMeta({
   ogDescription: event.description,
   ogSiteName: event.name,
   ogLocale: "de_DE",
-  ogUrl: () => event.url + (route.path === "/" ? "" : route.path),
+  ogUrl: () => origin + (route.path === "/" ? "" : route.path),
   ogImage: event.url + "/og.jpg",
   ogImageWidth: 1200,
   ogImageHeight: 630,
@@ -40,9 +44,13 @@ const aktiveSprache = computed(
     Object.keys(sprachen.value).find((k) => sprachen.value[k] === route.path),
 );
 
-const navigation = [
-  { to: "/", label: "Startseite" },
-];
+// Subdomain: nur Nullserie und ihre Regeln; Hauptseite verlinkt nie zur Nullserie
+const navigation = aufNullserie
+  ? [
+      { to: "/", label: "Nullserie" },
+      { to: "/regeln", label: "Regeln & Wertung" },
+    ]
+  : [{ to: "/", label: "Startseite" }];
 
 useHead({
   titleTemplate: (pageTitle) =>

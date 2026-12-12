@@ -1,6 +1,6 @@
 <script setup>
-definePageMeta({ sprachen: { de: "/nullserie", en: "/en/pilot-run" } });
-// English version of /nullserie – only reachable via direct link, like /nullserie
+definePageMeta({ sprachen: { de: "/", en: "/en" } });
+// English version of the Nullserie, nullserie.eskalation-frankfurt.de/en
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
 
 const titel = "Eskalation Frankfurt · Pilot Run";
@@ -293,7 +293,7 @@ const gebuehren = stufen
           further age groups in the first year.
         </p>
         <p>
-          <NuxtLink to="/nullserie/regeln" class="has-text-weight-bold regeln-link"
+          <NuxtLink to="/regeln" class="has-text-weight-bold regeln-link"
             >All rules, gear and results (German) →</NuxtLink
           >
         </p>
@@ -333,7 +333,7 @@ const gebuehren = stufen
       </p>
 
       <p v-if="aktuell" class="mt-5 mb-2">
-        <a href="/nullserie/anmeldung" class="button is-medium is-fullwidth cta">
+        <a href="/anmeldung" class="button is-medium is-fullwidth cta">
           Sign up now – {{ aktuell.preis }}
         </a>
       </p>
