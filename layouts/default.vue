@@ -240,6 +240,22 @@ useHead({
   background-size: cover;
   background-position: 50% 50%;
 }
+/* mobil: gleicher weicher Schatten, hier aus der Ecke unten links (Bildmarke) */
+.hero-image.is-hidden-desktop {
+  position: relative;
+}
+.hero-image.is-hidden-desktop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 75% 40% at 0% 100%,
+    rgb(0 0 0 / 0.7),
+    rgb(0 0 0 / 0.35) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
 .hero-brand {
   position: absolute;
   left: 1.5rem;
@@ -281,6 +297,20 @@ useHead({
     align-items: flex-end;
     justify-content: flex-start;
     gap: calc(var(--inhalt-oben) - var(--nav-mitte) - var(--logo-hoehe) / 2);
+  }
+  /* weicher Schatten aus der Ecke oben rechts, damit die weiße Bildmarke steht;
+     läuft ohne Kante ins Foto aus */
+  .hero-image.is-hidden-touch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 75% 40% at 100% 0%,
+      rgb(0 0 0 / 0.7),
+      rgb(0 0 0 / 0.35) 45%,
+      transparent 100%
+    );
+    pointer-events: none;
   }
   .hero-logo {
     flex: none;
