@@ -36,7 +36,7 @@ useSeoMeta({
             Gültig am Wettkampftag – oder kein Start.
           </li>
           <li>
-            <NuxtLink to="/wertung">Regeln und Ausrüstung</NuxtLink> lesen.
+            <NuxtLink to="/nullserie/regeln">Regeln und Ausrüstung</NuxtLink> lesen.
           </li>
           <li>
             Zeitplan, Cut-offs und Feierabend folgen per Mail.

@@ -296,7 +296,7 @@ const gebuehren = stufen
           Jahr ohne weitere Unterteilung.
         </p>
         <p>
-          <NuxtLink to="/wertung" class="has-text-weight-bold regeln-link"
+          <NuxtLink to="/nullserie/regeln" class="has-text-weight-bold regeln-link"
             >Alle Regeln, Ausrüstung und Ergebnislisten →</NuxtLink
           >
         </p>

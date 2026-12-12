@@ -42,7 +42,6 @@ const aktiveSprache = computed(
 
 const navigation = [
   { to: "/", label: "Startseite" },
-  { to: "/wertung", label: "Regeln & Wertung" },
 ];
 
 useHead({

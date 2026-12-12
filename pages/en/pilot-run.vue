@@ -293,7 +293,7 @@ const gebuehren = stufen
           further age groups in the first year.
         </p>
         <p>
-          <NuxtLink to="/wertung" class="has-text-weight-bold regeln-link"
+          <NuxtLink to="/nullserie/regeln" class="has-text-weight-bold regeln-link"
             >All rules, gear and results (German) →</NuxtLink
           >
         </p>

@@ -10,6 +10,8 @@ useSeoMeta({
   ogDescription: text,
   twitterTitle: titel,
   twitterDescription: text,
+  // nur über /nullserie erreichbar, nicht in Suchmaschinen
+  robots: "noindex, nofollow",
 });
 </script>
 

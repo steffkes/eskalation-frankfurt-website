@@ -104,12 +104,6 @@ const fakten = [
           dem Rücken, aber ohne Maske. Eine gültige G 26.3 – oder das
           Gegenstück aus deinem Land – brauchen alle.
         </p>
-
-        <p>
-          <NuxtLink to="/wertung" class="has-text-weight-bold"
-            >Alle Regeln, Ausrüstung und Wertung →</NuxtLink
-          >
-        </p>
       </div>
 
       <div class="galerie mb-5">
