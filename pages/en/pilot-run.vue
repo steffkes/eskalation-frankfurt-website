@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/nullserie", en: "/en/pilot-run" } });
 // English version of /nullserie – only reachable via direct link, like /nullserie
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
 

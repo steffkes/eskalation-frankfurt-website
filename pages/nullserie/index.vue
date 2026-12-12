@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/nullserie", en: "/en/pilot-run" } });
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
 
 const nullserieTitel = "Eskalation Frankfurt · Nullserie";

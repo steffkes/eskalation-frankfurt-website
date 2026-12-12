@@ -31,6 +31,15 @@ watch(
   () => (activeNavbar.value = false),
 );
 
+// Sprachumschalter neben dem Titel, nur auf Seiten mit Gegenstück
+// (definePageMeta({ sprachen: { de: "/…", en: "/en/…" } }))
+const sprachen = computed(() => route.meta.sprachen);
+const aktiveSprache = computed(
+  () =>
+    sprachen.value &&
+    Object.keys(sprachen.value).find((k) => sprachen.value[k] === route.path),
+);
+
 const navigation = [
   { to: "/", label: "Startseite" },
   { to: "/wertung", label: "Regeln & Wertung" },
@@ -121,7 +130,15 @@ useHead({
       <section class="section pb-0">
         <div class="container is-max-desktop">
           <div class="content">
-            <h1 class="title">{{ event.name }}</h1>
+            <div class="kopfzeile">
+              <h1 class="title">{{ event.name }}</h1>
+              <SprachWechsel
+                v-if="aktiveSprache"
+                :de="sprachen.de"
+                :en="sprachen.en"
+                :aktiv="aktiveSprache"
+              />
+            </div>
             <p class="subtitle">{{ subline }}</p>
           </div>
 
@@ -184,6 +201,28 @@ useHead({
   --bulma-primary-h: 40deg;
   --bulma-primary-s: 63%;
   --bulma-primary-l: 61%;
+}
+
+/* title row: title left, language switch right; keeps the usual title/subtitle gap */
+.kopfzeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.kopfzeile .title {
+  margin-bottom: 0;
+}
+/* mobile: the title needs the full width, so the flags go above it */
+@media screen and (max-width: 768px) {
+  .kopfzeile {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .kopfzeile .sprachwechsel {
+    order: -1;
+    width: 100%;
+  }
 }
 
 /* navigation: active page in the gold accent, burger in text colour */
