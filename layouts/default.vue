@@ -2,6 +2,20 @@
 import { istNullserie } from "~/nullserie.js";
 const { event, subline } = await useEvent();
 
+// Datums-Sticker im Hero (wie wettkampf-vorlage)
+const sticker = event.startDate
+  ? {
+      weekday: new Date(event.startDate).toLocaleDateString("de-DE", {
+        weekday: "long",
+      }),
+      date: new Date(event.startDate).toLocaleDateString("de-DE", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+    }
+  : null;
+
 const activeModal = ref(false);
 
 const route = useRoute();
@@ -79,35 +93,38 @@ useHead({
 </script>
 
 <template>
-  <div class="columns is-gapless" style="min-height: 100vh">
-    <div style="position: relative" class="column is-5">
-      <!-- min-height on column needed for mobile -->
-      <!-- @ mobile -->
-      <div
-        class="is-hidden-tablet"
-        style="
-          background-image: url(/images/hero.jpg);
-          background-size: cover;
-          background-position: 50% 50%;
-          min-height: 50vh;
-        "
-      >
-        &nbsp;
-      </div>
+  <div class="columns is-gapless is-desktop" style="min-height: 100vh">
+    <div class="column is-5-desktop hero-column">
+      <!-- @ mobile + tablet -->
+      <div class="is-hidden-desktop hero-image" style="min-height: 50vh"></div>
 
       <!-- @ desktop -->
       <div
-        class="is-hidden-touch"
-        style="
-          position: fixed;
-          width: 42%;
-          height: 100%;
-          background-image: url(/images/hero.jpg);
-          background-size: cover;
-          background-position: 50% 50%;
-        "
-      >
-        &nbsp;
+        class="is-hidden-touch hero-image"
+        style="position: fixed; width: 42%; height: 100%"
+      ></div>
+
+      <!-- Bildmarke + Datum: Desktop oben auf Höhe der Navigation, mobil am unteren Rand des Bilds -->
+      <div class="hero-brand">
+        <!-- Titel steht nicht mehr im Text: die Bildmarke trägt den Namen als Überschrift -->
+        <h1 class="hero-logo">
+          <NuxtLink to="/">
+            <img src="/images/bildmarke.svg" :alt="event.name" />
+          </NuxtLink>
+        </h1>
+
+        <p
+          v-if="sticker"
+          class="sticker box has-background-primary has-text-primary-invert has-text-centered px-4 py-2"
+        >
+          <span class="is-block is-size-7 is-uppercase">{{
+            sticker.weekday
+          }}</span>
+          <span
+            class="is-block is-size-6 has-text-weight-bold"
+            >{{ sticker.date }}</span
+          >
+        </p>
       </div>
     </div>
 
@@ -127,7 +144,7 @@ useHead({
       <a
         class="is-hidden-desktop"
         @click="activeModal = true"
-        style="position: fixed; right: 0px; bottom: 0px"
+        style="position: fixed; right: 0px; bottom: 0px; z-index: 30"
         ><img
           :src="'/qr-code.svg'"
           alt="QR-Code anzeigen"
@@ -136,21 +153,16 @@ useHead({
 
       <section class="section pb-0">
         <div class="container is-max-desktop">
-          <div class="content">
-            <div class="kopfzeile">
-              <h1 class="title">{{ event.name }}</h1>
-              <SprachWechsel
-                v-if="aktiveSprache"
-                :de="sprachen.de"
-                :en="sprachen.en"
-                :aktiv="aktiveSprache"
-              />
-            </div>
-            <p class="subtitle">{{ subline }}</p>
-          </div>
-
           <nav class="navbar is-transparent" aria-label="Hauptnavigation">
             <div class="navbar-brand">
+              <!-- mobil: Sprachumschalter links, ohne das Menü öffnen zu müssen -->
+              <div v-if="aktiveSprache" class="navbar-item is-hidden-desktop">
+                <SprachWechsel
+                  :de="sprachen.de"
+                  :en="sprachen.en"
+                  :aktiv="aktiveSprache"
+                />
+              </div>
               <a
                 role="button"
                 class="navbar-burger"
@@ -176,6 +188,15 @@ useHead({
                   :class="{ 'is-selected': route.path === item.to }"
                   >{{ item.label }}</NuxtLink
                 >
+              </div>
+              <div v-if="aktiveSprache" class="navbar-end is-hidden-touch">
+                <div class="navbar-item">
+                  <SprachWechsel
+                    :de="sprachen.de"
+                    :en="sprachen.en"
+                    :aktiv="aktiveSprache"
+                  />
+                </div>
               </div>
             </div>
           </nav>
@@ -210,26 +231,73 @@ useHead({
   --bulma-primary-l: 61%;
 }
 
-/* title row: title left, language switch right; keeps the usual title/subtitle gap */
-.kopfzeile {
+/* Hero: Bild, Bildmarke, Datums-Sticker (Platzierung wie wettkampf-vorlage) */
+.hero-column {
+  position: relative;
+}
+.hero-image {
+  background-image: url(/images/hero.jpg);
+  background-size: cover;
+  background-position: 50% 50%;
+}
+.hero-brand {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  align-items: center;
   gap: 1rem;
+  z-index: 10;
 }
-.kopfzeile .title {
-  margin-bottom: 0;
+/* feste Breite statt width: auto, sonst verschwinden SVGs ohne width/height */
+.hero-logo {
+  flex: 0 1 160px;
+  min-width: 0;
 }
-/* mobile: the title needs the full width, so the flags go above it */
-@media screen and (max-width: 768px) {
-  .kopfzeile {
-    flex-wrap: wrap;
-    row-gap: 0.25rem;
+.hero-logo img {
+  display: block;
+  width: 100%;
+  max-height: 110px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.35));
+}
+@media screen and (min-width: 1024px) {
+  /* Bildmarke vertikal mittig zur Navigation (.section oben 3rem, Navbar 3.25rem),
+     Sticker-Oberkante bündig mit dem ersten Absatz darunter (+ .section 3rem) */
+  .hero-brand {
+    --logo-hoehe: 60px;
+    --nav-mitte: calc(3rem + 3.25rem / 2);
+    --inhalt-oben: calc(3rem + 3.25rem + 3rem);
+    position: fixed;
+    top: calc(var(--nav-mitte) - var(--logo-hoehe) / 2);
+    bottom: auto;
+    left: 1.5rem;
+    right: auto;
+    width: calc(42% - 3rem);
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: calc(var(--inhalt-oben) - var(--nav-mitte) - var(--logo-hoehe) / 2);
   }
-  .kopfzeile .sprachwechsel {
-    order: -1;
-    width: 100%;
+  .hero-logo {
+    flex: none;
+    width: auto;
   }
+  .hero-logo img {
+    width: auto;
+    height: var(--logo-hoehe);
+    max-height: none;
+  }
+}
+.sticker.box {
+  flex: none;
+  margin: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+  transform: rotate(-4deg);
 }
 
 /* navigation: active page in the gold accent, burger in text colour */
