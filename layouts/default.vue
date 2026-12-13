@@ -1,5 +1,6 @@
 <script setup>
-import { istNullserie } from "~/nullserie.js";
+import { istNullserie, navigation as nullserieNavigation } from "~/nullserie.js";
+import { stufen, aktiveStufe } from "~/startgebuehr.js";
 const { event, subline } = await useEvent();
 
 // Datums-Sticker im Hero (wie wettkampf-vorlage)
@@ -43,11 +44,20 @@ useSeoMeta({
 
 const activeNavbar = ref(false);
 const toggleNavbar = () => (activeNavbar.value = !activeNavbar.value);
+// Dropdowns (mobil per Klick, Desktop per Hover) wie in der wettkampf-vorlage
+const openDropdown = ref(null);
 // close the mobile menu after navigating
 watch(
   () => route.path,
-  () => (activeNavbar.value = false),
+  () => {
+    activeNavbar.value = false;
+    openDropdown.value = null;
+  },
 );
+const isActive = (item) =>
+  item.children
+    ? item.children.some((child) => route.path === child.to)
+    : route.path === item.to;
 
 // Sprachumschalter neben dem Titel, nur auf Seiten mit Gegenstück
 // (definePageMeta({ sprachen: { de: "/…", en: "/en/…" } }))
@@ -58,13 +68,24 @@ const aktiveSprache = computed(
     Object.keys(sprachen.value).find((k) => sprachen.value[k] === route.path),
 );
 
-// Subdomain: nur Nullserie und ihre Regeln; Hauptseite verlinkt nie zur Nullserie
+// Subdomain: Nullserie mit Unterseiten (nullserie.js); Hauptseite verlinkt nie zur Nullserie
 const navigation = aufNullserie
-  ? [
-      { to: "/", label: "Nullserie" },
-      { to: "/regeln", label: "Regeln & Wertung" },
-    ]
+  ? nullserieNavigation
   : [{ to: "/", label: "Startseite" }];
+
+// Anmelde-Button rechts in der Navigation, nur auf der Subdomain und solange eine Stufe gilt.
+// <a href> statt NuxtLink: /anmeldung leitet serverseitig zu Stripe weiter.
+const aktuelleStufe = aufNullserie ? stufen[aktiveStufe()] : null;
+const cta = aktuelleStufe
+  ? { label: `Anmelden: ${aktuelleStufe.preis}`, href: "/anmeldung" }
+  : null;
+// Hinweis über jeder Seite der Nullserie (wie site.notice in der wettkampf-vorlage),
+// nicht auf der Einladungsseite selbst und nicht nach der Anmeldung
+const zeigeHinweis = computed(
+  () =>
+    aufNullserie &&
+    !["/teilnehmende/einladung", "/angemeldet", "/en"].includes(route.path),
+);
 
 useHead({
   titleTemplate: (pageTitle) =>
@@ -180,26 +201,72 @@ useHead({
 
             <div class="navbar-menu" :class="{ 'is-active': activeNavbar }">
               <div class="navbar-start">
-                <NuxtLink
-                  v-for="item in navigation"
-                  :key="item.to"
-                  :to="item.to"
-                  class="navbar-item"
-                  :class="{ 'is-selected': route.path === item.to }"
-                  >{{ item.label }}</NuxtLink
-                >
+                <template v-for="item in navigation" :key="item.label">
+                  <div
+                    v-if="item.children"
+                    class="navbar-item has-dropdown is-hoverable"
+                    :class="{
+                      'is-active': openDropdown === item.label,
+                      'is-current': isActive(item),
+                    }"
+                  >
+                    <a
+                      class="navbar-link"
+                      @click="
+                        openDropdown =
+                          openDropdown === item.label ? null : item.label
+                      "
+                      >{{ item.label }}</a
+                    >
+                    <div class="navbar-dropdown">
+                      <NuxtLink
+                        v-for="child in item.children"
+                        :key="child.to"
+                        :to="child.to"
+                        class="navbar-item"
+                        :class="{ 'is-selected': isActive(child) }"
+                        >{{ child.label }}</NuxtLink
+                      >
+                    </div>
+                  </div>
+
+                  <NuxtLink
+                    v-else
+                    :to="item.to"
+                    class="navbar-item"
+                    :class="{ 'is-selected': isActive(item) }"
+                    >{{ item.label }}</NuxtLink
+                  >
+                </template>
               </div>
-              <div v-if="aktiveSprache" class="navbar-end is-hidden-touch">
-                <div class="navbar-item">
+              <div v-if="aktiveSprache || cta" class="navbar-end">
+                <div v-if="aktiveSprache" class="navbar-item is-hidden-touch">
                   <SprachWechsel
                     :de="sprachen.de"
                     :en="sprachen.en"
                     :aktiv="aktiveSprache"
                   />
                 </div>
+                <div v-if="cta" class="navbar-item">
+                  <a :href="cta.href" class="button cta has-text-weight-bold">{{
+                    cta.label
+                  }}</a>
+                </div>
               </div>
             </div>
           </nav>
+        </div>
+      </section>
+
+      <section v-if="zeigeHinweis" class="section pb-0">
+        <div class="container is-max-desktop">
+          <div class="notification einladung-hinweis py-3">
+            <strong>Nur auf Einladung.</strong> Mitlaufen kann, wer schon bei
+            einem unserer Wettkämpfe am Start war.
+            <NuxtLink to="/teilnehmende/einladung" class="gold-link"
+              >Wer eingeladen ist →</NuxtLink
+            >
+          </div>
         </div>
       </section>
 
@@ -335,10 +402,44 @@ useHead({
   color: inherit;
 }
 .navbar-item.is-selected,
-.navbar-item.is-selected:hover {
+.navbar-item.is-selected:hover,
+.navbar-item.has-dropdown.is-current > .navbar-link {
   background: transparent;
   color: inherit;
   font-weight: 600;
   box-shadow: inset 0 -3px 0 #dab15e;
+}
+/* Dropdown: aktive Unterseite fett auf hellem Gold statt Bulmas blauem Hintergrund
+   (schwarze Schrift auf Blau war im Light Mode kaum lesbar) */
+.navbar.is-transparent .navbar-dropdown a.navbar-item.is-selected,
+.navbar.is-transparent .navbar-dropdown a.navbar-item.is-selected:hover {
+  box-shadow: inset 3px 0 0 #dab15e;
+  background-color: rgb(218 177 94 / 0.15);
+  color: var(--bulma-text-strong);
+  font-weight: 600;
+}
+
+/* Gold für Links und Anmelde-Button (Nullserie) */
+.gold-link {
+  color: #8c6a22;
+}
+.cta {
+  background: #dab15e;
+  border-color: #dab15e;
+  color: #09090b;
+}
+.cta:hover {
+  background: #c99c3f;
+  border-color: #c99c3f;
+  color: #09090b;
+}
+.einladung-hinweis {
+  background: rgba(218, 177, 94, 0.12);
+  border-left: 3px solid #dab15e;
+}
+@media (prefers-color-scheme: dark) {
+  .gold-link {
+    color: #dab15e;
+  }
 }
 </style>

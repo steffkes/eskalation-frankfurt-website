@@ -14,11 +14,42 @@ export function nullserieOrigin(url) {
   return `${url.protocol}//nullserie.${url.hostname.replace(/^www\./, "")}`;
 }
 
-// alte Pfade auf der Hauptseite → Pfad auf der Subdomain (null = kein Nullserie-Pfad)
+// Seiten-Pfad → Pfad auf der Subdomain (null = kein Nullserie-Pfad).
+// Gilt für die Routen (pages/nullserie/… → /…) und für alte Links auf der Hauptseite.
 export function nullseriePfad(pfad) {
   const p = pfad.replace(/\/+$/, "") || "/";
   if (p === "/en/pilot-run") return "/en";
   if (p === "/nullserie") return "/";
-  if (p.startsWith("/nullserie/")) return p.slice("/nullserie".length);
+  if (p.startsWith("/nullserie/")) return umbenannt(p.slice("/nullserie".length));
   return null;
 }
+
+// verschobene Seiten auf der Subdomain: alt → neu (301), damit verschickte Links bleiben
+export const UMBENANNT = {
+  "/regeln": "/wettkampf/regeln",
+};
+
+export function umbenannt(pfad) {
+  return UMBENANNT[pfad] ?? pfad;
+}
+
+// Navigation auf der Subdomain (Aufbau wie wettkampf-vorlage: /wettkampf/…, /teilnehmende/…)
+export const navigation = [
+  { to: "/", label: "Nullserie" },
+  {
+    label: "Wettkampf",
+    children: [
+      { to: "/wettkampf/zeitplan", label: "Zeitplan" },
+      { to: "/wettkampf/tickets", label: "Startgebühr" },
+      { to: "/wettkampf/regeln", label: "Regeln & Wertung" },
+      { to: "/wettkampf/impressionen", label: "Impressionen" },
+    ],
+  },
+  {
+    label: "Teilnehmende",
+    children: [
+      { to: "/teilnehmende/einladung", label: "Einladung" },
+      { to: "/teilnehmende/anfahrt", label: "Anfahrt" },
+    ],
+  },
+];

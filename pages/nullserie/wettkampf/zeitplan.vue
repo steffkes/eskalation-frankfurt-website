@@ -1,0 +1,141 @@
+<script setup>
+const titel = "Eskalation Frankfurt · Nullserie · Zeitplan";
+const text =
+  "Samstag, 27. Februar 2027 im MyZeil Frankfurt: Startnummern ab 8:30 Uhr, Kalibrierung ab 10 Uhr, Feierabend um 14 Uhr, Siegerehrung um 14:30 Uhr (vorläufig).";
+
+useSeoMeta({
+  title: "Zeitplan",
+  robots: "noindex, nofollow",
+  description: text,
+  ogTitle: titel,
+  ogDescription: text,
+  twitterTitle: titel,
+  twitterDescription: text,
+});
+</script>
+
+<template>
+  <section class="section">
+    <div class="container is-max-desktop">
+      <PageIntro title="Zeitplan">
+        <p>
+          Samstag, 27. Februar 2027 im MyZeil. Die Zeiten sind vorläufig –
+          rechne damit, dass sich noch etwas verschiebt.
+        </p>
+      </PageIntro>
+
+      <ul class="ablauf-liste mb-6">
+        <li>
+          <span class="zeit">08:30–09:30</span>
+          <span>
+            <strong>Ausgabe der Startnummern.</strong> Vor dem Start schauen
+            wir uns deine Ausrüstung an.
+          </span>
+        </li>
+        <li>
+          <span class="zeit">10:00</span>
+          <span>
+            <strong>1. Kalibrierung.</strong> Alle laufen die stehende Treppe
+            hoch. Deine Zeit legt deinen Startplatz in der Abnahme fest.
+          </span>
+        </li>
+        <li>
+          <span class="zeit">danach</span>
+          <span>
+            <strong>2. Abnahme.</strong> Die Treppe fährt dir entgegen. Die
+            Schnellsten der Kalibrierung starten zuerst.
+          </span>
+        </li>
+        <li>
+          <span class="zeit">14:00</span>
+          <span>
+            <strong>Feierabend.</strong> Danach startet niemand mehr zur
+            Abnahme.
+          </span>
+        </li>
+        <li>
+          <span class="zeit">14:30</span>
+          <span><strong>Siegerehrung.</strong> Platz 1 bis 3 der Abnahme.</span>
+        </li>
+      </ul>
+
+      <h2 class="title is-4">Der Takt</h2>
+
+      <div class="content">
+        <p>
+          Die Treppe gehört uns nicht allein. Wir laufen im Wechsel mit dem
+          laufenden Betrieb:
+          <strong>15 Minuten wir, 15 Minuten Besucher.</strong>
+          Dazwischen wird die Treppe geleert und umgestellt.
+        </p>
+      </div>
+
+      <h2 class="title is-4 mt-6">Startabstand in der Kalibrierung</h2>
+
+      <div class="content">
+        <p>
+          Wahrscheinlich bist du nicht allein auf der Treppe. Hinter dir geht es
+          los, sobald eine feste Zeit um ist – oder sobald du eine Markierung
+          passierst. Die liegt auf halber oder Dreiviertel-Höhe.
+          <span class="tag is-warning is-light">wird festgelegt</span>
+        </p>
+        <p>
+          In der Abnahme ist dagegen immer nur eine Person auf der Treppe.
+        </p>
+      </div>
+
+      <h2 class="title is-4 mt-6">Was noch offen ist</h2>
+
+      <div class="content">
+        <ul>
+          <li>Startabstand in der Kalibrierung</li>
+          <li>Die Cut-offs</li>
+        </ul>
+
+        <p>
+          So läuft die Nullserie: Du bringst Flexibilität mit. Wir bringen eine
+          Treppe, die es so noch nie gab.
+        </p>
+
+        <p>
+          <NuxtLink to="/wettkampf/regeln" class="has-text-weight-bold gold-link"
+            >Wie gelaufen und gewertet wird →</NuxtLink
+          >
+        </p>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.ablauf-liste {
+  border-top: 3px solid #dab15e;
+  border-bottom: 3px solid #dab15e;
+}
+
+.ablauf-liste li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.6rem 0.25rem;
+}
+
+.ablauf-liste li + li {
+  border-top: 1px solid var(--bulma-border-weak);
+}
+
+.zeit {
+  font-weight: 800;
+  white-space: nowrap;
+  color: #8c6a22;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zeit {
+    color: #dab15e;
+  }
+}
+
+
+</style>

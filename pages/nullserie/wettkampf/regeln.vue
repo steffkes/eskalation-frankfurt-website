@@ -18,32 +18,14 @@ useSeoMeta({
 <template>
   <section class="section">
     <div class="container is-max-desktop">
-      <div class="content">
-        <p class="is-size-4 has-text-weight-bold mb-3">Regeln &amp; Wertung</p>
-
-        <p class="is-size-5">
+      <PageIntro title="Regeln & Wertung">
+        <p>
           Zwei Läufe, zwei Wertungen, ein Feierabend. Das gilt für jede Ausgabe
           von Eskalation – von der Nullserie bis zum Regelbetrieb.
         </p>
-      </div>
+      </PageIntro>
 
-      <div class="columns is-mobile is-gapless ablauf mb-6">
-        <div class="column has-text-centered">
-          <p class="ablauf-nr">1</p>
-          <p class="ablauf-name">Kalibrierung</p>
-          <p class="ablauf-text">die Treppe steht</p>
-        </div>
-        <div class="column has-text-centered">
-          <p class="ablauf-nr">2</p>
-          <p class="ablauf-name">Abnahme</p>
-          <p class="ablauf-text">die Treppe fährt abwärts</p>
-        </div>
-        <div class="column has-text-centered">
-          <p class="ablauf-nr">⏻</p>
-          <p class="ablauf-name">Feierabend</p>
-          <p class="ablauf-text">danach startet niemand mehr</p>
-        </div>
-      </div>
+      <AblaufLeiste class="mb-6" />
 
       <h2 class="title is-4">Ausrüstung: ohne Atemschutz</h2>
 
@@ -271,29 +253,6 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.ablauf {
-  border-top: 3px solid #dab15e;
-  border-bottom: 3px solid #dab15e;
-  padding: 0.75rem 0;
-}
-
-.ablauf-nr {
-  font-size: clamp(1.3rem, 6.5vw, 2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  color: #8c6a22;
-}
-
-.ablauf-name {
-  font-weight: 700;
-}
-
-.ablauf-text {
-  font-size: 0.8rem;
-  color: #7a7a7a;
-  padding: 0 0.25rem;
-}
-
 .ergebnis th,
 .ergebnis td {
   font-size: 0.9rem;

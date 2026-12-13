@@ -1,21 +1,20 @@
 import type { RouterConfig } from "@nuxt/schema";
-import { istNullserie } from "~/nullserie.js";
+import { istNullserie, nullseriePfad, UMBENANNT } from "~/nullserie.js";
 
-// Auf der Subdomain gibt es nur die Nullserie (ohne /nullserie davor),
-// auf der Hauptseite alles andere. Seitennamen → Pfad auf der Subdomain:
-const NULLSERIE: Record<string, string> = {
-  nullserie: "/",
-  "nullserie-regeln": "/regeln",
-  "nullserie-anmeldung": "/anmeldung",
-  "nullserie-angemeldet": "/angemeldet",
-  "en-pilot-run": "/en",
-};
-
+// Auf der Subdomain gibt es nur die Nullserie (pages/nullserie/… ohne /nullserie davor,
+// dazu pages/en/pilot-run als /en), auf der Hauptseite alles andere.
 export default <RouterConfig>{
   routes: (_routes) => {
     const aufNullserie = istNullserie(useRequestURL().host);
-    return _routes
-      .filter((r) => (String(r.name) in NULLSERIE) === aufNullserie)
-      .map((r) => (aufNullserie ? { ...r, path: NULLSERIE[String(r.name)] } : r));
+    const routen = _routes
+      .filter((r) => (nullseriePfad(r.path) !== null) === aufNullserie)
+      .map((r) => (aufNullserie ? { ...r, path: nullseriePfad(r.path)! } : r));
+    if (!aufNullserie) return routen;
+    // verschobene Seiten (Server leitet mit 301 um, das hier gilt für Links in der App)
+    const umleitungen = Object.entries(UMBENANNT).map(([path, redirect]) => ({
+      path,
+      redirect,
+    }));
+    return [...routen, ...umleitungen];
   },
 };

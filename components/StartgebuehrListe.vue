@@ -1,0 +1,115 @@
+<!-- Alle Preisstufen der Nullserie, teuerste oben; Daten aus startgebuehr.js -->
+<script setup>
+import { stufen, aktiveStufe } from "~/startgebuehr.js";
+
+// status: "abgelaufen" (grau) · "aktiv" (gold) · ohne = kommt noch (normal)
+const aktiv = aktiveStufe();
+const gebuehren = stufen
+  .map((s, i) => ({
+    ...s,
+    status: i < aktiv ? "abgelaufen" : i === aktiv ? "aktiv" : undefined,
+  }))
+  .reverse();
+</script>
+
+<template>
+  <ul class="gebuehren">
+    <li v-for="g in gebuehren" :key="g.key" class="gebuehr" :class="g.status">
+      <span class="gebuehr-zeile">
+        <span class="gebuehr-name">
+          <span class="label-zeile">
+            <span class="fakt-label">{{ g.label }}</span>
+            <span class="fakt-text">{{ g.text }}</span>
+          </span>
+          <span v-if="g.key === 'kaltstart'" class="fakt-text">
+            Die Maschine war noch kalt, nicht mal der Termin stand fest. Wer da
+            schon eingestiegen ist, hat uns blind vertraut. Danke dafür!
+          </span>
+        </span>
+        <span class="fakt-zahl">{{ g.preis }}</span>
+      </span>
+    </li>
+  </ul>
+</template>
+
+<style scoped>
+.gebuehren {
+  border-top: 3px solid #dab15e;
+  border-bottom: 3px solid #dab15e;
+}
+
+.gebuehr-zeile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.label-zeile {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.gebuehr + .gebuehr {
+  border-top: 1px solid var(--bulma-border-weak);
+}
+
+.gebuehr-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.fakt-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  background: var(--bulma-scheme-main-ter);
+  color: var(--bulma-text-strong);
+}
+
+.fakt-text {
+  font-size: 0.8rem;
+  color: var(--bulma-text-weak);
+}
+
+.fakt-zahl {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.1;
+  font-size: clamp(1.3rem, 6vw, 1.75rem);
+  color: #8c6a22;
+}
+
+.gebuehr.abgelaufen .gebuehr-name,
+.gebuehr.abgelaufen .fakt-zahl {
+  opacity: 0.4;
+}
+
+.gebuehr.aktiv {
+  background: rgba(218, 177, 94, 0.12);
+}
+
+.gebuehr.aktiv .fakt-label {
+  background: #dab15e;
+  color: #09090b;
+}
+
+.gebuehr.aktiv .fakt-text {
+  color: var(--bulma-text-strong);
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .fakt-zahl {
+    color: #dab15e;
+  }
+}
+</style>
