@@ -110,6 +110,11 @@ useSeoMeta({
         <p>
           Jetzt fährt sie dir entgegen. Immer nur eine Person auf der Treppe.
         </p>
+      </div>
+
+      <TreppenFakten class="mb-5" />
+
+      <div class="content">
         <p>
           Frauen und Männer haben je eine Startliste, sortiert nach
           Kalibrierungszeit. <strong>Gestartet wird abwechselnd aus beiden,

@@ -1,12 +1,5 @@
 <script setup>
 const { event } = await useEvent();
-
-// 47 m total (42 m reine Förderlänge), 0,5 m/s, 90–97 s Fahrzeit
-const fakten = [
-  { zahl: "47 m", text: "Länge" },
-  { zahl: "1,8 km/h", text: "Tempo" },
-  { zahl: "~95 s", text: "Fahrzeit" },
-];
 </script>
 
 <template>
@@ -30,12 +23,7 @@ const fakten = [
         </p>
       </div>
 
-      <div class="columns is-mobile is-gapless fakten mb-5">
-        <div v-for="f in fakten" :key="f.zahl" class="column has-text-centered">
-          <p class="fakt-zahl">{{ f.zahl }}</p>
-          <p class="fakt-text">{{ f.text }}</p>
-        </div>
-      </div>
+      <TreppenFakten class="mb-5" />
 
       <div class="hinweis mb-5">
         <p class="hinweis-titel">2027: nur auf Einladung</p>
@@ -190,25 +178,6 @@ const fakten = [
 </template>
 
 <style scoped>
-.fakten {
-  border-top: 3px solid #dab15e;
-  border-bottom: 3px solid #dab15e;
-  padding: 0.75rem 0;
-}
-
-.fakt-zahl {
-  font-size: clamp(1.4rem, 7vw, 2rem);
-  white-space: nowrap;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #8c6a22;
-}
-
-.fakt-text {
-  font-size: 0.8rem;
-  color: #7a7a7a;
-}
-
 .cta {
   background: #dab15e;
   border-color: #dab15e;
