@@ -22,7 +22,7 @@ const gebuehren = stufen
             <span class="fakt-text">{{ g.text }}</span>
           </span>
           <span v-if="g.key === 'kaltstart'" class="fakt-text">
-            Die Maschine war noch kalt, nicht mal der Termin stand fest. Wer da
+            Die Maschine war noch kalt, nicht einmal der Termin stand fest. Wer da
             schon eingestiegen ist, hat uns blind vertraut. Danke dafür!
           </span>
         </span>

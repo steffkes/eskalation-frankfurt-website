@@ -39,7 +39,9 @@ useSeoMeta({
             <NuxtLink to="/wettkampf/regeln">Regeln und Ausrüstung</NuxtLink> lesen.
           </li>
           <li>
-            Zeitplan, Cut-offs und Feierabend folgen per Mail.
+            Den vorläufigen
+            <NuxtLink to="/wettkampf/zeitplan">Zeitplan</NuxtLink> gibt es
+            schon. Startabstände und Cut-offs folgen per Mail.
           </li>
         </ul>
 

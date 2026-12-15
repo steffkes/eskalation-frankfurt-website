@@ -42,7 +42,7 @@ const wettkaempfe = [
 
         <p>
           <strong>Warum gerade du?</strong> Nicht, weil du schneller bist als
-          andere. Sondern weil du schon mal dabei warst, als etwas zum ersten
+          andere. Sondern weil du schon einmal dabei warst, als etwas zum ersten
           Mal lief.
         </p>
         <p>
@@ -51,7 +51,7 @@ const wettkaempfe = [
           gestartet. Genau diese Einstellung braucht die Nullserie.
         </p>
         <p>
-          Wie schnell man sein muss, legen wir erst bei der Nullserie fest. Die
+          Wie schnell du sein musst, legen wir erst bei der Nullserie fest. Die
           Bestzeiten kommen, wenn alles steht.
         </p>
 
@@ -74,8 +74,9 @@ const wettkaempfe = [
           Deshalb gilt die G 26.3 bei Eskalation immer für alle.
         </p>
         <p>
-          Du kommst nicht aus Deutschland? Dann gilt das gleichwertige ärztliche
-          Attest aus deinem Land – die Tauglichkeit für Atemschutzgeräteträger.
+          Du kommst nicht aus Deutschland? Dann brauchst du die G 26.3 oder das
+          Gegenstück aus deinem Land – die Tauglichkeit für
+          Atemschutzgeräteträger.
         </p>
         <p>
           Dazu deine komplette Einsatzkleidung und dein eigenes
@@ -94,7 +95,7 @@ const wettkaempfe = [
         </summary>
         <p class="mt-3">
           Das freut uns riesig! Die Nullserie bleibt aber bei denen, die schon
-          mal ein erstes Mal mit uns gelaufen sind.
+          bei einer ersten Ausgabe mit uns gelaufen sind.
         </p>
         <p class="mb-4">
           Trag dich trotzdem ein: Wir melden uns, wenn Eskalation Essen losgeht

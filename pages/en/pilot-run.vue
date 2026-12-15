@@ -240,7 +240,7 @@ const gebuehren = stufen
             >There's no guaranteed start – the faster your Calibration, the
             safer your start.</strong
           >
-          <span class="tag is-warning is-light">time to be decided</span>
+          <span class="tag is-warning is-light">planned: 2 pm</span>
         </p>
       </div>
 
@@ -342,10 +342,9 @@ const gebuehren = stufen
 
       <div class="content">
         <ul>
-          <li>The exact time window</li>
           <li>How many entries we can take</li>
           <li>Start interval in the Calibration</li>
-          <li>The cut-offs and the time for Shutdown</li>
+          <li>The cut-offs</li>
         </ul>
 
         <p>

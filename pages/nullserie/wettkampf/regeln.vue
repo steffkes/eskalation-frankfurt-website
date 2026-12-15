@@ -63,8 +63,9 @@ useSeoMeta({
           Limit.
         </p>
         <p>
-          Du kommst nicht aus Deutschland? Dann gilt das gleichwertige ärztliche
-          Attest aus deinem Land – die Tauglichkeit für Atemschutzgeräteträger.
+          Du kommst nicht aus Deutschland? Dann brauchst du die G 26.3 oder das
+          Gegenstück aus deinem Land – die Tauglichkeit für
+          Atemschutzgeräteträger.
         </p>
 
         <p class="mb-2"><strong>Was nicht mitläuft</strong></p>

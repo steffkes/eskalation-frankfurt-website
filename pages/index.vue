@@ -28,8 +28,9 @@ const { event } = await useEvent();
       <div class="hinweis mb-5">
         <p class="hinweis-titel">2027: nur auf Einladung</p>
         <p>
-          Die erste Ausgabe ist die <strong>Nullserie</strong> – dabei sein
-          kann nur, wer eingeladen ist.
+          Die erste Ausgabe ist die <strong>Nullserie</strong>. So heißen in
+          der Industrie die ersten Stücke vom Band, bevor in Serie gefertigt
+          wird. Dabei sein kann nur, wer eingeladen ist.
         </p>
         <p class="mb-0">
           <strong>Ab 2028 ist die Treppe offen für alle.</strong>
@@ -86,6 +87,10 @@ const { event } = await useEvent();
             geschafft hat oder stehen bleibt, gegen den hat die Treppe gewonnen.
           </li>
         </ol>
+
+        <p class="is-size-5 has-text-weight-bold">
+          Ist sie zu stark, bist du zu schwach.
+        </p>
 
         <p>
           Gelaufen wird in kompletter Einsatzkleidung, mit Atemschutzgerät auf
@@ -154,9 +159,8 @@ const { event } = await useEvent();
 
     <div class="content">
       <p>
-        <strong>Du hast eine Einladung zur Nullserie?</strong> Trag dich
-        ein – wir melden uns per WhatsApp, sobald die Anmeldung zur
-        Nullserie offen ist.
+        <strong>Du hast eine Einladung zur Nullserie?</strong> Die Anmeldung
+        läuft. Den Link findest du in deiner Einladung.
       </p>
       <p>
         <strong>Noch nicht?</strong> Trag dich trotzdem ein: Wir melden uns,

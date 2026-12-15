@@ -29,8 +29,8 @@ useSeoMeta({
           </p>
 
           <p class="is-size-5 has-text-weight-bold">
-            Echte Zeit. Echte Wertung. Echte Sieger.<br />
-            Und eine Treppe, die nicht auf dich wartet.
+            Echte Zeit. Echte Wertung. Echte Sieger:innen.<br />
+            Dazu eine Treppe, die nicht auf dich wartet.
           </p>
 
           <p>
@@ -96,6 +96,9 @@ useSeoMeta({
             >Dein Ziel: oben ankommen. Ihr Ziel: dich wieder nach unten
             bringen.</strong
           >
+        </p>
+        <p class="is-size-5 has-text-weight-bold">
+          Ist sie zu stark, bist du zu schwach.
         </p>
         <p>
           <NuxtLink to="/wettkampf/regeln" class="has-text-weight-bold gold-link"
