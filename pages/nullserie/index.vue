@@ -55,20 +55,14 @@ useSeoMeta({
         </div>
       </div>
 
-      <div class="columns is-mobile is-gapless fakten mb-6">
-        <div class="column has-text-centered">
-          <p class="fakt-zahl">27.02.</p>
-          <p class="fakt-text">Samstag · 2027</p>
-        </div>
-        <div class="column has-text-centered">
-          <p class="fakt-zahl">10–14</p>
-          <p class="fakt-text">Uhr · geplant</p>
-        </div>
-        <div class="column has-text-centered">
-          <p class="fakt-zahl">MyZeil</p>
-          <p class="fakt-text">Frankfurt</p>
-        </div>
-      </div>
+      <FaktenLeiste
+        class="mb-5"
+        :fakten="[
+          { heading: 'Samstag', title: '27.02.', sub: '2027' },
+          { heading: 'Uhrzeit', title: '10–14', sub: 'geplant' },
+          { heading: 'Frankfurt', title: 'MyZeil' },
+        ]"
+      />
 
       <h2 class="title is-4">Nur auf Einladung</h2>
 
@@ -136,33 +130,7 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.fakten {
-  border-top: 3px solid #dab15e;
-  border-bottom: 3px solid #dab15e;
-  padding: 0.75rem 0;
-}
-
-.fakt-zahl {
-  font-size: clamp(1.3rem, 6.5vw, 2rem);
-  white-space: nowrap;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #8c6a22;
-}
-
-.fakt-text {
-  font-size: 0.8rem;
-  color: var(--bulma-text-weak);
-}
-
 .intro-reel .is-narrow {
   min-width: 326px;
-}
-
-/* dunkles Gold ist auf dunklem Grund zu schwach */
-@media (prefers-color-scheme: dark) {
-  .fakt-zahl {
-    color: #dab15e;
-  }
 }
 </style>

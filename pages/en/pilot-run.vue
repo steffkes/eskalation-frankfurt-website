@@ -110,20 +110,14 @@ const gebuehren = stufen
         </div>
       </div>
 
-      <div class="columns is-mobile is-gapless fakten mb-6">
-        <div class="column has-text-centered">
-          <p class="fakt-zahl">27 Feb</p>
-          <p class="fakt-text">Saturday · 2027</p>
-        </div>
-        <div class="column has-text-centered">
-          <p class="fakt-zahl">10–14</p>
-          <p class="fakt-text">h · planned</p>
-        </div>
-        <div class="column has-text-centered">
-          <p class="fakt-zahl">MyZeil</p>
-          <p class="fakt-text">Frankfurt</p>
-        </div>
-      </div>
+      <FaktenLeiste
+        class="mb-5"
+        :fakten="[
+          { heading: 'Saturday', title: '27 Feb', sub: '2027' },
+          { heading: 'Time', title: '10–14', sub: 'planned' },
+          { heading: 'Frankfurt', title: 'MyZeil' },
+        ]"
+      />
 
       <h2 class="title is-4">Invitation only</h2>
 
@@ -368,12 +362,6 @@ const gebuehren = stufen
 </template>
 
 <style scoped>
-.fakten {
-  border-top: 3px solid #dab15e;
-  border-bottom: 3px solid #dab15e;
-  padding: 0.75rem 0;
-}
-
 .fakt-zahl {
   font-size: clamp(1.3rem, 6.5vw, 2rem);
   white-space: nowrap;
