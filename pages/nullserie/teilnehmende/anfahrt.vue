@@ -59,6 +59,12 @@ const karte =
           </p>
         </div>
 
+        <h3>Mit Begleitung</h3>
+        <p>
+          Bring mit, wer dich anfeuern will. Das MyZeil hat an dem Tag ganz
+          normal geöffnet – wer zuschaut, kann vorher oder danach shoppen gehen.
+        </p>
+
         <h3>Mit Ausrüstung</h3>
         <p>
           Deine Einsatzkleidung und dein Atemschutzgerät bringst du selbst mit.

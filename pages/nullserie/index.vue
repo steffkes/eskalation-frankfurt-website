@@ -56,13 +56,17 @@ useSeoMeta({
       </div>
 
       <FaktenLeiste
-        class="mb-5"
+        class="mb-2"
         :fakten="[
           { heading: 'Samstag', title: '27.02.', sub: '2027' },
           { heading: 'Uhrzeit', title: '10–14', sub: 'geplant' },
           { heading: 'Frankfurt', title: 'MyZeil' },
         ]"
       />
+      <p class="mb-5">
+        Das MyZeil hat an dem Tag ganz normal geöffnet. Wer dich anfeuert, kann
+        vorher oder danach shoppen gehen.
+      </p>
 
       <h2 class="title is-4">Nur auf Einladung</h2>
 

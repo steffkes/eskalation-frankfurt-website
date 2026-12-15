@@ -111,13 +111,17 @@ const gebuehren = stufen
       </div>
 
       <FaktenLeiste
-        class="mb-5"
+        class="mb-2"
         :fakten="[
           { heading: 'Saturday', title: '27 Feb', sub: '2027' },
           { heading: 'Time', title: '10–14', sub: 'planned' },
           { heading: 'Frankfurt', title: 'MyZeil' },
         ]"
       />
+      <p class="mb-5">
+        MyZeil is open as usual that day. Whoever comes to cheer you on can go
+        shopping before or after.
+      </p>
 
       <h2 class="title is-4">Invitation only</h2>
 
