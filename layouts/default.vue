@@ -57,7 +57,7 @@ watch(
 const isActive = (item) =>
   item.children
     ? item.children.some((child) => route.path === child.to)
-    : route.path === item.to;
+    : route.path === ziel(item);
 
 // Sprachumschalter neben dem Titel, nur auf Seiten mit Gegenstück
 // (definePageMeta({ sprachen: { de: "/…", en: "/en/…" } }))
@@ -68,6 +68,11 @@ const aktiveSprache = computed(
     Object.keys(sprachen.value).find((k) => sprachen.value[k] === route.path),
 );
 
+// Auf /en: englische Beschriftung und englische Startseite (labelEn/toEn in nullserie.js)
+const englisch = computed(() => aktiveSprache.value === "en");
+const beschriftung = (item) => (englisch.value && item.labelEn) || item.label;
+const ziel = (item) => (englisch.value && item.toEn) || item.to;
+
 // Subdomain: Nullserie mit Unterseiten (nullserie.js); Hauptseite verlinkt nie zur Nullserie
 const navigation = aufNullserie
   ? nullserieNavigation
@@ -76,9 +81,14 @@ const navigation = aufNullserie
 // Anmelde-Button rechts in der Navigation, nur auf der Subdomain und solange eine Stufe gilt.
 // <a href> statt NuxtLink: /anmeldung leitet serverseitig zu Stripe weiter.
 const aktuelleStufe = aufNullserie ? stufen[aktiveStufe()] : null;
-const cta = aktuelleStufe
-  ? { label: `Anmelden: ${aktuelleStufe.preis}`, href: "/anmeldung" }
-  : null;
+const cta = computed(() =>
+  aktuelleStufe
+    ? {
+        label: `${englisch.value ? "Sign up" : "Anmelden"}: ${aktuelleStufe.preis}`,
+        href: "/anmeldung",
+      }
+    : null,
+);
 // Hinweis über jeder Seite der Nullserie (wie site.notice in der wettkampf-vorlage),
 // nicht auf der Einladungsseite selbst und nicht nach der Anmeldung
 const zeigeHinweis = computed(
@@ -216,7 +226,7 @@ useHead({
                         openDropdown =
                           openDropdown === item.label ? null : item.label
                       "
-                      >{{ item.label }}</a
+                      >{{ beschriftung(item) }}</a
                     >
                     <div class="navbar-dropdown">
                       <NuxtLink
@@ -225,17 +235,17 @@ useHead({
                         :to="child.to"
                         class="navbar-item"
                         :class="{ 'is-selected': isActive(child) }"
-                        >{{ child.label }}</NuxtLink
+                        >{{ beschriftung(child) }}</NuxtLink
                       >
                     </div>
                   </div>
 
                   <NuxtLink
                     v-else
-                    :to="item.to"
+                    :to="ziel(item)"
                     class="navbar-item"
                     :class="{ 'is-selected': isActive(item) }"
-                    >{{ item.label }}</NuxtLink
+                    >{{ beschriftung(item) }}</NuxtLink
                   >
                 </template>
               </div>
