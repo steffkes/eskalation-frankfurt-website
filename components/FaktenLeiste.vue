@@ -1,5 +1,7 @@
 <!-- Faktenleiste im klassischen Bulma-Level-Stil mit Goldakzent.
-     fakten: [{ heading, title, sub? }] -->
+     fakten: [{ heading, title, sub?, icon? }]
+     icon: "power" zeichnet ein SVG statt des Titels – ⏻ (U+23FB) fehlt
+     in vielen Android-Schriften. title bleibt als Text für Screenreader. -->
 <script setup>
 defineProps({ fakten: { type: Array, required: true } });
 </script>
@@ -13,7 +15,24 @@ defineProps({ fakten: { type: Array, required: true } });
     >
       <div>
         <p class="heading">{{ f.heading }}</p>
-        <p class="title is-3 is-size-4-mobile">{{ f.title }}</p>
+        <p class="title is-3 is-size-4-mobile">
+          <template v-if="f.icon === 'power'">
+            <svg
+              class="icon-power"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v9" />
+              <path d="M6.3 6.3a8 8 0 1 0 11.4 0" />
+            </svg>
+            <span class="is-sr-only">{{ f.title }}</span>
+          </template>
+          <template v-else>{{ f.title }}</template>
+        </p>
         <p v-if="f.sub" class="sub">{{ f.sub }}</p>
       </div>
     </div>
@@ -48,6 +67,12 @@ defineProps({ fakten: { type: Array, required: true } });
 .title {
   white-space: nowrap;
   color: #8c6a22;
+}
+
+.icon-power {
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.1em;
 }
 
 .sub {
