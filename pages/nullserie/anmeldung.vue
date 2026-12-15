@@ -59,7 +59,8 @@ useSeoMeta({
         <p>
           <strong>Du läufst allein, nicht im Team.</strong> Erst die stehende
           Treppe hoch, gegen die Uhr. Deine Zeit legt fest, wann du in der
-          Abnahme dran bist. Dann fährt sie dir entgegen.
+          Abnahme dran bist. Dann fährt sie dir entgegen. Feierabend ist zur
+          festen Uhrzeit, nicht erst, wenn alle gelaufen sind.
         </p>
       </div>
 

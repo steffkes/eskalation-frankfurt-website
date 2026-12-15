@@ -3,7 +3,7 @@
 const fakten = [
   { heading: "Kalibrierung", title: "1", sub: "die Treppe steht" },
   { heading: "Abnahme", title: "2", sub: "die Treppe fährt abwärts" },
-  { heading: "Feierabend", icon: "power", title: "Aus", sub: "danach startet niemand mehr" },
+  { heading: "Feierabend", icon: "power", title: "Aus", sub: "feste Uhrzeit, kein Start mehr" },
 ];
 </script>
 

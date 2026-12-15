@@ -236,12 +236,16 @@ const gebuehren = stufen
           <strong
             >Starts alternate between both lists, fastest first.</strong
           >
+          You don't race each other – no knockout, no head-to-head. Everyone
+          runs alone against the escalator and the clock. The lists only set
+          the order.
         </p>
 
         <h3 class="is-size-5">Shutdown</h3>
         <p>
           At a fixed time, it's over. Nobody starts the Acceptance Run after
-          that.
+          that. Unlike other races, it doesn't end once everyone has run: the
+          escalator is only ours until then.
           <strong
             >There's no guaranteed start – the faster your Calibration, the
             safer your start.</strong

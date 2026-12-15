@@ -125,6 +125,11 @@ useSeoMeta({
           eine Liste durch, geht es mit der anderen allein weiter.
         </p>
         <p>
+          <strong>Ihr lauft nicht gegeneinander.</strong> Kein K.-o.-System,
+          kein Duell. Jede:r läuft allein gegen die Treppe und die Uhr. Der
+          Wechsel legt nur die Reihenfolge fest.
+        </p>
+        <p>
           Gleiche Kalibrierungszeit? Dann startet die niedrigere Startnummer
           zuerst.
         </p>
@@ -152,6 +157,12 @@ useSeoMeta({
       <div class="content">
         <p>
           Zu einer festen Uhrzeit ist Schluss. Ab dann startet niemand mehr zur
+          Abnahme.
+        </p>
+        <p>
+          <strong>Anders als bei anderen Wettkämpfen:</strong> Schluss ist
+          nicht, wenn alle gelaufen sind. Die Treppe gehört uns nur bis zu
+          dieser Uhrzeit. Wer bis dahin nicht gestartet ist, läuft keine
           Abnahme.
           <span class="tag is-warning is-light">Uhrzeit je Wettkampf</span>
         </p>

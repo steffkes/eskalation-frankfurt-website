@@ -43,14 +43,15 @@ useSeoMeta({
           <span class="zeit">danach</span>
           <span>
             <strong>2. Abnahme.</strong> Die Treppe fährt dir entgegen. Die
-            Schnellsten der Kalibrierung starten zuerst.
+            Schnellsten der Kalibrierung starten zuerst, Frauen und Männer im
+            Wechsel. Jede:r läuft allein, niemand gegeneinander.
           </span>
         </li>
         <li>
           <span class="zeit">14:00</span>
           <span>
             <strong>Feierabend.</strong> Danach startet niemand mehr zur
-            Abnahme.
+            Abnahme – auch wenn noch nicht alle dran waren.
           </span>
         </li>
         <li>
