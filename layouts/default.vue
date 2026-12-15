@@ -79,13 +79,13 @@ const navigation = aufNullserie
   : [{ to: "/", label: "Startseite" }];
 
 // Anmelde-Button rechts in der Navigation, nur auf der Subdomain und solange eine Stufe gilt.
-// <a href> statt NuxtLink: /anmeldung leitet serverseitig zu Stripe weiter.
+// <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter.
 const aktuelleStufe = aufNullserie ? stufen[aktiveStufe()] : null;
 const cta = computed(() =>
   aktuelleStufe
     ? {
         label: `${englisch.value ? "Sign up" : "Anmelden"}: ${aktuelleStufe.preis}`,
-        href: "/anmeldung",
+        href: "/anmelden",
       }
     : null,
 );
@@ -94,7 +94,7 @@ const cta = computed(() =>
 const zeigeHinweis = computed(
   () =>
     aufNullserie &&
-    !["/teilnehmende/einladung", "/angemeldet", "/en"].includes(route.path),
+    !["/teilnehmende/einladung", "/angemeldet", "/anmeldung", "/en"].includes(route.path),
 );
 
 useHead({

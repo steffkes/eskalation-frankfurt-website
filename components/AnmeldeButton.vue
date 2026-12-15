@@ -1,5 +1,5 @@
 <!-- Anmelde-Button mit der Gebühr, die heute gilt, darunter die Zahl der Buchungen.
-     <a href> statt NuxtLink: /anmeldung leitet serverseitig zu Stripe weiter
+     <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter
      (server/middleware/anmeldung.ts), das muss ein echter Seitenaufruf sein. -->
 <script setup>
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
@@ -38,7 +38,7 @@ const zuletzt = computed(() => {
 <template>
   <div v-if="aktuell" class="anmelde-button">
     <p class="mb-2">
-      <a href="/anmeldung" class="button is-medium is-fullwidth cta has-text-weight-bold">
+      <a href="/anmelden" class="button is-medium is-fullwidth cta has-text-weight-bold">
         Anmelden: {{ aktuell.preis }}
       </a>
     </p>

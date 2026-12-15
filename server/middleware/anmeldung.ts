@@ -1,7 +1,7 @@
 // Übergangslösung, bis die Anmeldung über race result läuft:
-// /anmeldung auf der Nullserie-Subdomain leitet auf den Stripe Payment Link der Stufe weiter,
+// /anmelden auf der Nullserie-Subdomain leitet auf den Stripe Payment Link der Stufe weiter,
 // die heute gilt. Die Links stehen nur hier, nie im Code für den Browser.
-// Sobald race result in pages/nullserie/anmeldung.vue eingetragen ist,
+// Sobald race result in pages/nullserie/anmeldung.vue eingebunden ist,
 // diese Datei löschen.
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
 import { istNullserie } from "~/nullserie.js";
@@ -14,7 +14,7 @@ const ZAHLUNG: Record<string, string> = {
 
 export default defineEventHandler((event) => {
   const url = getRequestURL(event);
-  if (!istNullserie(url.host) || url.pathname.replace(/\/$/, "") !== "/anmeldung") {
+  if (!istNullserie(url.host) || url.pathname.replace(/\/$/, "") !== "/anmelden") {
     return;
   }
   const zahlung = ZAHLUNG[stufen[aktiveStufe()]?.key];

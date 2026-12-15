@@ -329,7 +329,7 @@ const gebuehren = stufen
       </p>
 
       <p v-if="aktuell" class="mt-5 mb-2">
-        <a href="/anmeldung" class="button is-medium is-fullwidth cta">
+        <a href="/anmelden" class="button is-medium is-fullwidth cta">
           Sign up now – {{ aktuell.preis }}
         </a>
       </p>
