@@ -20,8 +20,9 @@ useSeoMeta({
     <div class="container is-max-desktop">
       <PageIntro title="Regeln & Wertung">
         <p>
-          Zwei Läufe, zwei Wertungen, ein Feierabend. Das gilt für jede Ausgabe
-          von Eskalation – von der Nullserie bis zum Regelbetrieb.
+          Zwei Läufe, zwei Wertungen, ein Feierabend. Du läufst allein, nicht im
+          Team. Das gilt für jede Ausgabe von Eskalation – von der Nullserie bis
+          zum Regelbetrieb.
         </p>
       </PageIntro>
 

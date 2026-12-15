@@ -75,6 +75,7 @@ const { event } = await useEvent();
       <h2 class="title is-4 mt-6">Zwei Runden gegen die Maschine</h2>
 
       <div class="content">
+        <p><strong>Du läufst allein, nicht im Team.</strong></p>
         <ol>
           <li>
             <strong>Kalibrierung:</strong> Die Rolltreppe steht still – du

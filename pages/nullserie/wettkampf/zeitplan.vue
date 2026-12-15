@@ -74,7 +74,8 @@ useSeoMeta({
 
       <div class="content">
         <p>
-          Wahrscheinlich bist du nicht allein auf der Treppe. Hinter dir geht es
+          Du läufst für dich, aber wahrscheinlich nicht allein auf der Treppe.
+          Hinter dir geht es
           los, sobald eine feste Zeit um ist – oder sobald du eine Markierung
           passierst. Die liegt auf halber oder Dreiviertel-Höhe.
           <span class="tag is-warning is-light">wird festgelegt</span>

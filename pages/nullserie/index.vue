@@ -89,7 +89,8 @@ useSeoMeta({
 
       <div class="content">
         <p>
-          Erst läufst du die stehende Treppe hoch, gegen die Uhr. Deine Zeit
+          <strong>Du läufst allein, nicht im Team.</strong> Erst die stehende
+          Treppe hoch, gegen die Uhr. Deine Zeit
           legt fest, wann du in der Abnahme dran bist. Dann fährt sie dir
           entgegen.
           <strong

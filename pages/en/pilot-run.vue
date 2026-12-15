@@ -203,6 +203,7 @@ const gebuehren = stufen
       <h2 class="title is-4 mt-6">Two rounds against the escalator</h2>
 
       <div class="content">
+        <p><strong>You run solo, not as a team.</strong></p>
         <h3 class="is-size-5">1. Calibration – the escalator stands still</h3>
         <p>
           Everyone runs. You go up like a normal staircase, against the clock.
@@ -211,7 +212,8 @@ const gebuehren = stufen
           >
         </p>
         <p>
-          You probably won't be alone on the escalator. The next runner starts
+          You run on your own, but probably not alone on the escalator. The
+          next runner starts
           after a fixed time – or once you pass a marker at half or
           three-quarter height.
           <span class="tag is-warning is-light">to be decided</span>
