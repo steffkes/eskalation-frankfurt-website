@@ -51,6 +51,7 @@ const bilder = [
             <img
               :src="`/images/impressionen/${bild.src}.jpg`"
               :alt="bild.alt"
+              class="has-radius-normal"
               loading="lazy"
             />
           </figure>
@@ -61,8 +62,8 @@ const bilder = [
 </template>
 
 <style scoped>
+/* Bulma kennt kein object-fit: ohne würden die Fotos in den Seitenverhältnis-Boxen verzerrt */
 .image img {
   object-fit: cover;
-  border-radius: var(--bulma-radius);
 }
 </style>
