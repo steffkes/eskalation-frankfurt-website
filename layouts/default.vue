@@ -137,10 +137,10 @@ useHead({
 
       <!-- Bildmarke + Datum: Desktop oben auf Höhe der Navigation, mobil am unteren Rand des Bilds -->
       <div class="hero-brand">
-        <!-- Titel steht nicht mehr im Text: die Bildmarke trägt den Namen als Überschrift -->
+        <!-- Titel steht nicht mehr im Text: das Logo (Bildmarke + Schriftzug) ist die Überschrift -->
         <h1 class="hero-logo">
           <NuxtLink to="/">
-            <img src="/images/bildmarke.svg" :alt="event.name" />
+            <img src="/images/logo.svg" :alt="event.name" />
           </NuxtLink>
         </h1>
 
@@ -346,7 +346,7 @@ useHead({
 }
 /* feste Breite statt width: auto, sonst verschwinden SVGs ohne width/height */
 .hero-logo {
-  flex: 0 1 160px;
+  flex: 0 1 220px;
   min-width: 0;
 }
 .hero-logo img {
