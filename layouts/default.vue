@@ -37,7 +37,7 @@ useSeoMeta({
   ogImageWidth: 1200,
   ogImageHeight: 630,
   ogImageAlt:
-    "Blick von oben auf die lange, leere Rolltreppe im MyZeil in Frankfurt, ganz unten ein Feuerwehrmann in Einsatzkleidung",
+    "Blick von oben auf die lange, leere Rolltreppe im MyZeil in Frankfurt, ganz unten ein Feuerwehrmann in Einsatzkleidung. Unten links das Logo von Eskalation Frankfurt, rechts das Datum: Samstag, 27. Februar 2027",
   twitterTitle: shareTitle,
   twitterDescription: event.description,
 });
