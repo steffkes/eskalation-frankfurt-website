@@ -36,10 +36,12 @@ const zeigeHinweis = computed(
     <template v-if="aktuelleStufe" #nav-end="{ englisch }">
       <div class="navbar-item">
         <!-- Preis erst ab 1216 px: zwischen 1024 und 1215 px ist die Leiste sonst zu breit -->
-        <a href="/anmelden" class="button cta has-text-weight-bold"
+        <a href="/anmelden" class="button is-fullwidth cta has-text-weight-bold"
           >{{ englisch ? "Sign up" : "Anmelden"
           }}<span class="is-hidden-desktop-only">: {{ aktuelleStufe.preis }}</span></a
         >
+        <!-- im mobilen Menü die Skala darunter, ohne Worte -->
+        <Auslastung kompakt class="is-hidden-desktop mt-2" />
       </div>
     </template>
 
