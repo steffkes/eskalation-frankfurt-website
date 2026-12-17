@@ -5,7 +5,6 @@ const text =
 
 useSeoMeta({
   title: "Zeitplan",
-  robots: "noindex, nofollow",
   description: text,
   ogTitle: titel,
   ogDescription: text,

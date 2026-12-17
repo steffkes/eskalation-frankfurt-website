@@ -10,7 +10,6 @@ const text =
 useHead({ htmlAttrs: { lang: "en" } });
 useSeoMeta({
   title: "Pilot Run",
-  robots: "noindex, nofollow",
   description: text,
   ogTitle: titel,
   ogDescription: text,

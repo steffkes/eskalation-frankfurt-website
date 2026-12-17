@@ -5,7 +5,6 @@ const text =
 
 useSeoMeta({
   title: "Impressionen",
-  robots: "noindex, nofollow",
   description: text,
   ogTitle: titel,
   ogDescription: text,

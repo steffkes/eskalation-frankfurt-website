@@ -7,7 +7,6 @@ const nullserieText =
 
 useSeoMeta({
   title: "Nullserie",
-  robots: "noindex, nofollow",
   description: nullserieText,
   ogTitle: nullserieTitel,
   ogDescription: nullserieText,
