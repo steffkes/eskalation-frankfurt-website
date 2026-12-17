@@ -1,0 +1,27 @@
+// Was Eskalation Frankfurt anders macht als die Defaults im Competitions-Layer
+// (layers/dev-competitions/app.config.ts bzw. github:steffkes/competitions-layer).
+export default defineAppConfig({
+  competition: {
+    // Hauptseite; die Nullserie bringt ihre eigene Navigation mit (layouts/default.vue)
+    navigation: [{ to: "/", label: "Startseite" }],
+
+    og: {
+      imageAlt:
+        "Blick von oben auf die lange, leere Rolltreppe im MyZeil in Frankfurt, ganz unten ein Feuerwehrmann in Einsatzkleidung. Unten links das Logo von Eskalation Frankfurt, rechts das Datum: Samstag, 27. Februar 2027",
+    },
+
+    partners: [
+      {
+        name: "MyZeil Frankfurt",
+        url: "//www.myzeil.de",
+        logo: "/partner/myzeil.svg",
+      },
+      {
+        name: "Johanniter",
+        url: "//www.johanniter.de",
+        logo: "/partner/johanniter.svg",
+        size: "is-5-tablet is-8-mobile",
+      },
+    ],
+  },
+});

@@ -14,7 +14,9 @@ export default defineNuxtConfig({
   },
   extends: devLayer
     ? []
-    : [["github:steffkes/competitions-layer", { install: true }]],
+    : // Frankfurt läuft auf eigenem Layer-Branch, bis Layout und Bausteine
+      // für alle Wettkampfseiten taugen (dann zurück auf main)
+      [["github:steffkes/competitions-layer#eskalation-frankfurt", { install: true }]],
   modules: ["@nuxtjs/plausible"],
   // Domain setzt plugins/plausible-domain.client.js aus dem Hostnamen
   plausible: {},
