@@ -53,6 +53,11 @@ const danach = aktiv < 0 ? [] : stufen.slice(aktiv + 1);
           deine Zeit legt deinen Startplatz fest. Dann in der
           <strong>Abnahme</strong>: Die Treppe fährt dir entgegen.
         </p>
+      </div>
+
+      <TaktLeiste class="mb-5" />
+
+      <div class="content">
         <p>
           Die Nullserie ist die erste Ausgabe. So heißen in der Industrie die
           ersten Stücke vom Band, bevor in Serie gefertigt wird. Es wird
@@ -86,6 +91,11 @@ const danach = aktiv < 0 ? [] : stufen.slice(aktiv + 1);
           festen Uhrzeit. Die Treppe gehört uns nur bis dahin.
           <span class="tag is-warning">vorläufig</span> <NuxtLink
             to="/wettkampf/zeitplan" class="gold-link">Zeitplan →</NuxtLink>
+        </p>
+        <p>
+          <strong>Du suchst dir keine Startzeit aus.</strong> Alle laufen die
+          Kalibrierung gleich zu Beginn. Danach bestimmt deine Zeit, wann du in
+          der Abnahme dran bist – plan den Tag bis Feierabend ein.
         </p>
         <p>
           <strong>Es kann sein, dass sie dir nicht entgegenfährt.</strong> Wer

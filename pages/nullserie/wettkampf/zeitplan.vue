@@ -32,7 +32,7 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">10:00</span>
+          <span class="zeit">10:00–10:45</span>
           <span>
             <strong>1. Kalibrierung.</strong> Alle laufen die stehende Treppe
             hoch. Deine Zeit legt deinen Startplatz in der Abnahme fest.
@@ -67,6 +67,28 @@ useSeoMeta({
           laufenden Betrieb:
           <strong>15 Minuten wir, 15 Minuten Besucher.</strong>
           Dazwischen wird die Treppe geleert und umgestellt.
+        </p>
+      </div>
+
+      <TaktLeiste class="mb-5" />
+
+      <h2 class="title is-4 mt-6">Keine Startslots</h2>
+
+      <div class="content">
+        <p>
+          Du suchst dir keine Startzeit aus. Die Kalibrierung läuft gleich zu
+          Beginn, in den ersten beiden Takten von 10:00 bis 10:45. Da laufen
+          alle. Innerhalb dieser Zeit können wir die Reihenfolge etwas
+          verschieben, mehr nicht.
+        </p>
+        <p>
+          Danach bestimmt deine Kalibrierungszeit, wann du in der Abnahme dran
+          bist. Ob du überhaupt dran bist, hängt davon ab, wie viele Schnellere
+          vor dir laufen. Um 14:00 ist Feierabend.
+        </p>
+        <p>
+          <strong>Heißt für dich:</strong> Hol deine Startnummer bis 09:30 ab
+          und plan den Tag bis Feierabend ein.
         </p>
       </div>
 
