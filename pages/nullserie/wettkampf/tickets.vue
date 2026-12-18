@@ -26,7 +26,7 @@ useSeoMeta({
         Wer zu spät kommt, zahlt drauf.
       </p>
 
-      <AnmeldeButton class="mt-5" />
+      <AnmeldeButton class="mt-5" :preisstufen="false" />
 
       <h2 class="title is-4 mt-6">Wer sich anmelden kann</h2>
 

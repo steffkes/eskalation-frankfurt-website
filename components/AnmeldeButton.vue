@@ -1,20 +1,72 @@
-<!-- Anmelde-Button mit der Gebühr, die heute gilt, darunter die Auslastung.
+<!-- Anmelde-Button mit der Gebühr, die heute gilt, darunter ausklappbar die
+     Preisstufen und die Auslastung.
+     preisstufen (Standard an): aus, wo die Liste schon darüber steht.
      <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter
      (server/middleware/anmeldung.ts), das muss ein echter Seitenaufruf sein. -->
 <script setup>
-import { stufen, aktiveStufe } from "~/startgebuehr.js";
+import { stufen, aktiveStufe, restTage } from "~/startgebuehr.js";
 
-const aktuell = stufen[aktiveStufe()];
+defineProps({
+  // aus auf /wettkampf/tickets, dort steht die Liste schon drüber
+  preisstufen: { type: Boolean, default: true },
+});
+
+const aktiv = aktiveStufe();
+const aktuell = stufen[aktiv];
+const naechste = stufen[aktiv + 1];
+const rest = restTage(aktiv);
+
+const restText = !rest
+  ? null
+  : rest === 1
+    ? "Nur noch heute"
+    : `Noch ${rest} Tage`;
 </script>
 
 <template>
   <div v-if="aktuell" class="anmelde-button">
     <p class="mb-2">
-      <a href="/anmelden" class="button is-medium is-fullwidth cta has-text-weight-bold">
+      <a
+        href="/anmelden"
+        class="button is-medium is-fullwidth cta has-text-weight-bold"
+      >
         Anmelden: {{ aktuell.preis }}
       </a>
+    </p>
+
+    <details v-if="preisstufen" class="preisstufen">
+      <summary class="is-flex is-justify-content-space-between is-size-7">
+        <span v-if="restText">
+          <strong>{{ restText }} {{ aktuell.preis }}</strong
+          ><template v-if="naechste">, danach {{ naechste.preis }}</template>
+        </span>
+        <span v-else><strong>Aktuell {{ aktuell.preis }}</strong></span>
+        <span class="has-text-grey">Alle Preisstufen</span>
+      </summary>
+      <StartgebuehrListe class="mt-2" />
+    </details>
+    <p v-else-if="restText" class="is-size-7">
+      <strong>{{ restText }} {{ aktuell.preis }}</strong
+      ><template v-if="naechste">, danach {{ naechste.preis }}</template>
     </p>
 
     <Auslastung class="mt-4" />
   </div>
 </template>
+
+<style scoped>
+.preisstufen summary {
+  cursor: pointer;
+  list-style: none;
+  gap: 0.75rem;
+}
+.preisstufen summary::-webkit-details-marker {
+  display: none;
+}
+.preisstufen summary > :last-child::after {
+  content: " ▾";
+}
+.preisstufen[open] summary > :last-child::after {
+  content: " ▴";
+}
+</style>

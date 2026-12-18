@@ -51,3 +51,9 @@ export function heute() {
 export function aktiveStufe(tag = heute()) {
   return stufen.findIndex((s) => !s.ausverkauft && (!s.bis || tag <= s.bis));
 }
+
+// Resttage der Stufe i, heute mitgezählt; null ohne Ende (Volllast)
+export function restTage(i, tag = heute()) {
+  const bis = stufen[i]?.bis;
+  return bis ? Math.round((Date.parse(bis) - Date.parse(tag)) / 86400000) + 1 : null;
+}
