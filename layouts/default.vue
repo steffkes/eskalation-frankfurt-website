@@ -18,11 +18,18 @@ const navigation = aufNullserie ? nullserieNavigation : undefined;
 const aktuelleStufe = aufNullserie ? stufen[aktiveStufe()] : null;
 
 // Hinweis über jeder Seite der Nullserie (wie site.notice in der wettkampf-vorlage),
-// nicht auf der Einladungsseite selbst und nicht nach der Anmeldung
+// nicht auf der Einladungsseite selbst, nicht auf der Sonderfreigabe (die ist die Ausnahme)
+// und nicht nach der Anmeldung
 const zeigeHinweis = computed(
   () =>
     aufNullserie &&
-    !["/teilnehmende/einladung", "/angemeldet", "/anmeldung", "/en"].includes(route.path),
+    ![
+      "/teilnehmende/einladung",
+      "/teilnehmende/sonderfreigabe",
+      "/angemeldet",
+      "/anmeldung",
+      "/en",
+    ].includes(route.path),
 );
 </script>
 
