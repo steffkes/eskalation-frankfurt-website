@@ -1,3 +1,5 @@
+<!-- Einzelner Instagram-Beitrag, eingebettet über Instagrams embed.js.
+     url: Link zum Beitrag (Pflicht). -->
 <script setup>
 const { url } = defineProps({
   url: { type: String, required: true },

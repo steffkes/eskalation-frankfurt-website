@@ -1,7 +1,7 @@
+<!-- Wartelisten-/Interessenformular, landet in Airtable.
+     nullserie: Variante für Leute ohne bisherigen Wettkampf, markiert den Eintrag.
+     en: englische Texte (nur zusammen mit nullserie, /en/pilot-run). -->
 <script setup>
-// nullserie: form on /nullserie for people who weren't at one of the past
-// competitions but still want in; flags the Airtable entry automatically
-// en: English texts (for /en/pilot-run, only together with nullserie)
 const { nullserie, en } = defineProps({ nullserie: Boolean, en: Boolean });
 const t = en
   ? {
