@@ -5,9 +5,10 @@
 // → was du brauchst → was es kostet → anmelden.
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
 
-const titel = "Eskalation Frankfurt · Nullserie · Sonderfreigabe";
+// Vorschau beim Teilen (WhatsApp & Co.): wer, was, wann, wo
+const titel = "Sonderfreigabe für Nullserie @ Eskalation Frankfurt";
 const text =
-  "Die Nullserie ist nur auf Einladung. Für dich machen wir eine Ausnahme: die Sonderfreigabe.";
+  "Die Nullserie ist nur auf Einladung. Für dich machen wir eine Ausnahme: die Sonderfreigabe. Treppenlauf gegen die Rolltreppe · Sa, 27.02.2027 · MyZeil Frankfurt";
 
 useSeoMeta({
   title: "Sonderfreigabe",
