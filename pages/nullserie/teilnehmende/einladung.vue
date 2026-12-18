@@ -86,7 +86,7 @@ const wettkaempfe = [
         </p>
       </div>
 
-      <AnmeldeButton class="mt-5" />
+      <Startgebuehr class="mt-6" />
 
       <details class="warteliste mt-6">
         <summary class="has-text-weight-bold">

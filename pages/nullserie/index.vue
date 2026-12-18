@@ -116,19 +116,7 @@ useSeoMeta({
         Ja bist du deppert 🙈
       </QuoteElement>
 
-      <h2 class="title is-4 mt-6">Startgebühr</h2>
-
-      <div class="content">
-        <p>
-          Je früher du dich anmeldest, desto günstiger. Wer zu spät kommt, zahlt
-          drauf.
-          <NuxtLink to="/wettkampf/tickets" class="gold-link"
-            >Alle Preisstufen →</NuxtLink
-          >
-        </p>
-      </div>
-
-      <AnmeldeButton />
+      <Startgebuehr class="mt-6" />
 
       <p class="is-size-5 has-text-weight-bold mt-6">
         Steig auf. Oder die Treppe schickt dich zurück. 🦾

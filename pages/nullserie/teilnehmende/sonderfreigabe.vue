@@ -3,7 +3,6 @@
 // Nicht in der Navigation, nicht in der Sitemap, nicht in Suchmaschinen.
 // Reihenfolge: worum es geht → warum du dabei bist → worauf du dich einstellst
 // → was du brauchst → was es kostet → anmelden.
-import { stufen, aktiveStufe } from "~/startgebuehr.js";
 
 // Vorschau beim Teilen (WhatsApp & Co.): wer, was, wann, wo
 const titel = "Sonderfreigabe für Nullserie @ Eskalation Frankfurt";
@@ -20,10 +19,6 @@ useSeoMeta({
   twitterDescription: text,
 });
 
-// heutige Stufe und die teureren danach – damit der Preis nie veraltet
-const aktiv = aktiveStufe();
-const aktuell = stufen[aktiv];
-const danach = aktiv < 0 ? [] : stufen.slice(aktiv + 1);
 </script>
 
 <template>
@@ -116,23 +111,9 @@ const danach = aktiv < 0 ? [] : stufen.slice(aktiv + 1);
             >Ausrüstung im Detail →</NuxtLink
           >
         </p>
-
-        <template v-if="aktuell">
-          <h3>Was es kostet</h3>
-          <p>
-            <!-- teuer → günstig wie überall (Styleguide); text endet mit Punkt: „ab 11.01.“ -->
-            <template v-if="danach.length">
-              {{ [...danach].reverse().map((s) => `${s.preis} ${s.text}`).join(", ") }}
-              –
-            </template>
-            <strong>aktuell {{ aktuell.preis }} {{ aktuell.text }}</strong> <NuxtLink to="/wettkampf/tickets" class="gold-link"
-              >Alle Preisstufen →</NuxtLink
-            >
-          </p>
-        </template>
       </div>
 
-      <AnmeldeButton class="mt-5" />
+      <Startgebuehr titel="Was es kostet" class="mt-6" />
 
       <p class="mt-6">
         <NuxtLink to="/teilnehmende/anfahrt" class="gold-link"
