@@ -1,3 +1,21 @@
+import { stufen } from "./startgebuehr.js";
+
+// Startgebühr-Stufen als schema.org-Offers (Preise/Fristen nur in startgebuehr.js)
+const offers = stufen.map((stufe, i) => {
+  const vorher = stufen[i - 1]?.bis;
+  return {
+    "@type": "Offer",
+    name: stufe.label,
+    price: parseInt(stufe.preis, 10),
+    priceCurrency: "EUR",
+    url: "https://nullserie.eskalation-frankfurt.de/wettkampf/tickets",
+    availability: stufe.ausverkauft ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+    // ab dem Tag nach dem Ende der vorigen Stufe, bis einschließlich `bis`
+    ...(vorher && { validFrom: new Date(Date.parse(vorher) + 86400000).toISOString().slice(0, 10) }),
+    ...(stufe.bis && { validThrough: stufe.bis }),
+  };
+});
+
 // schema.org data, also rendered as JSON-LD on every page
 export const event = {
   "@context": "https://schema.org",
@@ -5,6 +23,9 @@ export const event = {
   url: "https://eskalation-frankfurt.de",
   name: "Eskalation Frankfurt",
   startDate: "2027-02-27",
+  endDate: "2027-02-27",
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   description:
     "Der Treppenlauf für Feuerwehrleute gegen die Rolltreppe: rauf, während sie runterfährt. Erste Ausgabe am Samstag, 27. Februar 2027 im MyZeil in Frankfurt am Main – nur auf Einladung, ab 2028 für alle.",
   location: {
@@ -21,9 +42,15 @@ export const event = {
   organizer: {
     "@type": "Person",
     name: "Stefan Matheis",
+    url: "https://eskalation-frankfurt.de",
     email: "mailto:stefan.matheis@eskalation-frankfurt.de",
     telephone: "+49 160 970 48 114",
   },
+  performer: {
+    "@type": "PerformingGroup",
+    name: "Feuerwehrleute",
+  },
+  offers,
 };
 
 // shown below the event name, not part of the schema.org data
