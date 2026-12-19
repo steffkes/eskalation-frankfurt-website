@@ -76,6 +76,11 @@ const zeigeHinweis = computed(
   --bulma-primary-h: 40deg;
   --bulma-primary-s: 63%;
   --bulma-primary-l: 61%;
+  /* is-danger als Ampelrot mit weißer Schrift, Bulmas Standard ist eher pink */
+  --bulma-danger-h: 0deg;
+  --bulma-danger-s: 80%;
+  --bulma-danger-l: 44%;
+  --bulma-danger-invert-l: 100%;
   /* Gold für Text auf hellem Grund (Sprachwechsel, Links) */
   --akzent-text: #8c6a22;
 }
