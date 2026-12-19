@@ -42,14 +42,6 @@ useSeoMeta({
           >
         </p>
       </div>
-
-      <h2 class="title is-4 mt-6">Was noch offen ist</h2>
-
-      <div class="content">
-        <ul>
-          <li>Wie viele Anmeldungen möglich sind</li>
-        </ul>
-      </div>
     </div>
   </section>
 </template>

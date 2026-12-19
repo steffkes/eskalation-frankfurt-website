@@ -351,7 +351,6 @@ const gebuehren = stufen
 
       <div class="content">
         <ul>
-          <li>How many entries we can take</li>
           <li>Start interval in the Calibration</li>
           <li>The cut-offs</li>
         </ul>

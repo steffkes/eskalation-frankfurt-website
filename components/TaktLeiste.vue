@@ -114,8 +114,7 @@ const beschreibung =
 .abnahme {
   background: #dab15e;
 }
-/* Besucher: feine Schraffur in die andere Richtung – bewusst nicht die
-   des Spielraums in der Auslastung (-45°, 3px), das ist etwas anderes */
+/* Besucher: feine Schraffur, die Treppe gehört nicht uns */
 .besucher {
   background: repeating-linear-gradient(45deg, var(--bulma-border) 0 1.5px, transparent 1.5px 4.5px);
 }

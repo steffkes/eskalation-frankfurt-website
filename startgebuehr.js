@@ -40,6 +40,9 @@ export const stufen = [
   },
 ];
 
+// Startplätze der Nullserie (Hausnummer vom MyZeil): danach ist ausgebucht
+export const STARTPLAETZE = 106;
+
 // heutiges Datum in Frankfurt als YYYY-MM-DD (vergleichbar mit `bis`).
 // Welcher Tag es ist, bestimmt die Zeitzone; "sv-SE" liefert nur das
 // ISO-Format. Später: Temporal.Now.plainDateISO("Europe/Berlin").toString()
