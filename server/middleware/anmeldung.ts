@@ -3,7 +3,7 @@
 // die heute gilt. Die Links stehen nur hier, nie im Code für den Browser.
 // Sobald race result in pages/nullserie/anmeldung.vue eingebunden ist,
 // diese Datei löschen.
-import { stufen, aktiveStufe } from "~/startgebuehr.js";
+import { stufen, aktiveStufe, STARTPLAETZE } from "~/startgebuehr.js";
 import { istNullserie } from "~/nullserie.js";
 import type { H3Event } from "h3";
 
@@ -48,6 +48,18 @@ async function plausiblePageview(event: H3Event, url: URL) {
   }
 }
 
+// Frisch gezählt statt aus dem Zwischenspeicher von /api/tickets: Hier entscheidet
+// sich, ob noch jemand zahlen kann. Antwortet Stripe nicht, bleibt die Anmeldung offen.
+async function ausgebucht() {
+  try {
+    const { count } = await verkaufteTickets(AbortSignal.timeout(3000));
+    return count >= STARTPLAETZE;
+  } catch (fehler) {
+    console.warn("[anmeldung] Tickets nicht gezählt:", (fehler as Error).message);
+    return false;
+  }
+}
+
 export default defineEventHandler(async (event) => {
   const url = getRequestURL(event);
   if (!istNullserie(url.host) || url.pathname.replace(/\/$/, "") !== "/anmelden") {
@@ -55,8 +67,13 @@ export default defineEventHandler(async (event) => {
   }
   const zahlung = ZAHLUNG[stufen[aktiveStufe()]?.key];
   if (zahlung) {
-    await plausiblePageview(event, url);
     setResponseHeader(event, "Cache-Control", "no-store");
+    const [voll] = await Promise.all([ausgebucht(), plausiblePageview(event, url)]);
+    if (voll) {
+      // zurück auf die Seite, die „Ausgebucht“ zeigt
+      const vonEnglisch = /\/en\/?$/.test(getRequestHeader(event, "referer") ?? "");
+      return sendRedirect(event, vonEnglisch ? "/en" : "/wettkampf/tickets", 302);
+    }
     return sendRedirect(event, zahlung, 302);
   }
 });

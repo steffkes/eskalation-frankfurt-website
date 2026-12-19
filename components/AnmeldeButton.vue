@@ -1,5 +1,5 @@
 <!-- Anmelde-Button mit der Gebühr, die heute gilt, darunter ausklappbar die
-     Preisstufen und die Auslastung.
+     Preisstufen und die Auslastung. Ausgebucht: kein Link, keine Preise.
      preisstufen (Standard an): aus, wo die Liste schon darüber steht.
      <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter
      (server/middleware/anmeldung.ts), das muss ein echter Seitenaufruf sein. -->
@@ -10,6 +10,8 @@ defineProps({
   // aus auf /wettkampf/tickets, dort steht die Liste schon drüber
   preisstufen: { type: Boolean, default: true },
 });
+
+const { ausgebucht } = useTickets();
 
 const aktiv = aktiveStufe();
 const aktuell = stufen[aktiv];
@@ -26,7 +28,9 @@ const restText = !rest
 <template>
   <div v-if="aktuell" class="anmelde-button">
     <p class="mb-2">
+      <AusgebuchtButton v-if="ausgebucht" class="is-medium" />
       <a
+        v-else
         href="/anmelden"
         class="button is-medium is-fullwidth cta has-text-weight-bold"
       >
@@ -34,7 +38,7 @@ const restText = !rest
       </a>
     </p>
 
-    <details v-if="preisstufen" class="preisstufen">
+    <details v-if="preisstufen && !ausgebucht" class="preisstufen">
       <summary class="is-flex is-justify-content-space-between is-size-7">
         <span v-if="restText">
           <strong>{{ restText }} {{ aktuell.preis }}</strong
@@ -45,7 +49,7 @@ const restText = !rest
       </summary>
       <StartgebuehrListe class="mt-2" />
     </details>
-    <p v-else-if="restText" class="is-size-7">
+    <p v-else-if="restText && !ausgebucht" class="is-size-7">
       <strong>{{ restText }} {{ aktuell.preis }}</strong
       ><template v-if="naechste">, danach {{ naechste.preis }}</template>
     </p>

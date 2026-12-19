@@ -16,6 +16,7 @@ const navigation = aufNullserie ? nullserieNavigation : undefined;
 // Anmelde-Button rechts in der Navigation, nur auf der Subdomain und solange eine Stufe gilt.
 // <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter.
 const aktuelleStufe = aufNullserie ? stufen[aktiveStufe()] : null;
+const { ausgebucht } = useTickets({ immediate: aufNullserie });
 
 // Hinweis über jeder Seite der Nullserie (wie site.notice in der wettkampf-vorlage),
 // nicht auf der Einladungsseite selbst, nicht auf der Sonderfreigabe (die ist die Ausnahme)
@@ -43,7 +44,8 @@ const zeigeHinweis = computed(
     <template v-if="aktuelleStufe" #nav-end="{ englisch }">
       <div class="navbar-item">
         <!-- Preis erst ab 1216 px: zwischen 1024 und 1215 px ist die Leiste sonst zu breit -->
-        <a href="/anmelden" class="button is-fullwidth cta has-text-weight-bold"
+        <AusgebuchtButton v-if="ausgebucht" :englisch="englisch" />
+        <a v-else href="/anmelden" class="button is-fullwidth cta has-text-weight-bold"
           >{{ englisch ? "Sign up" : "Anmelden"
           }}<span class="is-hidden-desktop-only">: {{ aktuelleStufe.preis }}</span></a
         >

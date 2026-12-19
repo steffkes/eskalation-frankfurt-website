@@ -27,10 +27,7 @@ const wettkaempfe = [
   { name: "Fire Trail Nesselwang", jahr: "2026" },
 ];
 
-const { data: tickets } = useFetch("/api/tickets", {
-  server: false,
-  lazy: true,
-});
+const { tickets, ausgebucht } = useTickets();
 
 const relativ = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 const zuletzt = computed(() => {
@@ -336,7 +333,8 @@ const gebuehren = stufen
       </p>
 
       <p v-if="aktuell" class="mt-5 mb-2">
-        <a href="/anmelden" class="button is-medium is-fullwidth cta">
+        <AusgebuchtButton v-if="ausgebucht" englisch class="is-medium" />
+        <a v-else href="/anmelden" class="button is-medium is-fullwidth cta">
           Sign up now – {{ aktuell.preis }}
         </a>
       </p>
