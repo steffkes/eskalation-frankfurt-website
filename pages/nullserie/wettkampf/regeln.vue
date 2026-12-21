@@ -172,7 +172,8 @@ useSeoMeta({
         </p>
         <p>
           Jede Liste ist gleich aufgebaut: erst alle mit gültiger Zeit, dann
-          DNF, dann DNS. Einen Platz bekommt nur, wer eine gültige Zeit hat.
+          DNF, dann DNS, ganz unten DSQ. Einen Platz bekommt nur, wer eine
+          gültige Zeit hat.
         </p>
       </div>
 
@@ -201,6 +202,11 @@ useSeoMeta({
               <td>ohne Platz, nach Startnummer</td>
               <td>ohne Platz, nach Kalibrierungszeit</td>
             </tr>
+            <tr>
+              <th>DSQ</th>
+              <td>ohne Platz, nach Startnummer</td>
+              <td>ohne Platz, nach Kalibrierungszeit</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -215,9 +221,14 @@ useSeoMeta({
             <strong>DNS</strong> (did not start): nicht angetreten, auf die
             Abnahme verzichtet oder bis Feierabend nicht gestartet.
           </li>
+          <li>
+            <strong>DSQ</strong> (disqualified): disqualifiziert, die Zeit zählt
+            nicht. Wer in der Kalibrierung disqualifiziert wird, startet nicht in
+            der Abnahme.
+          </li>
         </ul>
         <p>
-          In der Abnahme stehen DNF und DNS nach Kalibrierungszeit. So zeigt die
+          In der Abnahme stehen DNF, DNS und DSQ nach Kalibrierungszeit. So zeigt die
           Liste auch, in welcher Reihenfolge gestartet wurde.
         </p>
       </div>
