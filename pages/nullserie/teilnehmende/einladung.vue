@@ -80,7 +80,7 @@ const wettkaempfe = [
         <p>
           Dazu deine komplette Einsatzkleidung und dein eigenes
           Atemschutzgerät.
-          <NuxtLink to="/wettkampf/regeln" class="has-text-weight-bold gold-link"
+          <NuxtLink to="/wettkampf/bedingungen#ausruestung" class="has-text-weight-bold gold-link"
             >Ausrüstung im Detail →</NuxtLink
           >
         </p>

@@ -36,7 +36,9 @@ useSeoMeta({
             Gültig am Wettkampftag – oder kein Start.
           </li>
           <li>
-            <NuxtLink to="/wettkampf/regeln">Regeln und Ausrüstung</NuxtLink> lesen.
+            <NuxtLink to="/wettkampf/regeln">Regeln</NuxtLink> und
+            <NuxtLink to="/wettkampf/bedingungen">Allgemeine Bedingungen</NuxtLink>
+            lesen – mit Ausrüstung und Haftungsausschluss.
           </li>
           <li>
             Den vorläufigen

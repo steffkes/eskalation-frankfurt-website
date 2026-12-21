@@ -44,6 +44,7 @@ export const navigation = [
       { to: "/wettkampf/zeitplan", label: "Zeitplan", labelEn: "Schedule" },
       { to: "/wettkampf/tickets", label: "Startgebühr", labelEn: "Entry fee" },
       { to: "/wettkampf/regeln", label: "Regeln & Wertung", labelEn: "Rules & scoring" },
+      { to: "/wettkampf/bedingungen", label: "Bedingungen", labelEn: "Conditions" },
       { to: "/wettkampf/impressionen", label: "Impressionen", labelEn: "Impressions" },
     ],
   },

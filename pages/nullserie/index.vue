@@ -107,7 +107,7 @@ useSeoMeta({
         </p>
         <p>
           <NuxtLink to="/wettkampf/regeln" class="has-text-weight-bold gold-link"
-            >Regeln, Ausrüstung und Wertung →</NuxtLink
+            >Regeln und Wertung →</NuxtLink
           >
         </p>
       </div>

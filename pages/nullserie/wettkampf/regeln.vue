@@ -26,62 +26,35 @@ useSeoMeta({
 
       <AblaufLeiste class="mb-6" />
 
-      <h2 class="title is-4">Ausrüstung: ohne Atemschutz</h2>
+      <h2 class="title is-4">Was hier anders ist</h2>
 
       <div class="content">
-        <p>
-          Eskalation gibt es nur in einer Form:
-          <strong>ohne Atemschutz.</strong> Du läufst in kompletter
-          persönlicher Schutzausrüstung, das Atemschutzgerät geschultert auf dem
-          Rücken – aber die Maske nicht aufgesetzt und deshalb auch kein
-          Lungenautomat.
-        </p>
         <ul>
-          <li>Einsatzstiefel nach DIN EN 345-2 / S3 oder gleichwertig</li>
           <li>
-            Einsatzjacke und Einsatzhose nach DIN EN 469, geeignet für den
-            Innenangriff
+            <strong>Zwei Läufe statt einem.</strong> Erst steht die Treppe, dann
+            fährt sie dir entgegen.
           </li>
-          <li>Feuerwehrschutzhandschuhe nach DIN EN 659 – keine THL-Handschuhe</li>
-          <li>Feuerwehrhelm</li>
           <li>
-            Atemschutzgerät (Pressluftatmer) auf dem Rücken – bring dein eigenes
-            mit
+            <strong>G 26.3 für alle.</strong> Gelaufen wird nur ohne Atemschutz.
+            Bei anderen Wettkämpfen brauchst du sie dann nicht. Bei Eskalation
+            immer: Eine Treppe, die dir entgegenkommt, geht ans Limit.
+          </li>
+          <li>
+            <strong>Feierabend.</strong> Schluss ist zur festen Uhrzeit, nicht
+            wenn alle gelaufen sind.
+          </li>
+          <li>
+            <strong>Keine Musik.</strong> Auf der ganzen Treppe, in beiden Läufen.
           </li>
         </ul>
         <p>
-          THW: kompletter Multifunktionaler Einsatzschutzanzug (MEA), Variante
-          Atemschutzgeräteträger, mit Innenhose.
-        </p>
-
-        <p class="mb-2"><strong>G 26.3 – für alle</strong></p>
-        <p>
-          <strong>Gültige G 26.3 – oder kein Start.</strong> Auch ohne
-          Atemschutz. Bei anderen Wettkämpfen brauchst du sie nur mit Maske.
-          Bei Eskalation immer: Eine Treppe, die dir entgegenkommt, geht ans
-          Limit.
-        </p>
-        <p>
-          Du kommst nicht aus Deutschland? Dann brauchst du die G 26.3 oder das
-          Gegenstück aus deinem Land – die Tauglichkeit für
-          Atemschutzgeräteträger.
-        </p>
-
-        <p class="mb-2"><strong>Was nicht mitläuft</strong></p>
-        <ul>
-          <li>Haltegurt (Koppel) und Helmlampe</li>
-          <li>
-            Zubehör wie Keile, Karabiner, Leuchten oder Atemschutz-Tally
-          </li>
-          <li>
-            Kameras nur in der passenden Halterung, fest und gegen Abfallen
-            gesichert – keine Eigenbauten
-          </li>
-        </ul>
-        <p>
-          Vor dem Start schauen wir uns deine Ausrüstung an. Was beim
-          Wackeltest nicht hält, kommt ab. Wer unterwegs Teile seiner
-          Ausrüstung ablegt oder daran herummanipuliert, wird nicht gewertet.
+          Alles andere gilt wie bei unseren anderen Wettkämpfen: Ausrüstung,
+          Disqualifikation, Haftung.
+          <NuxtLink
+            to="/wettkampf/bedingungen"
+            class="has-text-weight-bold gold-link"
+            >Allgemeine Bedingungen →</NuxtLink
+          >
         </p>
       </div>
 
@@ -102,6 +75,13 @@ useSeoMeta({
             Ohne gültige Kalibrierungszeit gibt es keinen Start in der Abnahme.
           </li>
         </ul>
+
+        <p class="mb-2"><strong>Rechts stehen, links gehen</strong></p>
+        <p>
+          In der Kalibrierung können mehrere auf der Treppe sein. Es gilt, was
+          auf jeder Rolltreppe gilt: Schnellere überholen links. Wer überholt
+          wird, macht rechts Platz.
+        </p>
       </div>
 
       <h2 class="title is-4 mt-6">2. Abnahme</h2>
@@ -147,6 +127,14 @@ useSeoMeta({
         <p>
           <strong>Die Treppe läuft immer weiter.</strong> Wer raus ist oder
           abbricht: stehen bleiben, am Handlauf festhalten, mitfahren lassen.
+        </p>
+
+        <p class="mb-2"><strong>Was du verlierst, fährt ohne dich zurück</strong></p>
+        <p>
+          In der Kalibrierung hebst du auf, was dir herunterfällt, und läufst
+          weiter. In der Abnahme bringt die Treppe es von allein zurück an den
+          Start. Disqualifiziert bist du trotzdem: Du kommst oben an, wie du
+          unten gestartet bist.
         </p>
       </div>
 

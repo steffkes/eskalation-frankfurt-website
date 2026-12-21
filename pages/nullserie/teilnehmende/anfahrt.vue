@@ -67,7 +67,7 @@ const karte =
         <h3>Mit Ausrüstung</h3>
         <p>
           Deine Einsatzkleidung und dein Atemschutzgerät bringst du selbst mit.
-          <NuxtLink to="/wettkampf/regeln" class="gold-link"
+          <NuxtLink to="/wettkampf/bedingungen#ausruestung" class="gold-link"
             >Was genau →</NuxtLink
           >
         </p>

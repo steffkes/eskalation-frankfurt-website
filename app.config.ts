@@ -5,6 +5,13 @@ export default defineAppConfig({
     // Hauptseite; die Nullserie bringt ihre eigene Navigation mit (layouts/default.vue)
     navigation: [{ to: "/", label: "Startseite" }],
 
+    bedingungen: {
+      g26OhnePA: true,
+      musik: false,
+      // Kaltstart-Bucher:innen haben für den Ausfall ihr Geld zurück zugesagt bekommen
+      ausfallOhneErstattung: false,
+    },
+
     og: {
       imageAlt:
         "Blick von oben auf die lange, leere Rolltreppe im MyZeil in Frankfurt, ganz unten ein Feuerwehrmann in Einsatzkleidung. Unten links das Logo von Eskalation Frankfurt, rechts das Datum: Samstag, 27. Februar 2027",

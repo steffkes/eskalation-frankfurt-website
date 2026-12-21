@@ -107,7 +107,7 @@ useSeoMeta({
           <strong>Gültige G 26.3 – oder kein Start.</strong> Gelaufen wird ohne
           Atemschutz: komplette Einsatzkleidung, dein eigenes Atemschutzgerät
           auf dem Rücken, die Maske nicht aufgesetzt.
-          <NuxtLink to="/wettkampf/regeln" class="gold-link"
+          <NuxtLink to="/wettkampf/bedingungen#ausruestung" class="gold-link"
             >Ausrüstung im Detail →</NuxtLink
           >
         </p>
