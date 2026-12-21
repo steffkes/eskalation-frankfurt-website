@@ -1,6 +1,4 @@
 <script setup>
-const { event } = await useEvent();
-
 const titel = "Eskalation · Allgemeine Bedingungen";
 const text =
   "Was bei jedem unserer Wettkämpfe gilt: Ausrüstung, G 26.3, Disqualifikation, Startgebühr und Haftung.";
@@ -28,7 +26,7 @@ useSeoMeta({
         </p>
       </PageIntro>
 
-      <AllgemeineBedingungen :name="event.name" />
+      <AllgemeineBedingungen />
     </div>
   </section>
 </template>
