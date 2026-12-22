@@ -2,6 +2,11 @@
 // (layers/dev-competitions/app.config.ts bzw. github:steffkes/competitions-layer).
 export default defineAppConfig({
   competition: {
+    // Desktop: Bild oben anschlagen, damit der Läufer etwa mittig steht und Logo/Datum nichts verdecken
+    hero: {
+      position: { mobil: "50% 50%", desktop: "50% 0%" },
+    },
+
     // Hauptseite; die Nullserie bringt ihre eigene Navigation mit (layouts/default.vue)
     navigation: [{ to: "/", label: "Startseite" }],
 
