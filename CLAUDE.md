@@ -2,6 +2,9 @@
 
 Nuxt 3 + Bulma 1. Hauptseite (www) und Nullserie (Subdomain, `pages/nullserie/*`, siehe `nullserie.js`).
 Dev-Server nur über Docker: `docker compose up` → 7400 Nullserie, 7401 Hauptseite. Kein npm/node auf dem Host.
+Gerüst und Bausteine kommen aus dem [Competitions-Layer](https://github.com/steffkes/competitions-layer/tree/competitions-template),
+lokal unter `layers/dev-competitions`, Anleitung in dessen README. Das Vorschaubild `public/og.jpg` entsteht nach den
+Vorgaben dort im Abschnitt „Vorschaubild“.
 
 ## Grundregeln fürs Bauen
 
