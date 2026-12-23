@@ -28,12 +28,13 @@ useHead({
 
 <template>
   <div v-if="aktuell && !ausgebucht" class="anmelde-leiste is-hidden-desktop">
-    <!-- freie Plätze als dünne Linie an der Oberkante der Leiste -->
-    <div v-if="tickets?.count" class="spur">
+    <!-- freie Plätze als dünne Linie an der Oberkante der Leiste. Linie und „Plätze frei“
+         stehen schon vor dem Laden da (unsichtbar), sonst springt die Leiste, wenn die Zeile umbricht. -->
+    <div class="spur">
       <div
         class="belegt"
         :style="{
-          width: `${(Math.min(tickets.count, STARTPLAETZE) / STARTPLAETZE) * 100}%`,
+          width: `${(Math.min(tickets?.count || 0, STARTPLAETZE) / STARTPLAETZE) * 100}%`,
         }"
       ></div>
     </div>
@@ -53,8 +54,11 @@ useHead({
           >, danach {{ naechste.preis }}
         </template>
       </span>
-      <span v-if="frei !== null" class="frei">
-        <strong>{{ frei }}</strong>
+      <span
+        class="frei"
+        :style="{ visibility: frei === null ? 'hidden' : 'visible' }"
+      >
+        <strong>{{ frei ?? STARTPLAETZE }}</strong>
         {{ englisch ? "spots left" : "Plätze frei" }}
       </span>
     </p>
@@ -81,8 +85,12 @@ useHead({
   height: 4px;
   background: var(--bulma-border-weak);
 }
+.zeile {
+  min-height: 1.5em;
+}
 .belegt {
   height: 100%;
+  transition: width 0.4s ease-out;
   background: #8c6a22;
 }
 .frei strong {
