@@ -128,6 +128,19 @@ const t = computed(() =>
 }
 
 
+/* Desktop: Beschriftungen und Balken größer, hier ist Platz */
+@media screen and (min-width: 1024px) {
+  .raster {
+    font-size: 0.875rem;
+  }
+  .uhrzeit {
+    font-size: 0.9375rem;
+  }
+  .takt {
+    height: 2rem;
+  }
+}
+
 /* unsere Takte: Kalibrierung heller, Abnahme volles Gold */
 .kalibrierung {
   background: #ecd6a8;

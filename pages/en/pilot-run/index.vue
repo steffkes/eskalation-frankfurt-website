@@ -134,4 +134,11 @@ useSeoMeta({
     min-width: 326px;
   }
 }
+/* bis 1599 px: neben dem Reel bliebe dem Text nur ein schmaler Streifen
+   (ab 1408 px auch wegen der größeren Grundschrift), daher Reel unter dem Text wie mobil */
+@media screen and (max-width: 1599px) {
+  .intro-reel {
+    display: block;
+  }
+}
 </style>

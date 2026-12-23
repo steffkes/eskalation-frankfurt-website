@@ -102,10 +102,7 @@ const zeigeHinweis = computed(
   --bulma-danger-invert-l: 100%;
   /* Gold für Text auf hellem Grund (Sprachwechsel, Links) */
   --akzent-text: #8c6a22;
-  /* alle Links in Gold statt Bulma-Blau (Text: #8c6a22, Pfeile im Menü: #dab15e) */
-  --bulma-link-h: 40deg;
-  --bulma-link-s: 61%;
-  --bulma-link-l: 61%;
+  /* Links: Farbton aus dem Layer (= primary), Text etwas dunkler wie --akzent-text */
   --bulma-link-on-scheme-l: 34%;
 }
 @media (prefers-color-scheme: dark) {
