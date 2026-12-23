@@ -44,7 +44,7 @@ useSeoMeta({
           <li>
             Den vorläufigen
             <NuxtLink to="/wettkampf/zeitplan">Zeitplan</NuxtLink> gibt es
-            schon. Startabstände und Cut-offs folgen per Mail.
+            schon.
           </li>
         </ul>
 

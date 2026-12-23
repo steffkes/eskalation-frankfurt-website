@@ -73,9 +73,9 @@ useSeoMeta({
         </p>
         <ul>
           <li>
-            <strong>Cut-off:</strong> If you don't reach the top in time, you
-            don't get a valid time.
-            <span class="tag is-warning is-light">to be decided</span>
+            <strong>Cut-off:</strong> If you haven't reached the top after
+            <strong>2 minutes</strong>, you don't get a valid time.
+            <span class="tag is-warning is-light">Pilot Run 2027</span>
           </li>
           <li>
             Without a valid Calibration time, there's no start in the Acceptance

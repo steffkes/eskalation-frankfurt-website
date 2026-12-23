@@ -68,9 +68,9 @@ useSeoMeta({
         </p>
         <ul>
           <li>
-            <strong>Cut-off:</strong> Wer nicht rechtzeitig oben ist, hat keine
-            gültige Zeit.
-            <span class="tag is-warning is-light">wird festgelegt</span>
+            <strong>Cut-off:</strong> Wer nach <strong>2 Minuten</strong> nicht
+            oben ist, hat keine gültige Zeit.
+            <span class="tag is-warning is-light">Nullserie 2027</span>
           </li>
           <li>
             Ohne gültige Kalibrierungszeit gibt es keinen Start in der Abnahme.

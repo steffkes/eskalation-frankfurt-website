@@ -109,13 +109,7 @@ useSeoMeta({
         </p>
       </div>
 
-      <h2 class="title is-4 mt-6">Was noch offen ist</h2>
-
-      <div class="content">
-        <ul>
-          <li>Die Cut-offs</li>
-        </ul>
-
+      <div class="content mt-6">
         <p>
           So läuft die Nullserie: Du bringst Flexibilität mit. Wir bringen eine
           Treppe, die es so noch nie gab.

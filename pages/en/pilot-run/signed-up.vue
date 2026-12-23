@@ -43,7 +43,7 @@ useSeoMeta({
           <li>
             The provisional
             <NuxtLink to="/en/race/schedule">schedule</NuxtLink> is already
-            up. Start intervals and cut-offs will follow by email.
+            up.
           </li>
         </ul>
 

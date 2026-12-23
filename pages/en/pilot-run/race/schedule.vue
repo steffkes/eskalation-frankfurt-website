@@ -113,13 +113,7 @@ useSeoMeta({
         </p>
       </div>
 
-      <h2 class="title is-4 mt-6">Still open</h2>
-
-      <div class="content">
-        <ul>
-          <li>The cut-offs</li>
-        </ul>
-
+      <div class="content mt-6">
         <p>
           That's how the Pilot Run works: you bring flexibility. We bring an
           escalator like there's never been one before.
