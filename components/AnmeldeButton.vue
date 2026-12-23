@@ -1,8 +1,6 @@
-<!-- Anmelde-Button mit der Gebühr, die heute gilt, darunter ausklappbar die
-     Preisstufen und die Auslastung. Ausgebucht: kein Link, keine Preise.
+<!-- Gebühr, die heute gilt, ausklappbar die Preisstufen und die Auslastung. Der Button selbst
+     steht nur in der AnmeldeLeiste (Name ist geblieben). Ausgebucht: keine Preise.
      preisstufen (Standard an): aus, wo die Liste schon darüber steht.
-     <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter
-     (server/middleware/anmeldung.ts), das muss ein echter Seitenaufruf sein.
      Auf /en/… englisch. -->
 <script setup>
 import { stufen, aktiveStufe, restTage } from "~/startgebuehr.js";
@@ -35,17 +33,7 @@ const restText = computed(() =>
 
 <template>
   <div v-if="aktuell" class="anmelde-button">
-    <!-- mobil steht der Button dauerhaft unten (AnmeldeLeiste), nicht im Inhalt -->
-    <p class="mb-2 is-hidden-touch">
-      <AusgebuchtButton v-if="ausgebucht" :englisch="englisch" class="is-medium" />
-      <a
-        v-else
-        href="/anmelden"
-        class="button is-medium is-fullwidth cta has-text-weight-bold"
-      >
-        {{ englisch ? "Sign up" : "Anmelden" }}: {{ aktuell.preis }}
-      </a>
-    </p>
+    <!-- Anmelden (und Ausgebucht) steht nur in der AnmeldeLeiste: mobil unten, am Desktop unten im Bild -->
 
     <details v-if="preisstufen && !ausgebucht" class="preisstufen">
       <summary class="is-flex is-justify-content-space-between">

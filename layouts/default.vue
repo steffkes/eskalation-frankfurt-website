@@ -14,8 +14,7 @@ const aufNullserie = istNullserie(requestUrl.host);
 // Hauptseite verlinkt nie zur Nullserie: dort gilt die Navigation aus app.config.ts
 const navigation = aufNullserie ? nullserieNavigation : undefined;
 
-// Anmelde-Button rechts in der Navigation, nur auf der Subdomain und solange eine Stufe gilt.
-// <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter.
+// Anmeldung nur auf der Subdomain und solange eine Stufe gilt, auch ausgebucht nur in der AnmeldeLeiste
 const aktiv = aktiveStufe();
 const aktuelleStufe = aufNullserie ? stufen[aktiv] : null;
 const { tickets, ausgebucht } = useTickets({ immediate: aufNullserie });
@@ -47,16 +46,21 @@ const zeigeHinweis = computed(
     :navigation="navigation"
     :qr-knopf="!aufNullserie"
   >
-    <template v-if="aktuelleStufe" #nav-end="{ englisch }">
-      <!-- nur Desktop: mobil steht der Button dauerhaft unten (AnmeldeLeiste) -->
-      <div class="navbar-item is-hidden-touch">
-        <!-- Preis erst ab 1216 px: zwischen 1024 und 1215 px ist die Leiste sonst zu breit -->
-        <AusgebuchtButton v-if="ausgebucht" :englisch="englisch" />
-        <a v-else href="/anmelden" class="button is-fullwidth cta has-text-weight-bold"
-          >{{ englisch ? "Sign up" : "Anmelden"
-          }}<span class="is-hidden-desktop-only">: {{ aktuelleStufe.preis }}</span></a
-        >
-      </div>
+    <!-- Anmelde-Leiste: mobil unten am Bildschirm, am Desktop unten in der Bild-Spalte.
+         Einziger Anmelde-Button, ausgebucht steht dort „Ausgebucht“ -->
+    <template #hero-unten>
+      <AnmeldeLeiste
+        v-if="
+          aktuelleStufe && !['/angemeldet', '/en/signed-up'].includes(route.path)
+        "
+        :preis="aktuelleStufe.preis"
+        :naechster-preis="stufen[aktiv + 1]?.preis"
+        :rest-tage="restTage(aktiv)"
+        :plaetze="STARTPLAETZE"
+        :belegt="tickets?.count ?? null"
+        :ausgebucht="ausgebucht"
+        :englisch="englisch"
+      />
     </template>
 
     <template #notice>
@@ -82,18 +86,6 @@ const zeigeHinweis = computed(
 
     <slot />
 
-    <!-- mobil: Anmelde-Button immer in Reichweite (am Desktop steht er in der Navigation) -->
-    <AnmeldeLeiste
-      v-if="
-        aktuelleStufe && !ausgebucht && !['/angemeldet', '/en/signed-up'].includes(route.path)
-      "
-      :preis="aktuelleStufe.preis"
-      :naechster-preis="stufen[aktiv + 1]?.preis"
-      :rest-tage="restTage(aktiv)"
-      :plaetze="STARTPLAETZE"
-      :belegt="tickets?.count ?? null"
-      :englisch="englisch"
-    />
   </CompetitionsLayout>
 </template>
 

@@ -1,6 +1,8 @@
-<!-- Anmelde-Leiste unten am Bildschirm, nur mobil/Tablet (am Desktop steht der Button in der Navigation).
-     Steht immer da, solange sie eingebunden ist: ob es eine Anmeldung gibt (Stufe, ausgebucht,
-     Seite nach der Anmeldung), entscheidet die Seite mit v-if.
+<!-- Anmelde-Leiste: mobil/Tablet unten am Bildschirm, am Desktop unten in der Bild-Spalte
+     (Slot hero-unten von CompetitionsLayout, klebt mit dem Bild und scrollt am Seitenende mit weg).
+     Einzige Stelle mit Anmelde-Button. Ausgebucht: roter, nicht klickbarer Button an derselben
+     Stelle, ohne Frist, freie Plätze und Linie. Ob die Leiste überhaupt da ist (Stufe, Seite nach
+     der Anmeldung), entscheidet die Seite mit v-if.
 
      Kennt keine Preise, Fristen oder Tickets des Projekts, alles kommt als Prop. So kann sie
      später unverändert in den Competitions-Layer.
@@ -26,6 +28,7 @@ const props = defineProps({
   plaetze: { type: Number, default: 0 },
   // davon vergeben, null = noch nicht geladen
   belegt: { type: Number, default: null },
+  ausgebucht: Boolean,
   englisch: Boolean,
 });
 
@@ -42,15 +45,18 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
 </script>
 
 <template>
-  <div class="anmelde-leiste is-hidden-desktop">
-    <!-- freie Plätze als dünne Linie an der Oberkante der Leiste -->
-    <div v-if="mitPlaetzen" class="spur">
+  <div class="anmelde-leiste" :class="{ 'ohne-spur': !mitPlaetzen || ausgebucht }">
+    <!-- freie Plätze als dünne Linie über der Leiste, der freie Teil ist durchsichtig -->
+    <div v-if="mitPlaetzen && !ausgebucht" class="spur">
       <div class="belegt" :style="{ width: `${anteil * 100}%` }"></div>
     </div>
-    <a :href="href" class="button is-primary is-fullwidth cta has-text-weight-bold">
+    <span v-if="ausgebucht" class="button is-danger is-fullwidth has-text-weight-bold voll">
+      {{ englisch ? "Sold out" : "Ausgebucht" }}
+    </span>
+    <a v-else :href="href" class="button is-primary is-fullwidth cta has-text-weight-bold">
       {{ englisch ? "Sign up" : "Anmelden" }}: {{ preis }}
     </a>
-    <p class="mt-1 is-flex is-justify-content-space-between zeile">
+    <p v-if="!ausgebucht" class="mt-1 is-flex is-justify-content-space-between zeile">
       <span v-if="restTage && naechsterPreis">
         <template v-if="englisch">
           <strong>{{ restTage === 1 ? "Today only" : `${restTage} days left` }}</strong
@@ -82,16 +88,42 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
   z-index: 29;
   padding: 0.75rem 1.5rem calc(0.5rem + env(safe-area-inset-bottom));
   background: var(--bulma-scheme-main);
-  box-shadow: 0 -2px 12px rgb(0 0 0 / 0.12);
   font-size: 0.875rem;
+}
+/* mobil: Leiste hebt sich vom Text ab. Spur grau hinterlegt, darüber ein weißer Streifen so hoch
+   wie der Abstand zum Button, damit der Text nicht direkt an der Linie ansteht. Am Desktop liegt sie auf dem Bild, da nicht. */
+@media screen and (max-width: 1023px) {
+  .spur {
+    background: var(--bulma-border-weak);
+  }
+  .anmelde-leiste::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 4px);
+    height: 0.75rem;
+    background: var(--bulma-scheme-main);
+    pointer-events: none;
+  }
+  .anmelde-leiste.ohne-spur::before {
+    bottom: 100%;
+  }
+}
+/* Desktop: unten in der Bild-Spalte statt am Bildschirmrand */
+@media screen and (min-width: 1024px) {
+  .anmelde-leiste {
+    position: absolute;
+    z-index: 20;
+    padding-bottom: 0.75rem;
+  }
 }
 .spur {
   position: absolute;
-  top: 0;
+  bottom: 100%;
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--bulma-border-weak);
 }
 .zeile {
   min-height: 1.5em;
@@ -100,6 +132,10 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
   height: 100%;
   transition: width 0.4s ease-out;
   background: var(--akzent-text, var(--bulma-primary-on-scheme));
+}
+/* nicht klickbar ohne disabled/is-static, die wären blass oder grau */
+.voll {
+  pointer-events: none;
 }
 .frei strong {
   color: var(--akzent-text, var(--bulma-primary-on-scheme));
