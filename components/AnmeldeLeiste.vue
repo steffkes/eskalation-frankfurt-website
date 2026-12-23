@@ -1,7 +1,7 @@
 <!-- Anmelde-Leiste unten am Bildschirm, nur mobil/Tablet (am Desktop steht der Button in der Navigation).
-     Blendet sich aus, solange ein AnmeldeButton der Seite selbst zu sehen ist, und nach der Anmeldung.
+     Steht immer da (mobil ersetzt sie den Button im Inhalt und im Menü), nur nach der Anmeldung nicht.
      Ausgebucht: keine Leiste. englisch: „Sign up“ statt „Anmelden“.
-     Rechts unten bleibt Platz für den QR-Knopf aus dem Layout. -->
+ -->
 <script setup>
 import { stufen, aktiveStufe, restTage, STARTPLAETZE } from "~/startgebuehr.js";
 
@@ -17,33 +17,6 @@ const aktuell = stufen[aktiv];
 const naechste = stufen[aktiv + 1];
 const rest = restTage(aktiv);
 
-// AnmeldeButton der Seite im Bild? Dann braucht es die Leiste nicht doppelt.
-const buttonSichtbar = ref(false);
-const route = useRoute();
-let beobachter;
-
-function beobachten() {
-  beobachter?.disconnect();
-  buttonSichtbar.value = false;
-  const ziele = document.querySelectorAll(".anmelde-button");
-  if (!ziele.length) return;
-  const sichtbar = new Set();
-  beobachter = new IntersectionObserver((eintraege) => {
-    for (const e of eintraege) {
-      e.isIntersecting ? sichtbar.add(e.target) : sichtbar.delete(e.target);
-    }
-    buttonSichtbar.value = sichtbar.size > 0;
-  });
-  ziele.forEach((z) => beobachter.observe(z));
-}
-
-onMounted(() => nextTick(beobachten));
-watch(
-  () => route.path,
-  () => nextTick(beobachten),
-);
-onBeforeUnmount(() => beobachter?.disconnect());
-
 useHead({
   bodyAttrs: {
     class: computed(() =>
@@ -54,11 +27,7 @@ useHead({
 </script>
 
 <template>
-  <div
-    v-if="aktuell && !ausgebucht"
-    class="anmelde-leiste is-hidden-desktop"
-    :class="{ 'ist-weg': buttonSichtbar }"
-  >
+  <div v-if="aktuell && !ausgebucht" class="anmelde-leiste is-hidden-desktop">
     <!-- freie Plätze als dünne Linie an der Oberkante der Leiste -->
     <div v-if="tickets?.count" class="spur">
       <div
@@ -98,12 +67,11 @@ useHead({
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 29; /* unter dem QR-Knopf (30) */
+  z-index: 29;
   padding: 0.75rem 1.5rem calc(0.5rem + env(safe-area-inset-bottom));
   background: var(--bulma-scheme-main);
   box-shadow: 0 -2px 12px rgb(0 0 0 / 0.12);
   font-size: 0.875rem;
-  transition: transform 0.25s ease;
 }
 .spur {
   position: absolute;
@@ -117,15 +85,8 @@ useHead({
   height: 100%;
   background: #8c6a22;
 }
-/* rechts Platz für den QR-Knopf */
-.zeile {
-  padding-right: 1.25rem;
-}
 .frei strong {
   color: #8c6a22;
-}
-.anmelde-leiste.ist-weg {
-  transform: translateY(110%);
 }
 </style>
 

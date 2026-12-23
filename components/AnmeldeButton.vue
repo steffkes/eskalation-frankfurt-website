@@ -27,7 +27,8 @@ const restText = !rest
 
 <template>
   <div v-if="aktuell" class="anmelde-button">
-    <p class="mb-2">
+    <!-- mobil steht der Button dauerhaft unten (AnmeldeLeiste), nicht im Inhalt -->
+    <p class="mb-2 is-hidden-touch">
       <AusgebuchtButton v-if="ausgebucht" class="is-medium" />
       <a
         v-else

@@ -40,17 +40,17 @@ const zeigeHinweis = computed(
     :subline="subline"
     :origin="aufNullserie ? requestUrl.origin : undefined"
     :navigation="navigation"
+    :qr-knopf="!aufNullserie"
   >
     <template v-if="aktuelleStufe" #nav-end="{ englisch }">
-      <div class="navbar-item">
+      <!-- nur Desktop: mobil steht der Button dauerhaft unten (AnmeldeLeiste) -->
+      <div class="navbar-item is-hidden-touch">
         <!-- Preis erst ab 1216 px: zwischen 1024 und 1215 px ist die Leiste sonst zu breit -->
         <AusgebuchtButton v-if="ausgebucht" :englisch="englisch" />
         <a v-else href="/anmelden" class="button is-fullwidth cta has-text-weight-bold"
           >{{ englisch ? "Sign up" : "Anmelden"
           }}<span class="is-hidden-desktop-only">: {{ aktuelleStufe.preis }}</span></a
         >
-        <!-- im mobilen Menü die Skala darunter, ohne Worte -->
-        <Auslastung kompakt class="is-hidden-desktop mt-2" />
       </div>
     </template>
 
