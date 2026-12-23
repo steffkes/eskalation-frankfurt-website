@@ -83,7 +83,7 @@ useSeoMeta({
         </p>
         <p>
           <strong>Mitlaufen kann, wer schon bei einem unserer Wettkämpfe am
-          Start war.</strong>
+          Start war.</strong>{{ " " }}
           <NuxtLink to="/teilnehmende/einladung" class="gold-link"
             >Wer eingeladen ist →</NuxtLink
           >
