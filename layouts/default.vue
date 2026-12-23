@@ -3,7 +3,7 @@
 // (CompetitionsLayout). Hier steht nur, was Frankfurt anders macht:
 // die Nullserie unter eigener Subdomain mit Navigation, Hinweis und Anmelde-Button.
 import { istNullserie, navigation as nullserieNavigation } from "~/nullserie.js";
-import { stufen, aktiveStufe } from "~/startgebuehr.js";
+import { stufen, aktiveStufe, restTage, STARTPLAETZE } from "~/startgebuehr.js";
 const { event, subline } = await useEvent();
 
 const route = useRoute();
@@ -15,8 +15,9 @@ const navigation = aufNullserie ? nullserieNavigation : undefined;
 
 // Anmelde-Button rechts in der Navigation, nur auf der Subdomain und solange eine Stufe gilt.
 // <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter.
-const aktuelleStufe = aufNullserie ? stufen[aktiveStufe()] : null;
-const { ausgebucht } = useTickets({ immediate: aufNullserie });
+const aktiv = aktiveStufe();
+const aktuelleStufe = aufNullserie ? stufen[aktiv] : null;
+const { tickets, ausgebucht } = useTickets({ immediate: aufNullserie });
 
 // Hinweis über jeder Seite der Nullserie (wie site.notice in der wettkampf-vorlage),
 // nicht auf der Einladungsseite selbst, nicht auf der Sonderfreigabe (die ist die Ausnahme)
@@ -72,7 +73,12 @@ const zeigeHinweis = computed(
 
     <!-- mobil: Anmelde-Button immer in Reichweite (am Desktop steht er in der Navigation) -->
     <AnmeldeLeiste
-      v-if="aktuelleStufe && route.path !== '/angemeldet'"
+      v-if="aktuelleStufe && !ausgebucht && route.path !== '/angemeldet'"
+      :preis="aktuelleStufe.preis"
+      :naechster-preis="stufen[aktiv + 1]?.preis"
+      :rest-tage="restTage(aktiv)"
+      :plaetze="STARTPLAETZE"
+      :belegt="tickets?.count ?? null"
       :englisch="route.path === '/en' || route.path.startsWith('/en/')"
     />
   </CompetitionsLayout>
