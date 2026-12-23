@@ -4,7 +4,7 @@ definePageMeta({ sprachen: { de: "/wettkampf/zeitplan", en: "/en/race/schedule" 
 
 const titel = "Eskalation Frankfurt · Pilot Run · Schedule";
 const text =
-  "Saturday, 27 February 2027 at MyZeil, Frankfurt: bib pick-up from 8:30, Calibration from 10:00, Shutdown at 14:00, award ceremony at 14:30 (provisional).";
+  "Saturday, 27 February 2027 at MyZeil, Frankfurt: bib pick-up from 8:30, Calibration 10:00–11:00, Acceptance Run 11:00–14:00, award ceremony at 14:30 (provisional).";
 
 useSeoMeta({
   title: "Schedule",
@@ -35,7 +35,7 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">10:00–10:45</span>
+          <span class="zeit">10:00–11:00</span>
           <span>
             <strong>1. Calibration.</strong> Everyone runs up the escalator
             while it stands still. Your time sets your start position in the
@@ -43,7 +43,7 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">then</span>
+          <span class="zeit">11:00–14:00</span>
           <span>
             <strong>2. Acceptance Run.</strong> The escalator comes at you. The
             fastest from the Calibration start first, women and men taking
@@ -61,7 +61,7 @@ useSeoMeta({
           <span class="zeit">14:30</span>
           <span
             ><strong>Award ceremony.</strong> Places 1 to 3 of the Acceptance
-            Run.</span
+            Run, each for women and men.</span
           >
         </li>
       </ul>
@@ -84,7 +84,7 @@ useSeoMeta({
       <div class="content">
         <p>
           You don't pick a start time. The Calibration runs right at the
-          beginning, in the first two slots from 10:00 to 10:45. Everyone runs
+          beginning, in the first two slots from 10:00 to 11:00. Everyone runs
           then. Within that window we can shift the order a little, nothing
           more.
         </p>
@@ -104,9 +104,8 @@ useSeoMeta({
       <div class="content">
         <p>
           You run on your own, but probably not alone on the escalator. The
-          next runner starts once a fixed time is up – or once you pass a
-          marker. It sits at half or three-quarter height.
-          <span class="tag is-warning is-light">to be decided</span>
+          next runner starts <strong>15 seconds</strong> after you – that's
+          the plan.
         </p>
         <p>
           In the Acceptance Run, on the other hand, there's only ever one
@@ -118,7 +117,6 @@ useSeoMeta({
 
       <div class="content">
         <ul>
-          <li>Start interval in the Calibration</li>
           <li>The cut-offs</li>
         </ul>
 

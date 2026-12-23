@@ -2,7 +2,7 @@
 definePageMeta({ sprachen: { de: "/wettkampf/zeitplan", en: "/en/race/schedule" } });
 const titel = "Eskalation Frankfurt · Nullserie · Zeitplan";
 const text =
-  "Samstag, 27. Februar 2027 im MyZeil Frankfurt: Startnummern ab 8:30 Uhr, Kalibrierung ab 10 Uhr, Feierabend um 14 Uhr, Siegerehrung um 14:30 Uhr (vorläufig).";
+  "Samstag, 27. Februar 2027 im MyZeil Frankfurt: Startnummern ab 8:30 Uhr, Kalibrierung 10–11 Uhr, Abnahme 11–14 Uhr, Siegerehrung um 14:30 Uhr (vorläufig).";
 
 useSeoMeta({
   title: "Zeitplan",
@@ -33,14 +33,14 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">10:00–10:45</span>
+          <span class="zeit">10:00–11:00</span>
           <span>
             <strong>1. Kalibrierung.</strong> Alle laufen die stehende Treppe
             hoch. Deine Zeit legt deinen Startplatz in der Abnahme fest.
           </span>
         </li>
         <li>
-          <span class="zeit">danach</span>
+          <span class="zeit">11:00–14:00</span>
           <span>
             <strong>2. Abnahme.</strong> Die Treppe fährt dir entgegen. Die
             Schnellsten der Kalibrierung starten zuerst, Frauen und Männer im
@@ -56,7 +56,10 @@ useSeoMeta({
         </li>
         <li>
           <span class="zeit">14:30</span>
-          <span><strong>Siegerehrung.</strong> Platz 1 bis 3 der Abnahme.</span>
+          <span
+            ><strong>Siegerehrung.</strong> Platz 1 bis 3 der Abnahme, jeweils
+            bei Frauen und Männern.</span
+          >
         </li>
       </ul>
 
@@ -78,7 +81,7 @@ useSeoMeta({
       <div class="content">
         <p>
           Du suchst dir keine Startzeit aus. Die Kalibrierung läuft gleich zu
-          Beginn, in den ersten beiden Takten von 10:00 bis 10:45. Da laufen
+          Beginn, in den ersten beiden Takten von 10:00 bis 11:00. Da laufen
           alle. Innerhalb dieser Zeit können wir die Reihenfolge etwas
           verschieben, mehr nicht.
         </p>
@@ -98,10 +101,8 @@ useSeoMeta({
       <div class="content">
         <p>
           Du läufst für dich, aber wahrscheinlich nicht allein auf der Treppe.
-          Hinter dir geht es
-          los, sobald eine feste Zeit um ist – oder sobald du eine Markierung
-          passierst. Die liegt auf halber oder Dreiviertel-Höhe.
-          <span class="tag is-warning is-light">wird festgelegt</span>
+          Die nächste Person startet
+          <strong>15 Sekunden</strong> nach dir, so ist es geplant.
         </p>
         <p>
           In der Abnahme ist dagegen immer nur eine Person auf der Treppe.
@@ -112,7 +113,6 @@ useSeoMeta({
 
       <div class="content">
         <ul>
-          <li>Startabstand in der Kalibrierung</li>
           <li>Die Cut-offs</li>
         </ul>
 
