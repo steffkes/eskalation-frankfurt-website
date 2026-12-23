@@ -86,7 +86,7 @@ useSeoMeta({
         <p>
           In the Calibration, there can be several people on the escalator.
           What applies on every escalator applies here: faster runners pass on
-          the left. If you're being passed, make room on the right.
+          the left. If you're being passed, move over to the right and keep the left clear.
         </p>
       </div>
 

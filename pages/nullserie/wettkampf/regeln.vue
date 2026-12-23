@@ -80,7 +80,7 @@ useSeoMeta({
         <p>
           In der Kalibrierung können mehrere auf der Treppe sein. Es gilt, was
           auf jeder Rolltreppe gilt: Schnellere überholen links. Wer überholt
-          wird, macht rechts Platz.
+          wird, geht auf die rechte Seite und lässt links Platz.
         </p>
       </div>
 
