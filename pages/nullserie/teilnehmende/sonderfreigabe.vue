@@ -85,7 +85,7 @@ useSeoMeta({
           <strong>Um 14 Uhr ist Feierabend.</strong> Anders als bei anderen
           Wettkämpfen ist nicht Schluss, wenn alle gelaufen sind, sondern zur
           festen Uhrzeit. Die Treppe gehört uns nur bis dahin.
-          <span class="tag is-warning">vorläufig</span> <NuxtLink
+          <NuxtLink
             to="/wettkampf/zeitplan" class="gold-link">Zeitplan →</NuxtLink>
         </p>
         <p>

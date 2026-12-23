@@ -104,8 +104,7 @@ useSeoMeta({
       <div class="content">
         <p>
           You run on your own, but probably not alone on the escalator. The
-          next runner starts <strong>15 seconds</strong> after you – that's
-          the plan.
+          next runner starts <strong>15 seconds</strong> after you.
         </p>
         <p>
           In the Acceptance Run, on the other hand, there's only ever one

@@ -149,8 +149,7 @@ useSeoMeta({
           <strong>Anders als bei anderen Wettkämpfen:</strong> Schluss ist
           nicht, wenn alle gelaufen sind. Die Treppe gehört uns nur bis zu
           dieser Uhrzeit. Wer bis dahin nicht gestartet ist, läuft keine
-          Abnahme.
-          <span class="tag is-warning is-light">Uhrzeit je Wettkampf</span>
+          Abnahme. Bei der Nullserie ist um <strong>14 Uhr</strong> Feierabend.
         </p>
         <ul>
           <li>

@@ -102,7 +102,7 @@ useSeoMeta({
         <p>
           Du läufst für dich, aber wahrscheinlich nicht allein auf der Treppe.
           Die nächste Person startet
-          <strong>15 Sekunden</strong> nach dir, so ist es geplant.
+          <strong>15 Sekunden</strong> nach dir.
         </p>
         <p>
           In der Abnahme ist dagegen immer nur eine Person auf der Treppe.

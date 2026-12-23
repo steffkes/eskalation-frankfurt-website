@@ -87,7 +87,6 @@ useSeoMeta({
           <strong>Shutdown is at 14:00.</strong> Unlike other races, it doesn't
           end once everyone has run, but at a fixed time. The escalator is only
           ours until then.
-          <span class="tag is-warning">provisional</span>
           <NuxtLink to="/en/race/schedule" class="gold-link">Schedule →</NuxtLink>
         </p>
         <p>

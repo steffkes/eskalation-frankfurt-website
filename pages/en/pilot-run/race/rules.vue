@@ -154,8 +154,8 @@ useSeoMeta({
         <p>
           <strong>Unlike other races:</strong> it doesn't end once everyone has
           run. The escalator is only ours until that time. If you haven't
-          started by then, you don't run the Acceptance Run.
-          <span class="tag is-warning is-light">time set per race</span>
+          started by then, you don't run the Acceptance Run. At the Pilot Run,
+          Shutdown is at <strong>14:00</strong>.
         </p>
         <ul>
           <li>
