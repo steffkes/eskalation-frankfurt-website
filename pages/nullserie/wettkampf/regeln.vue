@@ -70,7 +70,6 @@ useSeoMeta({
           <li>
             <strong>Cut-off:</strong> Wer nach <strong>2 Minuten</strong> nicht
             oben ist, hat keine gültige Zeit.
-            <span class="tag is-warning is-light">Nullserie 2027</span>
           </li>
           <li>
             Ohne gültige Kalibrierungszeit gibt es keinen Start in der Abnahme.
@@ -172,47 +171,9 @@ useSeoMeta({
           jeweils für Frauen und Männer. Eine Gesamtwertung gibt es nicht.
         </p>
         <p>
-          Jede Liste ist gleich aufgebaut: erst alle mit gültiger Zeit, dann
-          DNF, dann DNS, ganz unten DSQ. Einen Platz bekommt nur, wer eine
-          gültige Zeit hat.
+          Einen Platz bekommt, wer eine gültige Zeit hat. Alle anderen stehen
+          darunter:
         </p>
-      </div>
-
-      <div class="table-container">
-        <table class="table is-fullwidth is-narrow ergebnis">
-          <thead>
-            <tr>
-              <th></th>
-              <th>Kalibrierung</th>
-              <th>Abnahme</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Gültige Zeit</th>
-              <td>Platz nach Zeit</td>
-              <td>Platz nach Zeit</td>
-            </tr>
-            <tr>
-              <th>DNF</th>
-              <td>ohne Platz, nach Startnummer</td>
-              <td>ohne Platz, nach Kalibrierungszeit</td>
-            </tr>
-            <tr>
-              <th>DNS</th>
-              <td>ohne Platz, nach Startnummer</td>
-              <td>ohne Platz, nach Kalibrierungszeit</td>
-            </tr>
-            <tr>
-              <th>DSQ</th>
-              <td>ohne Platz, nach Startnummer</td>
-              <td>ohne Platz, nach Kalibrierungszeit</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="content">
         <ul class="begriffe">
           <li>
             <strong>DNF</strong> (did not finish): Cut-off gerissen oder Lauf
@@ -223,15 +184,10 @@ useSeoMeta({
             Abnahme verzichtet oder bis Feierabend nicht gestartet.
           </li>
           <li>
-            <strong>DSQ</strong> (disqualified): disqualifiziert, die Zeit zählt
-            nicht. Wer in der Kalibrierung disqualifiziert wird, startet nicht in
-            der Abnahme.
+            <strong>DSQ</strong> (disqualified): disqualifiziert. Wer in der
+            Kalibrierung disqualifiziert wird, startet nicht in der Abnahme.
           </li>
         </ul>
-        <p>
-          In der Abnahme stehen DNF, DNS und DSQ nach Kalibrierungszeit. So zeigt die
-          Liste auch, in welcher Reihenfolge gestartet wurde.
-        </p>
       </div>
 
       <h2 class="title is-4 mt-6">Zeitnahme</h2>
@@ -240,7 +196,6 @@ useSeoMeta({
         <ul>
           <li>
             Gemessen wird vom Start am Fuß der Treppe bis zum Ziel oben.
-            <span class="tag is-warning is-light">Zehntel oder Hundertstel</span>
           </li>
           <li>
             Gleiche Zeit, gleicher Platz. Der folgende Platz bleibt frei.
@@ -269,11 +224,6 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.ergebnis th,
-.ergebnis td {
-  font-size: 0.9rem;
-}
-
 .begriffe {
   list-style: none;
   margin-left: 0;

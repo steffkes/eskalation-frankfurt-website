@@ -75,7 +75,6 @@ useSeoMeta({
           <li>
             <strong>Cut-off:</strong> If you haven't reached the top after
             <strong>2 minutes</strong>, you don't get a valid time.
-            <span class="tag is-warning is-light">Pilot Run 2027</span>
           </li>
           <li>
             Without a valid Calibration time, there's no start in the Acceptance
@@ -178,47 +177,8 @@ useSeoMeta({
           each for women and men. There's no overall ranking.
         </p>
         <p>
-          Every list is built the same way: first everyone with a valid time,
-          then DNF, then DNS, DSQ at the very bottom. Only a valid time gets
-          you a place.
+          Only a valid time gets you a place. Everyone else is listed below:
         </p>
-      </div>
-
-      <div class="table-container">
-        <table class="table is-fullwidth is-narrow ergebnis">
-          <thead>
-            <tr>
-              <th></th>
-              <th>Calibration</th>
-              <th>Acceptance Run</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Valid time</th>
-              <td>place by time</td>
-              <td>place by time</td>
-            </tr>
-            <tr>
-              <th>DNF</th>
-              <td>no place, by bib number</td>
-              <td>no place, by Calibration time</td>
-            </tr>
-            <tr>
-              <th>DNS</th>
-              <td>no place, by bib number</td>
-              <td>no place, by Calibration time</td>
-            </tr>
-            <tr>
-              <th>DSQ</th>
-              <td>no place, by bib number</td>
-              <td>no place, by Calibration time</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="content">
         <ul class="begriffe">
           <li>
             <strong>DNF</strong> (did not finish): missed the cut-off or
@@ -234,10 +194,6 @@ useSeoMeta({
             Acceptance Run.
           </li>
         </ul>
-        <p>
-          In the Acceptance Run, DNF, DNS and DSQ are listed by Calibration
-          time. That way the list also shows the order people started in.
-        </p>
       </div>
 
       <h2 class="title is-4 mt-6">Timing</h2>
@@ -247,7 +203,6 @@ useSeoMeta({
           <li>
             Timed from the start at the foot of the escalator to the finish at
             the top.
-            <span class="tag is-warning is-light">tenths or hundredths</span>
           </li>
           <li>Same time, same place. The next place stays empty.</li>
         </ul>
@@ -274,11 +229,6 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.ergebnis th,
-.ergebnis td {
-  font-size: 0.9rem;
-}
-
 .begriffe {
   list-style: none;
   margin-left: 0;
