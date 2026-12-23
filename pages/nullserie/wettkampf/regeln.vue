@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/wettkampf/regeln", en: "/en/race/rules" } });
 const titel = "Eskalation · Regeln & Wertung";
 const text =
   "So wird bei Eskalation gelaufen und gewertet: Kalibrierung auf der stehenden Treppe, Abnahme gegen die laufende Treppe, Feierabend zur festen Uhrzeit.";

@@ -2,6 +2,7 @@
 // Ziel nach erfolgreicher Zahlung (Stripe Payment Link → Nach der Zahlung →
 // Weiterleitung): https://nullserie.eskalation-frankfurt.de/angemeldet?session_id={CHECKOUT_SESSION_ID}
 // Die Session-ID wird nicht ausgewertet.
+definePageMeta({ sprachen: { de: "/angemeldet", en: "/en/signed-up" } });
 
 useSeoMeta({
   title: "Angemeldet – Nullserie",

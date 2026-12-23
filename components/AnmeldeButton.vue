@@ -2,7 +2,8 @@
      Preisstufen und die Auslastung. Ausgebucht: kein Link, keine Preise.
      preisstufen (Standard an): aus, wo die Liste schon darüber steht.
      <a href> statt NuxtLink: /anmelden leitet serverseitig zu Stripe weiter
-     (server/middleware/anmeldung.ts), das muss ein echter Seitenaufruf sein. -->
+     (server/middleware/anmeldung.ts), das muss ein echter Seitenaufruf sein.
+     Auf /en/… englisch. -->
 <script setup>
 import { stufen, aktiveStufe, restTage } from "~/startgebuehr.js";
 
@@ -18,24 +19,31 @@ const aktuell = stufen[aktiv];
 const naechste = stufen[aktiv + 1];
 const rest = restTage(aktiv);
 
-const restText = !rest
-  ? null
-  : rest === 1
-    ? "Nur noch heute"
-    : `Noch ${rest} Tage`;
+const englisch = useEnglisch();
+const restText = computed(() =>
+  !rest
+    ? null
+    : englisch.value
+      ? rest === 1
+        ? "Today only"
+        : `${rest} days left`
+      : rest === 1
+        ? "Nur noch heute"
+        : `Noch ${rest} Tage`,
+);
 </script>
 
 <template>
   <div v-if="aktuell" class="anmelde-button">
     <!-- mobil steht der Button dauerhaft unten (AnmeldeLeiste), nicht im Inhalt -->
     <p class="mb-2 is-hidden-touch">
-      <AusgebuchtButton v-if="ausgebucht" class="is-medium" />
+      <AusgebuchtButton v-if="ausgebucht" :englisch="englisch" class="is-medium" />
       <a
         v-else
         href="/anmelden"
         class="button is-medium is-fullwidth cta has-text-weight-bold"
       >
-        Anmelden: {{ aktuell.preis }}
+        {{ englisch ? "Sign up" : "Anmelden" }}: {{ aktuell.preis }}
       </a>
     </p>
 
@@ -43,16 +51,20 @@ const restText = !rest
       <summary class="is-flex is-justify-content-space-between">
         <span v-if="restText">
           <strong>{{ restText }} {{ aktuell.preis }}</strong
-          ><template v-if="naechste">, danach {{ naechste.preis }}</template>
+          ><template v-if="naechste"
+            >, {{ englisch ? "then" : "danach" }} {{ naechste.preis }}</template
+          >
         </span>
-        <span v-else><strong>Aktuell {{ aktuell.preis }}</strong></span>
-        <span class="has-text-grey">Alle Preisstufen</span>
+        <span v-else
+          ><strong>{{ englisch ? "Currently" : "Aktuell" }} {{ aktuell.preis }}</strong></span
+        >
+        <span class="has-text-grey">{{ englisch ? "All price tiers" : "Alle Preisstufen" }}</span>
       </summary>
       <StartgebuehrListe class="mt-2" />
     </details>
     <p v-else-if="restText && !ausgebucht" class="frist">
       <strong>{{ restText }} {{ aktuell.preis }}</strong
-      ><template v-if="naechste">, danach {{ naechste.preis }}</template>
+      ><template v-if="naechste">, {{ englisch ? "then" : "danach" }} {{ naechste.preis }}</template>
     </p>
 
     <Auslastung class="mt-4" />

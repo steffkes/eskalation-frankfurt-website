@@ -3,21 +3,27 @@
      Slot: Hinweis der Seite direkt über dem Button (optional).
      Ausgebucht entfallen Satz und Hinweis.
      Abstand nach oben gibt die Seite mit, z.B. class="mt-6".
-     Nur Desktop: mobil steht das alles in der AnmeldeLeiste unten. -->
+     Nur Desktop: mobil steht das alles in der AnmeldeLeiste unten.
+     Auf /en/… englisch (titel dann ebenfalls englisch übergeben). -->
 <script setup>
 defineProps({
-  titel: { type: String, default: "Startgebühr" },
+  // ohne Angabe „Startgebühr“ bzw. „Entry fee“
+  titel: { type: String, default: null },
 });
+const englisch = useEnglisch();
 
 const { ausgebucht } = useTickets();
 </script>
 
 <template>
   <div class="is-hidden-touch">
-    <h2 class="title is-4">{{ titel }}</h2>
+    <h2 class="title is-4">{{ titel ?? (englisch ? "Entry fee" : "Startgebühr") }}</h2>
 
     <div v-if="!ausgebucht" class="content">
-      <p>
+      <p v-if="englisch">
+        The earlier you sign up, the less you pay. Late comers pay extra.
+      </p>
+      <p v-else>
         Je früher du dich anmeldest, desto günstiger. Wer zu spät kommt, zahlt
         drauf.
       </p>

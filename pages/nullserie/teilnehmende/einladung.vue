@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/teilnehmende/einladung", en: "/en/participants/invitation" } });
 const titel = "Eskalation Frankfurt · Nullserie · Einladung";
 const text =
   "Mitlaufen kann, wer schon bei einem unserer Wettkämpfe am Start war. Alle anderen tragen sich in die Warteliste ein.";

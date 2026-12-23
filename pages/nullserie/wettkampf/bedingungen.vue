@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/wettkampf/bedingungen", en: "/en/race/conditions" } });
 const titel = "Eskalation · Allgemeine Bedingungen";
 const text =
   "Was bei jedem unserer Wettkämpfe gilt: Ausrüstung, G 26.3, Disqualifikation, Startgebühr und Haftung.";

@@ -53,5 +53,9 @@ export const event = {
   offers,
 };
 
+// description in English for the pages under /en (share text), not part of the schema.org data
+export const descriptionEn =
+  "The stair race for firefighters against the escalator: up, while it's going down. First edition on Saturday, 27 February 2027 at MyZeil in Frankfurt am Main – invitation only, open to everyone from 2028.";
+
 // shown below the event name, not part of the schema.org data
 export const subline = "Rise Against the Machine";

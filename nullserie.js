@@ -19,7 +19,9 @@ export function nullserieOrigin(url) {
 // Gilt für die Routen (pages/nullserie/… → /…) und für alte Links auf der Hauptseite.
 export function nullseriePfad(pfad) {
   const p = pfad.replace(/\/+$/, "") || "/";
+  // englische Fassung: pages/en/pilot-run/… → /en/…
   if (p === "/en/pilot-run") return "/en";
+  if (p.startsWith("/en/pilot-run/")) return "/en" + p.slice("/en/pilot-run".length);
   if (p === "/nullserie") return "/";
   if (p.startsWith("/nullserie/")) return umbenannt(p.slice("/nullserie".length));
   return null;
@@ -35,26 +37,26 @@ export function umbenannt(pfad) {
 }
 
 // Navigation auf der Subdomain (Aufbau wie wettkampf-vorlage: /wettkampf/…, /teilnehmende/…)
-// labelEn/toEn: Beschriftung und Ziel auf /en (die Unterseiten gibt es nur auf Deutsch)
+// labelEn/toEn: Beschriftung und Ziel auf den englischen Seiten (/en/…)
 export const navigation = [
   { to: "/", toEn: "/en", label: "Nullserie", labelEn: "Pilot Run" },
   {
     label: "Wettkampf",
     labelEn: "Race",
     children: [
-      { to: "/wettkampf/zeitplan", label: "Zeitplan", labelEn: "Schedule" },
-      { to: "/wettkampf/tickets", label: "Startgebühr", labelEn: "Entry fee" },
-      { to: "/wettkampf/regeln", label: "Regeln & Wertung", labelEn: "Rules & scoring" },
-      { to: "/wettkampf/bedingungen", label: "Bedingungen", labelEn: "Conditions" },
-      { to: "/wettkampf/impressionen", label: "Impressionen", labelEn: "Impressions" },
+      { to: "/wettkampf/zeitplan", toEn: "/en/race/schedule", label: "Zeitplan", labelEn: "Schedule" },
+      { to: "/wettkampf/tickets", toEn: "/en/race/entry-fee", label: "Startgebühr", labelEn: "Entry fee" },
+      { to: "/wettkampf/regeln", toEn: "/en/race/rules", label: "Regeln & Wertung", labelEn: "Rules & scoring" },
+      { to: "/wettkampf/bedingungen", toEn: "/en/race/conditions", label: "Bedingungen", labelEn: "Conditions" },
+      { to: "/wettkampf/impressionen", toEn: "/en/race/impressions", label: "Impressionen", labelEn: "Impressions" },
     ],
   },
   {
     label: "Teilnehmende",
     labelEn: "Participants",
     children: [
-      { to: "/teilnehmende/einladung", label: "Einladung", labelEn: "Invitation" },
-      { to: "/teilnehmende/anfahrt", label: "Anfahrt", labelEn: "Getting there" },
+      { to: "/teilnehmende/einladung", toEn: "/en/participants/invitation", label: "Einladung", labelEn: "Invitation" },
+      { to: "/teilnehmende/anfahrt", toEn: "/en/participants/getting-there", label: "Anfahrt", labelEn: "Getting there" },
     ],
   },
 ];

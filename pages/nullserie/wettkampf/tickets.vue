@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/wettkampf/tickets", en: "/en/race/entry-fee" } });
 const titel = "Eskalation Frankfurt · Nullserie · Startgebühr";
 const text =
   "Startgebühr der Nullserie: je früher du dich anmeldest, desto günstiger. Nur auf Einladung.";

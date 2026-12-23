@@ -1,15 +1,20 @@
-<!-- Alle Preisstufen der Nullserie, teuerste oben; Daten aus startgebuehr.js -->
+<!-- Alle Preisstufen der Nullserie, teuerste oben; Daten aus startgebuehr.js, auf /en/… englisch -->
 <script setup>
 import { stufen, aktiveStufe } from "~/startgebuehr.js";
 
 // status: "abgelaufen" (grau) · "aktiv" (gold) · ohne = kommt noch (normal)
 const aktiv = aktiveStufe();
-const gebuehren = stufen
-  .map((s, i) => ({
-    ...s,
-    status: i < aktiv ? "abgelaufen" : i === aktiv ? "aktiv" : undefined,
-  }))
-  .reverse();
+const englisch = useEnglisch();
+const gebuehren = computed(() =>
+  stufen
+    .map((s, i) => ({
+      ...s,
+      label: englisch.value ? s.labelEn : s.label,
+      text: englisch.value ? s.textEn : s.text,
+      status: i < aktiv ? "abgelaufen" : i === aktiv ? "aktiv" : undefined,
+    }))
+    .reverse(),
+);
 </script>
 
 <template>
@@ -21,7 +26,11 @@ const gebuehren = stufen
             <span class="fakt-label">{{ g.label }}</span>
             <span class="fakt-text">{{ g.text }}</span>
           </span>
-          <span v-if="g.key === 'kaltstart'" class="fakt-text">
+          <span v-if="g.key === 'kaltstart' && englisch" class="fakt-text">
+            The machine was still cold, not even the date was set. Whoever got
+            on board back then trusted us blindly. Thank you!
+          </span>
+          <span v-else-if="g.key === 'kaltstart'" class="fakt-text">
             Die Maschine war noch kalt, nicht einmal der Termin stand fest. Wer da
             schon eingestiegen ist, hat uns blind vertraut. Danke dafür!
           </span>

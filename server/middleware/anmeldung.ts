@@ -71,8 +71,8 @@ export default defineEventHandler(async (event) => {
     const [voll] = await Promise.all([ausgebucht(), plausiblePageview(event, url)]);
     if (voll) {
       // zurück auf die Seite, die „Ausgebucht“ zeigt
-      const vonEnglisch = /\/en\/?$/.test(getRequestHeader(event, "referer") ?? "");
-      return sendRedirect(event, vonEnglisch ? "/en" : "/wettkampf/tickets", 302);
+      const vonEnglisch = /^https?:\/\/[^/]+\/en(\/|$)/.test(getRequestHeader(event, "referer") ?? "");
+      return sendRedirect(event, vonEnglisch ? "/en/race/entry-fee" : "/wettkampf/tickets", 302);
     }
     return sendRedirect(event, zahlung, 302);
   }

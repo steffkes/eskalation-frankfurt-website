@@ -4,7 +4,7 @@
 import { istNullserie, navigation } from "~/nullserie.js";
 
 // /impressum fehlt bewusst: leitet zu gelungen.es weiter
-const HAUPTSEITE = ["/"];
+const HAUPTSEITE = ["/", "/en"];
 
 const NULLSERIE = navigation.flatMap((punkt) =>
   (punkt.children ?? [punkt]).flatMap((p) => [p.to, p.toEn].filter(Boolean)),

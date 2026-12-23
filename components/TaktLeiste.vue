@@ -3,7 +3,7 @@
      um 14 Uhr ist Feierabend (senkrechter Strich).
      Ein Raster mit 16 Spalten (je 15 Minuten) plus einer für den Strich, damit
      Klammern, Takte und Uhrzeiten genau übereinanderliegen. Bulma hat keine
-     Zeitachse. Zeilen: 1 Klammern, 2 Takte, 3 Uhrzeiten, 4 Feierabend. -->
+     Zeitachse. Zeilen: 1 Klammern, 2 Takte, 3 Uhrzeiten, 4 Feierabend. Auf /en/… englisch. -->
 <script setup>
 const START = 10; // Uhr
 const ENDE = 14; // Feierabend
@@ -25,20 +25,38 @@ const uhrzeiten = takte
 
 const abnahmeAb = KALIBRIERUNG * 2 + 1; // erste Spalte der Abnahme
 
-const beschreibung =
-  `Von ${START} bis ${ENDE} Uhr im Wechsel: 15 Minuten wir, 15 Minuten Besucher. ` +
-  `Die ersten ${KALIBRIERUNG} Takte sind die Kalibrierung, danach folgt die Abnahme. ` +
-  `Um ${ENDE} Uhr ist Feierabend.`;
+const englisch = useEnglisch();
+const t = computed(() =>
+  englisch.value
+    ? {
+        kalibrierung: "Calibration",
+        abnahme: "Acceptance Run",
+        feierabend: "Shutdown",
+        beschreibung:
+          `From ${START}:00 to ${ENDE}:00, taking turns: 15 minutes us, 15 minutes shoppers. ` +
+          `The first ${KALIBRIERUNG} slots are the Calibration, then comes the Acceptance Run. ` +
+          `Shutdown is at ${ENDE}:00.`,
+      }
+    : {
+        kalibrierung: "Kalibrierung",
+        abnahme: "Abnahme",
+        feierabend: "Feierabend",
+        beschreibung:
+          `Von ${START} bis ${ENDE} Uhr im Wechsel: 15 Minuten wir, 15 Minuten Besucher. ` +
+          `Die ersten ${KALIBRIERUNG} Takte sind die Kalibrierung, danach folgt die Abnahme. ` +
+          `Um ${ENDE} Uhr ist Feierabend.`,
+      },
+);
 </script>
 
 <template>
-  <figure class="takt-leiste" role="img" :aria-label="beschreibung">
+  <figure class="takt-leiste" role="img" :aria-label="t.beschreibung">
     <div class="raster" aria-hidden="true">
       <span class="klammer has-text-weight-bold" :style="{ gridColumn: `1 / ${abnahmeAb - 1}` }"
-        >Kalibrierung</span
+        >{{ t.kalibrierung }}</span
       >
       <span class="klammer has-text-weight-bold" :style="{ gridColumn: `${abnahmeAb} / 17` }"
-        >Abnahme</span
+        >{{ t.abnahme }}</span
       >
 
       <span
@@ -58,7 +76,7 @@ const beschreibung =
 
       <span class="feierabend-strich" />
       <span class="feierabend-text has-text-weight-bold has-text-right pr-1"
-        >Feierabend {{ ENDE }}:00</span
+        >{{ t.feierabend }} {{ ENDE }}:00</span
       >
     </div>
   </figure>

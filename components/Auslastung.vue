@@ -1,5 +1,5 @@
 <!-- Wie voll die Nullserie ist: verkaufte Startplätze von STARTPLAETZE.
-     kompakt: nur die Skala, ohne Überschrift (mobiles Menü). -->
+     kompakt: nur die Skala, ohne Überschrift (mobiles Menü). Auf /en/… englisch. -->
 <script setup>
 import { STARTPLAETZE } from "~/startgebuehr.js";
 
@@ -8,7 +8,10 @@ defineProps({ kompakt: Boolean });
 const { tickets } = useTickets();
 const gebucht = computed(() => Math.min(tickets.value?.count ?? 0, STARTPLAETZE));
 
-const relativ = new Intl.RelativeTimeFormat("de", { numeric: "auto" });
+const englisch = useEnglisch();
+const relativ = computed(
+  () => new Intl.RelativeTimeFormat(englisch.value ? "en" : "de", { numeric: "auto" }),
+);
 const zuletzt = computed(() => {
   if (!tickets.value?.last) return null;
   let wert = (new Date(tickets.value.last) - Date.now()) / 1000;
@@ -23,7 +26,7 @@ const zuletzt = computed(() => {
   ];
   for (const [teiler, einheit] of einheiten) {
     if (Math.abs(wert) < teiler) {
-      return relativ.format(Math.round(wert), einheit);
+      return relativ.value.format(Math.round(wert), einheit);
     }
     wert /= teiler;
   }
@@ -33,8 +36,10 @@ const zuletzt = computed(() => {
 <template>
   <div v-if="tickets?.count" class="verkauft is-size-7">
     <p v-if="!kompakt" class="is-flex is-justify-content-space-between mb-1">
-      <strong>Auslastung</strong>
-      <span v-if="zuletzt" class="has-text-grey">{{ zuletzt }} geändert</span>
+      <strong>{{ englisch ? "Spots taken" : "Auslastung" }}</strong>
+      <span v-if="zuletzt" class="has-text-grey">{{
+        englisch ? `updated ${zuletzt}` : `${zuletzt} geändert`
+      }}</span>
     </p>
 
     <progress class="progress is-small mb-1" :value="gebucht" :max="STARTPLAETZE" />

@@ -1,4 +1,4 @@
-// Alte Links auf der Hauptseite (/nullserie/…, /en/pilot-run) zur Subdomain weiterleiten,
+// Alte Links auf der Hauptseite (/nullserie/…, /en/pilot-run/…) zur Subdomain weiterleiten,
 // damit verschickte Einladungen weiter funktionieren. Inhalte gibt es nur dort.
 // Auf der Subdomain: verschobene Seiten (z. B. /regeln → /wettkampf/regeln) umleiten.
 import {

@@ -3,6 +3,7 @@
 // für alle, die die Nullserie noch nicht kennen, und führt zum Anmelde-Button.
 // Der Button zeigt auf /anmelden (server/middleware/anmeldung.ts → Stripe).
 // race result: sobald angelegt, hier das Formular einbinden und /anmelden umstellen.
+definePageMeta({ sprachen: { de: "/anmeldung", en: "/en/sign-up" } });
 const titel = "Anmeldung · Eskalation Frankfurt · Nullserie";
 const text =
   "Der Treppenlauf für Feuerwehrleute gegen die Rolltreppe – am 27. Februar 2027 im MyZeil Frankfurt. Was dich erwartet und wie du dich anmeldest.";

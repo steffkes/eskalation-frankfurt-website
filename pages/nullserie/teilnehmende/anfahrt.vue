@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/teilnehmende/anfahrt", en: "/en/participants/getting-there" } });
 const titel = "Eskalation Frankfurt · Nullserie · Anfahrt";
 const text =
   "So kommst du zum MyZeil, Zeil 106 in Frankfurt: mit S- und U-Bahn bis Hauptwache oder mit dem Auto in die Tiefgarage MyZeil / PalaisQuartier.";

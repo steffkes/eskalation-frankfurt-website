@@ -1,10 +1,16 @@
 <!-- Wartelisten-/Interessenformular, landet in Airtable.
      nullserie: Variante für Leute ohne bisherigen Wettkampf, markiert den Eintrag.
-     en: englische Texte (nur zusammen mit nullserie, /en/pilot-run). -->
+     Auf /en/… englisch (oder mit en erzwungen). -->
 <script setup>
 const { nullserie, en } = defineProps({ nullserie: Boolean, en: Boolean });
-const t = en
+const englisch = useEnglisch();
+const t = computed(() =>
+  en || englisch.value
   ? {
+      danke2Titel: "Thanks =) We're glad you're excited!",
+      danke2: "We'll be in touch as soon as there's news about",
+      fragen: "Questions, ideas or suggestions: just get in touch any time.",
+      teilen: "Send it to your station",
       dankeTitel: "Thanks, you're on the list!",
       danke: "We'll be in touch as soon as Essen kicks off or Frankfurt opens to everyone in 2028.",
       fehler: "That didn't work. Please check your details and try again – or just email us.",
@@ -17,6 +23,10 @@ const t = en
       senden: "Let me know when it starts!",
     }
   : {
+      danke2Titel: "Danke =) Wir freuen uns, dass du dich freust!",
+      danke2: "Wir melden uns, sobald es etwas Neues gibt zu",
+      fragen: "Bei Fragen, Ideen bzw. Anregungen: meld dich einfach jederzeit bei uns.",
+      teilen: "Schick's an deine Wache",
       dankeTitel: "Danke, du stehst auf der Liste!",
       danke: "Wir melden uns, sobald es in Essen losgeht oder Frankfurt 2028 für alle fährt.",
       fehler: "Das hat leider nicht geklappt. Prüf bitte deine Angaben und versuch es nochmal – oder schreib uns direkt eine E-Mail.",
@@ -27,9 +37,13 @@ const t = en
       handy: "Handynummer",
       handyHinweis: "Für WhatsApp",
       senden: "Sagt mir Bescheid, wenn's losgeht!",
-    };
+    },
+);
 
-const { event, subline } = await useEvent();
+const { event, subline, descriptionEn } = await useEvent();
+const teilenText = computed(
+  () => ((en || englisch.value) ? descriptionEn : event.description) + " " + event.url,
+);
 
 const name = ref("");
 const phone = ref("");
@@ -72,25 +86,21 @@ async function contactForm() {
 
   <div v-else-if="isSent" class="notification is-success">
     <p>
-      <strong>Danke =) Wir freuen uns, dass du dich freust!</strong> Wir melden
-      uns, sobald es etwas Neues gibt zu {{ event.name }} ·
+      <strong>{{ t.danke2Titel }}</strong> {{ t.danke2 }} {{ event.name }} ·
       {{ subline }} &mdash; stay tuned!
     </p>
 
     <p class="mt-4">
-      Bei Fragen, Ideen bzw. Anregungen: meld dich einfach jederzeit bei uns.
+      {{ t.fragen }}
     </p>
 
     <p class="mt-4">
       <a
         class="button is-success is-inverted"
-        :href="
-          'https://wa.me/?text=' +
-          encodeURIComponent(event.description + ' ' + event.url)
-        "
+        :href="'https://wa.me/?text=' + encodeURIComponent(teilenText)"
         target="_blank"
         rel="noopener"
-        >Schick's an deine Wache</a
+        >{{ t.teilen }}</a
       >
     </p>
   </div>

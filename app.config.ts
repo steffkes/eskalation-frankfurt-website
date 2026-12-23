@@ -9,7 +9,7 @@ export default defineAppConfig({
     },
 
     // Hauptseite; die Nullserie bringt ihre eigene Navigation mit (layouts/default.vue)
-    navigation: [{ to: "/", label: "Startseite" }],
+    navigation: [{ to: "/", toEn: "/en", label: "Startseite", labelEn: "Home" }],
 
     bedingungen: {
       g26OhnePA: true,

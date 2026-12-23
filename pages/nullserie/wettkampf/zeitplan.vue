@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/wettkampf/zeitplan", en: "/en/race/schedule" } });
 const titel = "Eskalation Frankfurt · Nullserie · Zeitplan";
 const text =
   "Samstag, 27. Februar 2027 im MyZeil Frankfurt: Startnummern ab 8:30 Uhr, Kalibrierung ab 10 Uhr, Feierabend um 14 Uhr, Siegerehrung um 14:30 Uhr (vorläufig).";

@@ -2,7 +2,7 @@ import type { RouterConfig } from "@nuxt/schema";
 import { istNullserie, nullseriePfad, UMBENANNT } from "~/nullserie.js";
 
 // Auf der Subdomain gibt es nur die Nullserie (pages/nullserie/… ohne /nullserie davor,
-// dazu pages/en/pilot-run als /en), auf der Hauptseite alles andere.
+// dazu pages/en/pilot-run/… als /en/…), auf der Hauptseite alles andere.
 export default <RouterConfig>{
   routes: (_routes) => {
     const aufNullserie = istNullserie(useRequestURL().host);

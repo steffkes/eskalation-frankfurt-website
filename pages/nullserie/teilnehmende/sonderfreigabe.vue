@@ -3,6 +3,7 @@
 // Nicht in der Navigation, nicht in der Sitemap, nicht in Suchmaschinen.
 // Reihenfolge: worum es geht → warum du dabei bist → worauf du dich einstellst
 // → was du brauchst → was es kostet → anmelden.
+definePageMeta({ sprachen: { de: "/teilnehmende/sonderfreigabe", en: "/en/participants/concession" } });
 
 // Vorschau beim Teilen (WhatsApp & Co.): wer, was, wann, wo
 const titel = "Sonderfreigabe für Nullserie @ Eskalation Frankfurt";

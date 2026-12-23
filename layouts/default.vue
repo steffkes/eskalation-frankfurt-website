@@ -7,6 +7,7 @@ import { stufen, aktiveStufe, restTage, STARTPLAETZE } from "~/startgebuehr.js";
 const { event, subline } = await useEvent();
 
 const route = useRoute();
+const englisch = useEnglisch();
 const requestUrl = useRequestURL();
 const aufNullserie = istNullserie(requestUrl.host);
 
@@ -21,7 +22,7 @@ const { tickets, ausgebucht } = useTickets({ immediate: aufNullserie });
 
 // Hinweis über jeder Seite der Nullserie (wie site.notice in der wettkampf-vorlage),
 // nicht auf der Einladungsseite selbst, nicht auf der Sonderfreigabe (die ist die Ausnahme)
-// und nicht nach der Anmeldung
+// und nicht nach der Anmeldung; auf Englisch dieselben Seiten unter /en/…
 const zeigeHinweis = computed(
   () =>
     aufNullserie &&
@@ -30,7 +31,10 @@ const zeigeHinweis = computed(
       "/teilnehmende/sonderfreigabe",
       "/angemeldet",
       "/anmeldung",
-      "/en",
+      "/en/participants/invitation",
+      "/en/participants/concession",
+      "/en/signed-up",
+      "/en/sign-up",
     ].includes(route.path),
 );
 </script>
@@ -58,7 +62,14 @@ const zeigeHinweis = computed(
     <template #notice>
       <section v-if="zeigeHinweis" class="section pb-0">
         <div class="container is-max-desktop">
-          <div class="notification einladung-hinweis py-3">
+          <div v-if="englisch" class="notification einladung-hinweis py-3">
+            <strong>Invitation only.</strong> You can run if you've already
+            started at one of our races.
+            <NuxtLink to="/en/participants/invitation" class="gold-link"
+              >Who's invited →</NuxtLink
+            >
+          </div>
+          <div v-else class="notification einladung-hinweis py-3">
             <strong>Nur auf Einladung.</strong> Mitlaufen kann, wer schon bei
             einem unserer Wettkämpfe am Start war.
             <NuxtLink to="/teilnehmende/einladung" class="gold-link"
@@ -73,13 +84,15 @@ const zeigeHinweis = computed(
 
     <!-- mobil: Anmelde-Button immer in Reichweite (am Desktop steht er in der Navigation) -->
     <AnmeldeLeiste
-      v-if="aktuelleStufe && !ausgebucht && route.path !== '/angemeldet'"
+      v-if="
+        aktuelleStufe && !ausgebucht && !['/angemeldet', '/en/signed-up'].includes(route.path)
+      "
       :preis="aktuelleStufe.preis"
       :naechster-preis="stufen[aktiv + 1]?.preis"
       :rest-tage="restTage(aktiv)"
       :plaetze="STARTPLAETZE"
       :belegt="tickets?.count ?? null"
-      :englisch="route.path === '/en' || route.path.startsWith('/en/')"
+      :englisch="englisch"
     />
   </CompetitionsLayout>
 </template>

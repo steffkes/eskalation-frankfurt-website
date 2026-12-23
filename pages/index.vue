@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/", en: "/en" } });
 const { event } = await useEvent();
 </script>
 

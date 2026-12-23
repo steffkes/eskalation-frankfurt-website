@@ -1,4 +1,5 @@
 <script setup>
+definePageMeta({ sprachen: { de: "/wettkampf/impressionen", en: "/en/race/impressions" } });
 const titel = "Eskalation Frankfurt · Nullserie · Impressionen";
 const text =
   "Eindrücke aus dem MyZeil Frankfurt: die Rolltreppe, gegen die bei Eskalation gelaufen wird.";

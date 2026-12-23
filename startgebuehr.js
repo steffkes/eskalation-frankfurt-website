@@ -3,12 +3,15 @@
 // und Verkaufszahl (/api/tickets). Die Links zum Bezahlen selbst stehen nur
 // serverseitig in server/middleware/anmeldung.ts.
 // bis = letzter Tag der Stufe (einschließlich), Europe/Berlin.
+// labelEn/textEn: dasselbe auf den englischen Seiten (/en/…).
 export const stufen = [
   {
     key: "kaltstart",
     preis: "35 €",
     label: "Kaltstart",
     text: "ausverkauft",
+    labelEn: "Cold Start",
+    textEn: "sold out",
     ausverkauft: true,
     paymentLinks: [
       "plink_1Ud5ciCygSthEvGEn2WmNpPO", // 30 €, bis Nov 2026
@@ -20,6 +23,8 @@ export const stufen = [
     preis: "45 €",
     label: "Anlauf",
     text: "bis 24.12.",
+    labelEn: "Ramp-up",
+    textEn: "until 24 Dec",
     bis: "2026-12-24",
     paymentLinks: ["plink_1UlVquCygSthEvGEDjqfwIxW"],
   },
@@ -28,6 +33,8 @@ export const stufen = [
     preis: "50 €",
     label: "Normalbetrieb",
     text: "bis 10.01.",
+    labelEn: "Normal Operation",
+    textEn: "until 10 Jan",
     bis: "2027-01-10",
     paymentLinks: ["plink_1UlVrGCygSthEvGE85i3QLem"],
   },
@@ -36,6 +43,8 @@ export const stufen = [
     preis: "55 €",
     label: "Volllast",
     text: "ab 11.01.",
+    labelEn: "Full Load",
+    textEn: "from 11 Jan",
     paymentLinks: ["plink_1UlW4ICygSthEvGEdGgbv8dq"],
   },
 ];
