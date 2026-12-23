@@ -42,8 +42,8 @@ const wettkaempfe = [
 
         <p>
           <strong>Warum gerade du?</strong> Nicht, weil du schneller bist als
-          andere. Sondern weil du schon einmal dabei warst, als etwas zum ersten
-          Mal lief.
+          andere. Na gut, vielleicht bist du's 😉 Aber auch, weil du schon
+          einmal dabei warst, als etwas zum ersten Mal lief.
         </p>
         <p>
           Jeder dieser Wettkämpfe war neu, als du ihn gelaufen bist. Du weißt,

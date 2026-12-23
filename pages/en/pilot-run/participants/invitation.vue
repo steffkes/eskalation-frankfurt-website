@@ -42,7 +42,8 @@ const wettkaempfe = [
 
         <p>
           <strong>Why you?</strong> Not because you're faster than anyone
-          else. Because you were there when something ran for the first time.
+          else. Well, maybe you are 😉 But also because you were there when
+          something ran for the first time.
         </p>
         <p>
           Each of these races was new when you ran it. You know the first time
