@@ -49,8 +49,9 @@ const { event } = await useEvent();
         <div class="grid">
           <figure class="cell">
             <div class="image is-3by4">
-              <img
+              <Foto
                 src="/images/myzeil/ganze-strecke.jpg"
+                :breite="750"
                 alt="Blick vom Ziel die ganze Rolltreppe hinunter"
                 class="has-radius-normal"
                 loading="lazy"
@@ -62,8 +63,9 @@ const { event } = await useEvent();
           </figure>
           <figure class="cell">
             <div class="image is-3by4">
-              <img
+              <Foto
                 src="/images/testlauf/treppe-leer.jpg"
+                :breite="750"
                 alt="Die leere Rolltreppe im MyZeil, von unten gesehen"
                 class="has-radius-normal"
                 loading="lazy"
@@ -111,16 +113,18 @@ const { event } = await useEvent();
       <div class="fixed-grid has-2-cols mb-5">
         <div class="grid">
           <figure class="cell image is-3by4">
-            <img
+            <Foto
               src="/images/testlauf/finale-von-unten.jpg"
+              :breite="750"
               alt="Feuerwehrmann mit Atemschutzgerät läuft die abwärts fahrende Rolltreppe hinauf, von hinten gesehen"
               class="has-radius-normal"
               loading="lazy"
             />
           </figure>
           <figure class="cell image is-3by4">
-            <img
+            <Foto
               src="/images/testlauf/kurz-vorm-ziel.jpg"
+              :breite="750"
               alt="Feuerwehrmann kurz vor dem oberen Ende der Rolltreppe, beide Hände am Handlauf"
               class="has-radius-normal"
               loading="lazy"
@@ -137,6 +141,7 @@ const { event } = await useEvent();
 
   <ImageSection
     url="/images/myzeil/trichter.jpg"
+    url-mobil="/images/myzeil/trichter-960.jpg"
     :position="{ y: 50 }"
     :ratio="3 / 4"
   >
@@ -158,16 +163,18 @@ const { event } = await useEvent();
     <div class="fixed-grid has-2-cols mb-5">
       <div class="grid">
         <figure class="cell image is-square">
-          <img
+          <Foto
             src="/images/myzeil/rolltreppe-lang.jpg"
+            :breite="1600"
             alt="Die Rolltreppe zieht sich quer durch das Atrium"
             class="has-radius-normal"
             loading="lazy"
           />
         </figure>
         <figure class="cell image is-square">
-          <img
+          <Foto
             src="/images/myzeil/skyline.jpg"
+            :breite="900"
             alt="Blick über Frankfurt auf die Skyline"
             class="has-radius-normal"
             loading="lazy"

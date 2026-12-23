@@ -28,3 +28,22 @@ Vor neuem Markup die Köpfe aller Komponenten lesen, z.B.:
 ```bash
 head -6 components/*.vue
 ```
+
+## Mobil zuerst
+
+90–95 % der Besuche kommen vom Handy. Jede Änderung zuerst bei 375 px Breite prüfen (und bei 320 px,
+ob nichts seitlich übersteht), dann am Desktop.
+
+## Bilder
+
+Fotos im Inhalt über `<Foto src="/images/…/bild.jpg" :breite="…" alt="…" />` einbinden, nicht als `<img>`:
+Das Handy lädt dann `bild-600.jpg` statt des Originals. Für jedes neue Foto (Original breiter als 600 px)
+die kleinere Fassung anlegen, auf dem Mac z. B.:
+
+```bash
+sips --resampleWidth 600 -s formatOptions 78 bild.jpg --out bild-600.jpg
+# nur bei Originalen ab 1350 px Breite zusätzlich:
+sips --resampleWidth 960 -s formatOptions 78 bild.jpg --out bild-960.jpg
+```
+
+Hintergrundbilder von `ImageSection` bekommen mobil über `url-mobil` eine kleinere Fassung.
