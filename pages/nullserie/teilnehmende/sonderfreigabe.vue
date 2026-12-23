@@ -113,13 +113,16 @@ useSeoMeta({
         </p>
       </div>
 
-      <Startgebuehr titel="Was es kostet" class="mt-6">
+      <div class="content">
+        <h3>Bei der Anmeldung</h3>
         <!-- Feld und Auswahl heißen so im Stripe-Formular -->
         <p>
           Wähl bei der Anmeldung unter „Dabei gewesen bei“ die
           <strong>Sonderfreigabe</strong> aus.
         </p>
-      </Startgebuehr>
+      </div>
+
+      <Startgebuehr titel="Was es kostet" class="mt-6" />
 
       <p class="mt-6">
         <NuxtLink to="/teilnehmende/anfahrt" class="gold-link"
