@@ -50,7 +50,10 @@ useSeoMeta({
         </div>
 
         <div class="column is-narrow">
-          <InstagramEmbed url="https://www.instagram.com/reel/DgNxVs3NIkp/" />
+          <InstagramEmbed
+            url="https://www.instagram.com/reel/DgNxVs3NIkp/"
+            vorschau="/images/testlauf/reel-vorschau.jpg"
+          />
         </div>
       </div>
 
@@ -126,7 +129,10 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.intro-reel .is-narrow {
-  min-width: 326px;
+/* Instagram braucht 326 px; mobil steht der Beitrag unter dem Text, dort nicht erzwingen */
+@media screen and (min-width: 1024px) {
+  .intro-reel .is-narrow {
+    min-width: 326px;
+  }
 }
 </style>
