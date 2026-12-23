@@ -7,9 +7,11 @@ services:
     working_dir: /app
     volumes:
       - ./:/app
+    # auf allen Schnittstellen, damit das Handy im WLAN mitlesen kann:
+    # http://<IP des Macs>:7400 bzw. :7401 (IP: ipconfig getifaddr en0)
     ports:
-      - 127.0.0.1:7400:3000 # Nullserie (nullserie.eskalation-frankfurt.de), 0 wie Null
-      - 127.0.0.1:7401:3000 # Hauptseite
+      - 7400:3000 # Nullserie (nullserie.eskalation-frankfurt.de), 0 wie Null
+      - 7401:3000 # Hauptseite
     environment:
       - AIRTABLE_API_KEY
       - STRIPE_SECRET_KEY

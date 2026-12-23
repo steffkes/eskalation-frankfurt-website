@@ -28,7 +28,7 @@ async function plausiblePageview(event: H3Event, url: URL) {
     referrer,
   };
   // lokal nichts senden (wie das Plausible-Plugin im Browser)
-  if (domain === "localhost" || domain === "127.0.0.1") {
+  if (url.port || domain === "localhost" || domain === "127.0.0.1") {
     console.info("[plausible] lokal, nicht gesendet:", JSON.stringify(body));
     return;
   }

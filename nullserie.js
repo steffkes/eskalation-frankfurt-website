@@ -8,7 +8,8 @@ export function istNullserie(host = "") {
 
 // Adresse der Nullserie, ausgehend von einer URL der Hauptseite
 export function nullserieOrigin(url) {
-  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
+  // lokal (localhost oder IP/Name des Macs im WLAN, immer mit Port): Nullserie auf 7400
+  if (url.port || url.hostname === "localhost" || url.hostname === "127.0.0.1") {
     return `${url.protocol}//${url.hostname}:${NULLSERIE_PORT}`;
   }
   return `${url.protocol}//nullserie.${url.hostname.replace(/^www\./, "")}`;
