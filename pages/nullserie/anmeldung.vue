@@ -65,8 +65,6 @@ useSeoMeta({
         </p>
       </div>
 
-      <TreppenFakten class="mb-4" />
-
       <div class="content">
         <p class="is-size-5 has-text-weight-bold">
           Ist sie zu stark, bist du zu schwach.

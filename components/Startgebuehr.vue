@@ -1,5 +1,5 @@
-<!-- Abschnitt „Startgebühr“: Überschrift, immer derselbe Satz, Anmelde-Button
-     (mit Resttagen, aufklappbaren Preisstufen und Auslastung).
+<!-- Abschnitt „Startgebühr“: Überschrift, immer derselbe Satz, alle Preisstufen offen
+     (heutige hervorgehoben) und Auslastung. Resttage und Anmelden stehen schon in der Leiste.
      Slot: Hinweis der Seite direkt über dem Button (optional).
      Ausgebucht entfallen Satz und Hinweis.
      Abstand nach oben gibt die Seite mit, z.B. class="mt-6".
@@ -30,6 +30,7 @@ const { ausgebucht } = useTickets();
       <slot />
     </div>
 
-    <AnmeldeButton />
+    <StartgebuehrListe v-if="!ausgebucht" />
+    <Auslastung class="mt-4" />
   </div>
 </template>

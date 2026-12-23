@@ -39,7 +39,7 @@ const { event } = await useEvent();
       </div>
 
       <p class="mb-6">
-        <a href="#mitmachen" class="button is-medium is-fullwidth cta">
+        <a href="#mitmachen" class="button is-medium is-fullwidth cta mitlaufen">
           Ich will mitlaufen!
         </a>
       </p>
@@ -225,6 +225,15 @@ const { event } = await useEvent();
 .cta:hover {
   background: #c99c3f;
   color: #09090b;
+}
+
+/* am Desktop so breit wie der Text, mobil über die ganze Breite */
+@media screen and (min-width: 1024px) {
+  .mitlaufen {
+    display: inline-flex;
+    width: auto;
+    padding-inline: 3em;
+  }
 }
 
 /* Bulma kennt kein object-fit: ohne würden die Fotos in den Seitenverhältnis-Boxen verzerrt */
