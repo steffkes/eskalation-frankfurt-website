@@ -33,7 +33,7 @@ const beschreibung =
 
 <template>
   <figure class="takt-leiste" role="img" :aria-label="beschreibung">
-    <div class="raster is-size-7" aria-hidden="true">
+    <div class="raster" aria-hidden="true">
       <span class="klammer has-text-weight-bold" :style="{ gridColumn: `1 / ${abnahmeAb - 1}` }"
         >Kalibrierung</span
       >
@@ -70,6 +70,7 @@ const beschreibung =
   grid-template-columns: repeat(16, 1fr) 3px;
   column-gap: 2px;
   row-gap: 0.25rem;
+  font-size: 0.75rem;
   color: var(--bulma-text);
 }
 
@@ -101,9 +102,11 @@ const beschreibung =
   border-radius: 2px;
 }
 
+/* Uhrzeiten etwas größer als die Klammern, die sonst in die Nachbarklammer ragen */
 .uhrzeit {
   grid-row: 3;
   white-space: nowrap;
+  font-size: 0.8125rem;
 }
 
 

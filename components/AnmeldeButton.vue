@@ -39,7 +39,7 @@ const restText = !rest
     </p>
 
     <details v-if="preisstufen && !ausgebucht" class="preisstufen">
-      <summary class="is-flex is-justify-content-space-between is-size-7">
+      <summary class="is-flex is-justify-content-space-between">
         <span v-if="restText">
           <strong>{{ restText }} {{ aktuell.preis }}</strong
           ><template v-if="naechste">, danach {{ naechste.preis }}</template>
@@ -49,7 +49,7 @@ const restText = !rest
       </summary>
       <StartgebuehrListe class="mt-2" />
     </details>
-    <p v-else-if="restText && !ausgebucht" class="is-size-7">
+    <p v-else-if="restText && !ausgebucht" class="frist">
       <strong>{{ restText }} {{ aktuell.preis }}</strong
       ><template v-if="naechste">, danach {{ naechste.preis }}</template>
     </p>
@@ -59,10 +59,20 @@ const restText = !rest
 </template>
 
 <style scoped>
+/* gut lesbar: die Frist ist der Grund, sich jetzt anzumelden */
+.preisstufen summary,
+.frist {
+  font-size: 0.875rem;
+}
 .preisstufen summary {
   cursor: pointer;
   list-style: none;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+/* lieber eine zweite Zeile als „50 / €“ */
+.preisstufen summary > span {
+  white-space: nowrap;
 }
 .preisstufen summary::-webkit-details-marker {
   display: none;

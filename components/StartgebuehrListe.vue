@@ -64,7 +64,7 @@ const gebuehren = stufen
 }
 
 .fakt-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -75,7 +75,7 @@ const gebuehren = stufen
 }
 
 .fakt-text {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--bulma-text-weak);
 }
 
