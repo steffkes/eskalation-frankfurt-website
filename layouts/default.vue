@@ -69,6 +69,12 @@ const zeigeHinweis = computed(
     </template>
 
     <slot />
+
+    <!-- mobil: Anmelde-Button immer in Reichweite (am Desktop steht er in der Navigation) -->
+    <AnmeldeLeiste
+      v-if="aktuelleStufe && route.path !== '/angemeldet'"
+      :englisch="route.path === '/en' || route.path.startsWith('/en/')"
+    />
   </CompetitionsLayout>
 </template>
 
