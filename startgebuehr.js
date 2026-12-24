@@ -1,7 +1,7 @@
 // Startgebühr der Nullserie: Stufen, Fristen und Stripe Payment Links.
 // Einzige Quelle für Preisliste (/nullserie), Weiterleitung zur Anmeldung
-// und Verkaufszahl (/api/tickets). Die Links zum Bezahlen selbst stehen nur
-// serverseitig in server/middleware/anmeldung.ts.
+// und Verkaufszahl (/api/tickets, dazu Gutschein-Links und Ausnahmen unten).
+// Die Links zum Bezahlen selbst stehen nur serverseitig in server/middleware/anmeldung.ts.
 // bis = letzter Tag der Stufe (einschließlich), Europe/Berlin.
 // labelEn/textEn: dasselbe auf den englischen Seiten (/en/…).
 export const stufen = [
@@ -47,6 +47,19 @@ export const stufen = [
     textEn: "from 11 Jan",
     paymentLinks: ["plink_1UlW4ICygSthEvGEdGgbv8dq"],
   },
+];
+
+// Weitere Payment Links, deren Checkouts als Startplatz zählen, die aber in keiner
+// Preisstufe stehen: eingelöste Gutscheine (0 €, Rabattcode über 100 %).
+export const gutscheinLinks = [
+  "plink_1Ulc6FCygSthEvGEIQUVnJTv", // 0 €, Gutschein eingelöst (Dez 2026)
+];
+
+// Bezahlte Checkouts, die keinen Startplatz belegen (Checkout-Session-IDs).
+// Hier bitte keine Namen eintragen, das Repo ist öffentlich.
+export const keinStartplatz = [
+  "cs_live_a0LfyQxP1N5438yruSztYwxokAKk7q8oSCnsqgMaiaXGVcAu4g3QW21LrS", // Gutschein fürs nächste Jahr
+  "cs_live_a0xwlcYm0vu0H1G9U7fMoHW48Xv2R2Ny0Diw1VzAuRjUIBczeHqtdTNuB8", // Gutschein fürs nächste Jahr
 ];
 
 // Startplätze der Nullserie (Hausnummer vom MyZeil): danach ist ausgebucht

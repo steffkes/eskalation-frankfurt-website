@@ -1,8 +1,9 @@
-// Verkaufte Startplätze über alle Stufen der Startgebühr, und wann zuletzt.
-// Liest bezahlte Checkout Sessions der Stripe Payment Links. Braucht
+// Belegte Startplätze über alle Stufen der Startgebühr, und wann zuletzt.
+// Liest bezahlte Checkout Sessions der Stripe Payment Links (Stufen + eingelöste
+// Gutscheine), ohne die Ausnahmen aus keinStartplatz (startgebuehr.js). Braucht
 // STRIPE_SECRET_KEY (ein Restricted Key mit Lesezugriff auf Checkout Sessions
 // reicht). Den Server verlassen nur Anzahl und Zeitpunkt, nie Käuferdaten.
-import { stufen } from "~/startgebuehr.js";
+import { stufen, gutscheinLinks, keinStartplatz } from "~/startgebuehr.js";
 
 type Session = { id: string; created: number; payment_status: string };
 
@@ -27,6 +28,7 @@ async function bezahlt(key: string, paymentLink: string, signal?: AbortSignal) {
 
     for (const session of page.data) {
       if (session.payment_status !== "paid") continue;
+      if (keinStartplatz.includes(session.id)) continue;
       count++;
       last = Math.max(last, session.created);
     }
@@ -42,7 +44,7 @@ export async function verkaufteTickets(signal?: AbortSignal) {
     throw createError({ statusCode: 503, message: "Stripe not configured" });
   }
 
-  const links = stufen.flatMap((s) => s.paymentLinks);
+  const links = [...stufen.flatMap((s) => s.paymentLinks), ...gutscheinLinks];
   const zahlen = await Promise.all(links.map((l) => bezahlt(key, l, signal)));
   const count = zahlen.reduce((a, z) => a + z.count, 0);
   const last = Math.max(0, ...zahlen.map((z) => z.last));
