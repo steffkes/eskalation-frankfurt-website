@@ -28,39 +28,41 @@ useSeoMeta({
         <li>
           <span class="zeit">08:30&thinsp;–&thinsp;09:30</span>
           <span>
-            <strong>Ausgabe der Startnummern.</strong> Vor dem Start schauen
-            wir uns deine Ausrüstung an.
+            <strong class="is-block">Ausgabe der Startnummern</strong>
+            Vor dem Start schauen wir uns deine Ausrüstung an.
           </span>
         </li>
         <li>
           <span class="zeit">10:00&thinsp;–&thinsp;11:00</span>
           <span>
-            <strong>Kalibrierung (1. Durchgang).</strong> Alle laufen die
-            stehende Treppe hoch. Deine Zeit legt deinen Startplatz in der
-            Abnahme fest.
+            <strong class="is-block">Kalibrierung (1.&nbsp;Durchgang)</strong>
+            Alle laufen die stehende Treppe hoch. Deine Zeit legt deinen
+            Startplatz in der Abnahme fest.
           </span>
         </li>
         <li>
           <span class="zeit">11:00&thinsp;–&thinsp;14:00</span>
           <span>
-            <strong>Abnahme (2. Durchgang).</strong> Die Treppe fährt dir
-            entgegen. Die Schnellsten der Kalibrierung starten zuerst, Frauen
-            und Männer im Wechsel. Jede:r läuft allein, niemand gegeneinander.
+            <strong class="is-block">Abnahme (2.&nbsp;Durchgang)</strong>
+            Die Treppe fährt dir entgegen. Die Schnellsten der Kalibrierung
+            starten zuerst, Frauen und Männer im Wechsel. Jede:r läuft allein,
+            niemand gegeneinander.
           </span>
         </li>
         <li>
           <span class="zeit">14:00</span>
           <span>
-            <strong>Feierabend.</strong> Danach startet niemand mehr zur
-            Abnahme – auch wenn noch nicht alle dran waren.
+            <strong class="is-block">Feierabend</strong>
+            Danach startet niemand mehr zur Abnahme – auch wenn noch nicht alle
+            dran waren.
           </span>
         </li>
         <li>
           <span class="zeit">14:30</span>
-          <span
-            ><strong>Siegerehrung.</strong> Platz 1 bis 3 der Abnahme, jeweils
-            bei Frauen und Männern.</span
-          >
+          <span>
+            <strong class="is-block">Siegerehrung</strong>
+            Platz 1 bis 3 der Abnahme, jeweils bei Frauen und Männern.
+          </span>
         </li>
       </ul>
 
