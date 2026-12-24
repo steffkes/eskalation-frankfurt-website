@@ -26,14 +26,14 @@ useSeoMeta({
 
       <ul class="ablauf-liste mb-6">
         <li>
-          <span class="zeit">08:30–09:30</span>
+          <span class="zeit">08:30&thinsp;–&thinsp;09:30</span>
           <span>
             <strong>Ausgabe der Startnummern.</strong> Vor dem Start schauen
             wir uns deine Ausrüstung an.
           </span>
         </li>
         <li>
-          <span class="zeit">10:00–11:00</span>
+          <span class="zeit">10:00&thinsp;–&thinsp;11:00</span>
           <span>
             <strong>Kalibrierung (1. Durchgang).</strong> Alle laufen die
             stehende Treppe hoch. Deine Zeit legt deinen Startplatz in der
@@ -41,7 +41,7 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">11:00–14:00</span>
+          <span class="zeit">11:00&thinsp;–&thinsp;14:00</span>
           <span>
             <strong>Abnahme (2. Durchgang).</strong> Die Treppe fährt dir
             entgegen. Die Schnellsten der Kalibrierung starten zuerst, Frauen

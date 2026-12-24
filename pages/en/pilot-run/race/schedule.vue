@@ -28,14 +28,14 @@ useSeoMeta({
 
       <ul class="ablauf-liste mb-6">
         <li>
-          <span class="zeit">08:30–09:30</span>
+          <span class="zeit">08:30&thinsp;–&thinsp;09:30</span>
           <span>
             <strong>Bib pick-up.</strong> Before the start, we take a look at
             your gear.
           </span>
         </li>
         <li>
-          <span class="zeit">10:00–11:00</span>
+          <span class="zeit">10:00&thinsp;–&thinsp;11:00</span>
           <span>
             <strong>Calibration (round 1).</strong> Everyone runs up the
             escalator while it stands still. Your time sets your start position
@@ -43,7 +43,7 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">11:00–14:00</span>
+          <span class="zeit">11:00&thinsp;–&thinsp;14:00</span>
           <span>
             <strong>Acceptance Run (round 2).</strong> The escalator comes at
             you. The fastest from the Calibration start first, women and men
