@@ -13,6 +13,7 @@
      belegt = null heißt: Zahl noch nicht geladen. Linie und „Plätze frei“ stehen trotzdem
      schon da (unsichtbar), sonst springt die Leiste, wenn die Zeile umbricht.
      Farbe der Linie und der Zahl: --akzent-text des Projekts, sonst Bulmas Primärfarbe.
+     Am Desktop ist die Linie weiß, dort liegt sie auf dem Bild.
      Den Button färbt das Projekt über die Klasse .cta, ohne sie ist er is-primary.
  -->
 <script setup>
@@ -72,7 +73,7 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
         class="frei"
         :style="{ visibility: frei === null ? 'hidden' : 'visible' }"
       >
-        <strong>{{ frei ?? plaetze }}</strong>
+        <strong>{{ frei ?? plaetze }}</strong>/{{ plaetze }}
         {{ englisch ? "spots left" : "Plätze frei" }}
       </span>
     </p>
@@ -116,6 +117,10 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
     position: absolute;
     z-index: 20;
     padding-bottom: 0.75rem;
+  }
+  /* belegter Teil weiß, die Linie liegt hier auf dem Bild */
+  .spur .belegt {
+    background: #fff;
   }
 }
 .spur {
