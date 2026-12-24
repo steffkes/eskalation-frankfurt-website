@@ -28,14 +28,14 @@ useSeoMeta({
 
       <ul class="ablauf-liste mb-6">
         <li>
-          <span class="zeit">08:30&thinsp;–&thinsp;09:30</span>
+          <span class="zeit has-text-right">08:30&thinsp;–&thinsp;09:30</span>
           <span>
             <strong class="is-block">Bib pick-up</strong>
             Before the start, we take a look at your gear.
           </span>
         </li>
         <li>
-          <span class="zeit">10:00&thinsp;–&thinsp;11:00</span>
+          <span class="zeit has-text-right">10:00&thinsp;–&thinsp;10:45</span>
           <span>
             <strong class="is-block">Calibration (round&nbsp;1)</strong>
             Everyone runs up the escalator while it stands still. Your time sets
@@ -43,7 +43,7 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">11:00&thinsp;–&thinsp;14:00</span>
+          <span class="zeit has-text-right">11:00&thinsp;–&thinsp;13:45</span>
           <span>
             <strong class="is-block">Acceptance Run (round&nbsp;2)</strong>
             The escalator comes at you. The fastest from the Calibration start
@@ -52,15 +52,15 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">14:00</span>
+          <span class="zeit has-text-right">14:00</span>
           <span>
             <strong class="is-block">Shutdown</strong>
-            After that, nobody starts the Acceptance Run – even if not everyone
-            has had their turn.
+            The last slot ends at 13:45. After that, nobody starts the
+            Acceptance Run – even if not everyone has had their turn.
           </span>
         </li>
         <li>
-          <span class="zeit">14:30</span>
+          <span class="zeit has-text-right">14:30</span>
           <span>
             <strong class="is-block">Award ceremony</strong>
             Places 1 to 3 of the Acceptance Run, each for women and men.

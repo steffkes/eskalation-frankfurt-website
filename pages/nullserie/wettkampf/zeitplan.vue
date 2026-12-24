@@ -26,14 +26,14 @@ useSeoMeta({
 
       <ul class="ablauf-liste mb-6">
         <li>
-          <span class="zeit">08:30&thinsp;–&thinsp;09:30</span>
+          <span class="zeit has-text-right">08:30&thinsp;–&thinsp;09:30</span>
           <span>
             <strong class="is-block">Ausgabe der Startnummern</strong>
             Vor dem Start schauen wir uns deine Ausrüstung an.
           </span>
         </li>
         <li>
-          <span class="zeit">10:00&thinsp;–&thinsp;11:00</span>
+          <span class="zeit has-text-right">10:00&thinsp;–&thinsp;10:45</span>
           <span>
             <strong class="is-block">Kalibrierung (1.&nbsp;Durchgang)</strong>
             Alle laufen die stehende Treppe hoch. Deine Zeit legt deinen
@@ -41,7 +41,7 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">11:00&thinsp;–&thinsp;14:00</span>
+          <span class="zeit has-text-right">11:00&thinsp;–&thinsp;13:45</span>
           <span>
             <strong class="is-block">Abnahme (2.&nbsp;Durchgang)</strong>
             Die Treppe fährt dir entgegen. Die Schnellsten der Kalibrierung
@@ -50,15 +50,15 @@ useSeoMeta({
           </span>
         </li>
         <li>
-          <span class="zeit">14:00</span>
+          <span class="zeit has-text-right">14:00</span>
           <span>
             <strong class="is-block">Feierabend</strong>
-            Danach startet niemand mehr zur Abnahme – auch wenn noch nicht alle
-            dran waren.
+            Der letzte Takt endet um 13:45. Danach startet niemand mehr zur
+            Abnahme – auch wenn noch nicht alle dran waren.
           </span>
         </li>
         <li>
-          <span class="zeit">14:30</span>
+          <span class="zeit has-text-right">14:30</span>
           <span>
             <strong class="is-block">Siegerehrung</strong>
             Platz 1 bis 3 der Abnahme, jeweils bei Frauen und Männern.
