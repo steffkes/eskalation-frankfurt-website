@@ -35,16 +35,17 @@ useSeoMeta({
         <li>
           <span class="zeit">10:00–11:00</span>
           <span>
-            <strong>1. Kalibrierung.</strong> Alle laufen die stehende Treppe
-            hoch. Deine Zeit legt deinen Startplatz in der Abnahme fest.
+            <strong>Kalibrierung (1. Durchgang).</strong> Alle laufen die
+            stehende Treppe hoch. Deine Zeit legt deinen Startplatz in der
+            Abnahme fest.
           </span>
         </li>
         <li>
           <span class="zeit">11:00–14:00</span>
           <span>
-            <strong>2. Abnahme.</strong> Die Treppe fährt dir entgegen. Die
-            Schnellsten der Kalibrierung starten zuerst, Frauen und Männer im
-            Wechsel. Jede:r läuft allein, niemand gegeneinander.
+            <strong>Abnahme (2. Durchgang).</strong> Die Treppe fährt dir
+            entgegen. Die Schnellsten der Kalibrierung starten zuerst, Frauen
+            und Männer im Wechsel. Jede:r läuft allein, niemand gegeneinander.
           </span>
         </li>
         <li>
@@ -146,6 +147,7 @@ useSeoMeta({
 .zeit {
   font-weight: 800;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   color: #8c6a22;
 }
 

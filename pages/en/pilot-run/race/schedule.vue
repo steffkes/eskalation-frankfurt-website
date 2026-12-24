@@ -37,17 +37,17 @@ useSeoMeta({
         <li>
           <span class="zeit">10:00–11:00</span>
           <span>
-            <strong>1. Calibration.</strong> Everyone runs up the escalator
-            while it stands still. Your time sets your start position in the
-            Acceptance Run.
+            <strong>Calibration (round 1).</strong> Everyone runs up the
+            escalator while it stands still. Your time sets your start position
+            in the Acceptance Run.
           </span>
         </li>
         <li>
           <span class="zeit">11:00–14:00</span>
           <span>
-            <strong>2. Acceptance Run.</strong> The escalator comes at you. The
-            fastest from the Calibration start first, women and men taking
-            turns. Everyone runs alone, nobody against each other.
+            <strong>Acceptance Run (round 2).</strong> The escalator comes at
+            you. The fastest from the Calibration start first, women and men
+            taking turns. Everyone runs alone, nobody against each other.
           </span>
         </li>
         <li>
@@ -149,6 +149,7 @@ useSeoMeta({
 .zeit {
   font-weight: 800;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   color: #8c6a22;
 }
 
