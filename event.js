@@ -3,6 +3,7 @@ import { stufen } from "./startgebuehr.js";
 // Startgebühr-Stufen als schema.org-Offers (Preise/Fristen nur in startgebuehr.js)
 const offers = stufen.map((stufe, i) => {
   const vorher = stufen[i - 1]?.bis;
+  const ab = stufe.ab ?? (vorher && new Date(Date.parse(vorher) + 86400000).toISOString().slice(0, 10));
   return {
     "@type": "Offer",
     name: stufe.label,
@@ -10,8 +11,8 @@ const offers = stufen.map((stufe, i) => {
     priceCurrency: "EUR",
     url: "https://nullserie.eskalation-frankfurt.de/wettkampf/tickets",
     availability: stufe.ausverkauft ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-    // ab dem Tag nach dem Ende der vorigen Stufe, bis einschließlich `bis`
-    ...(vorher && { validFrom: new Date(Date.parse(vorher) + 86400000).toISOString().slice(0, 10) }),
+    // ab `ab` bzw. dem Tag nach dem Ende der vorigen Stufe, bis einschließlich `bis`
+    ...(ab && { validFrom: ab }),
     ...(stufe.bis && { validThrough: stufe.bis }),
   };
 });

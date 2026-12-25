@@ -3,6 +3,7 @@
 // und Verkaufszahl (/api/tickets, dazu Gutschein-Links und Ausnahmen unten).
 // Die Links zum Bezahlen selbst stehen nur serverseitig in server/middleware/anmeldung.ts.
 // bis = letzter Tag der Stufe (einschließlich), Europe/Berlin.
+// ab = erster Tag (Verkaufsstart laut Stripe), wo die vorige Stufe kein `bis` hat; sonst gilt der Tag danach.
 // labelEn/textEn: dasselbe auf den englischen Seiten (/en/…).
 export const stufen = [
   {
@@ -13,6 +14,7 @@ export const stufen = [
     labelEn: "Cold Start",
     textEn: "sold out",
     ausverkauft: true,
+    ab: "2026-11-18",
     paymentLinks: [
       "plink_1Ud5ciCygSthEvGEn2WmNpPO", // 30 €, bis Nov 2026
       "plink_1Uh6oXCygSthEvGEMwvmCN0q", // 35 €
@@ -25,6 +27,7 @@ export const stufen = [
     text: "bis 24.12.",
     labelEn: "Ramp-up",
     textEn: "until 24 Dec",
+    ab: "2026-12-11",
     bis: "2026-12-24",
     paymentLinks: ["plink_1UlVquCygSthEvGEDjqfwIxW"],
   },
