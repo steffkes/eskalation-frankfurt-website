@@ -112,7 +112,7 @@ const wettkaempfe = [
 .wettkaempfe {
   list-style: none;
   margin-left: 0;
-  border-left: 3px solid #dab15e;
+  border-left: 3px solid var(--akzent);
   padding-left: 1rem;
 }
 

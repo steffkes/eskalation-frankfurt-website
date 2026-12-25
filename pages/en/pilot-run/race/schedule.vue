@@ -132,8 +132,8 @@ useSeoMeta({
 
 <style scoped>
 .ablauf-liste {
-  border-top: 3px solid #dab15e;
-  border-bottom: 3px solid #dab15e;
+  border-top: 3px solid var(--akzent);
+  border-bottom: 3px solid var(--akzent);
 }
 
 .ablauf-liste li {
@@ -152,12 +152,12 @@ useSeoMeta({
   font-weight: 800;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: #8c6a22;
+  color: var(--akzent-text);
 }
 
 @media (prefers-color-scheme: dark) {
   .zeit {
-    color: #dab15e;
+    color: var(--akzent);
   }
 }
 

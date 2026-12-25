@@ -4,10 +4,18 @@
 // die Nullserie unter eigener Subdomain mit Navigation, Hinweis und Anmelde-Button.
 import { istNullserie, navigation as nullserieNavigation } from "~/nullserie.js";
 import { stufen, aktiveStufe, restTage, STARTPLAETZE } from "~/startgebuehr.js";
+import { headerBilder, heuteInBerlin, bildDesTages } from "~/headerBilder.js";
 const { event, subline } = await useEvent();
 
 const route = useRoute();
 const englisch = useEnglisch();
+
+// Seitenstil „Nachtschicht“ (assets/css/nacht.css); hell/dunkel nach Browser-Einstellung
+useHead({ htmlAttrs: { class: "nacht" } });
+
+// Header-Bild des Tages; Tag einmal auf dem Server bestimmt, damit der Browser dasselbe zeigt
+const tag = useState("header-tag", heuteInBerlin);
+const hero = computed(() => headerBilder[bildDesTages(tag.value)]);
 const requestUrl = useRequestURL();
 const aufNullserie = istNullserie(requestUrl.host);
 
@@ -41,6 +49,7 @@ const zeigeHinweis = computed(
 <template>
   <CompetitionsLayout
     :event="event"
+    :hero="hero"
     :subline="subline"
     :origin="aufNullserie ? requestUrl.origin : undefined"
     :navigation="navigation"
@@ -90,7 +99,12 @@ const zeigeHinweis = computed(
 </template>
 
 <style>
-/* Bulma primary = Eskalation-Gold #dab15e (Bulma lädt der Layer vorher global) */
+/* Akzentfarbe (Eskalation-Gold var(--akzent)): einzige Stelle, an der sie festgelegt wird.
+   Regel (Stefan, 25.12.2026): alle Gold-Töne leiten sich hieraus ab, keine festen Werte in
+   Seiten oder Komponenten. --akzent = die Farbe, --akzent-text = Schrift in der Akzentfarbe
+   (auf hellem Grund dunkler), --akzent-hover = Button beim Drüberfahren, Transparenzen per
+   hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-l) / 0.12).
+   (Bulma lädt der Layer vorher global) */
 :root {
   --bulma-primary-h: 40deg;
   --bulma-primary-s: 63%;
@@ -100,14 +114,16 @@ const zeigeHinweis = computed(
   --bulma-danger-s: 80%;
   --bulma-danger-l: 44%;
   --bulma-danger-invert-l: 100%;
-  /* Gold für Text auf hellem Grund (Sprachwechsel, Links) */
-  --akzent-text: #8c6a22;
+  --akzent: hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-l));
+  --akzent-hover: hsl(var(--bulma-primary-h) var(--bulma-primary-s) calc(var(--bulma-primary-l) - 9%));
+  /* Gold für Text auf hellem Grund (Sprachwechsel, Links): gleicher Farbton, dunkler */
+  --akzent-text: hsl(var(--bulma-primary-h) var(--bulma-primary-s) 34%);
   /* Links: Farbton aus dem Layer (= primary), Text etwas dunkler wie --akzent-text */
   --bulma-link-on-scheme-l: 34%;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --akzent-text: #dab15e;
+    --akzent-text: var(--akzent);
     --bulma-link-on-scheme-l: 61%;
   }
 }
@@ -117,17 +133,17 @@ const zeigeHinweis = computed(
   color: var(--akzent-text);
 }
 .cta {
-  background: #dab15e;
-  border-color: #dab15e;
+  background: var(--akzent);
+  border-color: var(--akzent);
   color: #09090b;
 }
 .cta:hover {
-  background: #c99c3f;
-  border-color: #c99c3f;
+  background: var(--akzent-hover);
+  border-color: var(--akzent-hover);
   color: #09090b;
 }
 .einladung-hinweis {
-  background: rgba(218, 177, 94, 0.12);
-  border-left: 3px solid #dab15e;
+  background: hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-l) / 0.12);
+  border-left: 3px solid var(--akzent);
 }
 </style>

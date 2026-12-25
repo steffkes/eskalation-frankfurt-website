@@ -18,6 +18,8 @@ export default defineNuxtConfig({
       // für alle taugen (dann zurück auf main)
       [["github:steffkes/competitions-layer#competitions-template", { install: true }]],
   modules: ["@nuxtjs/plausible"],
+  // Seitenstil „Nachtschicht“ (Klasse .nacht setzt layouts/default.vue)
+  css: ["~/assets/css/nacht.css"],
   // Domain setzt plugins/plausible-domain.client.js aus dem Hostnamen
   plausible: {},
 });

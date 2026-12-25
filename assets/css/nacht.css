@@ -1,0 +1,233 @@
+/* Seitenstil „Nachtschicht“ (Stefan, 25.12.2026): dunkler Grund, dunklere Karten, Gold,
+   Barlow / Barlow Condensed. Gilt über die Klasse .nacht am <html> (layouts/default.vue).
+   Hell oder dunkel folgt wie bisher der Browser-Einstellung (prefers-color-scheme):
+   alle Farben stehen als Variablen in html.nacht, die helle Fassung überschreibt sie unten.
+   Schriften liegen in public/fonts (Google Fonts, OFL). */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(/fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600 700;font-display:swap;src:url(/fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(/fonts/barlow-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600 700;font-display:swap;src:url(/fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800 900;font-display:swap;src:url(/fonts/barlow-condensed-800.woff2) format("woff2")}
+
+/* Bulmas Größen-Helfer (.is-size-4 …) stehen mit !important in der Ebene „bulma“ und
+   lassen sich von außerhalb nicht überstimmen; deshalb diese Größen in derselben Ebene,
+   wo die genauere Regel gewinnt. */
+@layer bulma {
+  .nacht .content p.is-size-4.has-text-weight-bold { font-size: clamp(2.5rem, 11vw, 3.4rem) !important; }
+  .nacht .content p.is-size-5.has-text-weight-bold { font-size: 2rem !important; }
+  /* Seitentitel der Unterseiten (PageIntro: h2.is-size-4) wie die Überschrift der Startseite, etwas kleiner */
+  .nacht h2.is-size-4.has-text-weight-bold { font-size: clamp(2.2rem, 9vw, 2.8rem) !important; }
+}
+
+html.nacht {
+  /* Stefan 25.12.: Grund und Karten getauscht (Grund heller, Karten dunkel) */
+  --bg: #1f2229;
+  --card: #14161b;
+  --card-2: #191b20;
+  /* Gold aus der zentralen Akzentfarbe (layouts/default.vue) */
+  --gold: var(--akzent);
+  --gold-text: var(--akzent-text);
+  --text: #c9ccd3;
+  --text-mittel: #e4e6ea;
+  --text-stark: #f4f5f7;
+  --text-schwach: #8e929c;
+  --rahmen: #2f333c;
+  --rahmen-feld: #353a44;
+  --liste: #0b0c0f;
+  --auf-gold: #14161b;
+  --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --bulma-scheme-main: var(--bg);
+  --bulma-scheme-main-bis: var(--card);
+  --bulma-scheme-main-ter: var(--card-2);
+  --bulma-body-background-color: var(--bg);
+  --bulma-text: var(--text);
+  --bulma-text-strong: var(--text-stark);
+  --bulma-text-weak: var(--text-schwach);
+  --bulma-border: var(--rahmen);
+  --bulma-border-weak: #2a2d35;
+  --bulma-family-primary: "Barlow", system-ui, sans-serif;
+  --bulma-radius: 12px;
+  --bulma-radius-large: 16px;
+  background: var(--bg);
+  color-scheme: dark;
+}
+/* helle Fassung: heller warmgrauer Grund, weiße Karten mit Rahmen, Gold als Text dunkler */
+@media (prefers-color-scheme: light) {
+  html.nacht {
+    --bg: #f2f1ee;
+    --card: #ffffff;
+    /* etwas dunkler als der Grund, sonst verschwinden Etiketten wie „Volllast“ (wirkt wie deaktiviert) */
+    --card-2: #e5e2db;
+    --text: #3b3f47;
+    --text-mittel: #2a2d33;
+    --text-stark: #16181d;
+    --text-schwach: #6b707a;
+    --rahmen: #dedbd5;
+    --rahmen-feld: #cfccc5;
+    --liste: #e4e2dd;
+    --bulma-border-weak: #e6e3de;
+    color-scheme: light;
+  }
+}
+.nacht body { font-family: "Barlow", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+/* Hero: Foto des Tages (layouts/default.vue), mobil 40 % hoch wie bisher, weich in den Grund */
+.nacht .hero-image.is-hidden-desktop { min-height: 0 !important; height: 40svh; }
+.nacht .hero-image {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 12%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 12%);
+}
+/* Desktop: Bild ohne Verlauf zur Inhaltsspalte (Stefan, 25.12.2026) */
+@media (min-width: 1024px) {
+  .nacht .hero-image { -webkit-mask-image: none; mask-image: none; }
+}
+
+.nacht .hero-image::after {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, rgb(20 22 27 / 0.55) 30%, rgb(20 22 27 / 0.1) 60%, rgb(20 22 27 / 0.45) 100%) !important;
+  pointer-events: none;
+  z-index: 1;
+}
+/* hell, mobil: das weiße Logo steht unten auf dem Bild, deshalb dort dunkel statt in den hellen Grund blenden */
+@media (prefers-color-scheme: light) and (max-width: 1023px) {
+  .nacht .hero-image { -webkit-mask-image: none; mask-image: none; }
+  .nacht .hero-image::after { background: linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.15) 45%, rgb(0 0 0 / 0.3) 100%) !important; }
+}
+@media (min-width: 1024px) {
+  /* nur oben leicht abgedunkelt, damit Logo und Datum stehen */
+  .nacht .hero-image::after { background: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent 240px) !important; }
+}
+/* Datum wie bisher (rechtsbündig, ohne Kasten, weiß); Wochentag klein darüber */
+.nacht .hero-datum-zeile { letter-spacing: 0.06em; }
+
+/* Navigation */
+.nacht .nav-section,
+.nacht .navbar,
+.nacht .navbar-menu { background: var(--bg) !important; }
+.nacht .navbar-item { font: 700 1rem var(--cond); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-stark); }
+/* Hauptleiste: beim Drüberfahren kein (bläulich-)grauer Kasten von Bulma, sondern der Strich der aktiven Seite, nur blasser */
+.nacht .navbar-start > a.navbar-item:hover,
+.nacht .navbar-start > .navbar-item.has-dropdown:hover > .navbar-link,
+.nacht .navbar-start > .navbar-item.has-dropdown.is-active > .navbar-link,
+.nacht .navbar-start > .navbar-item.has-dropdown:hover { background: transparent !important; color: var(--text-stark) !important; }
+.nacht .navbar-start > a.navbar-item:not(.is-selected):hover,
+.nacht .navbar-start > .navbar-item.has-dropdown:not(.is-current):hover > .navbar-link { box-shadow: inset 0 -3px 0 hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-l) / 0.45); }
+/* Unternavigation (Dropdown): Grund wie der Body, erst beim Drüberfahren und aktiv abgesetzt */
+.nacht .navbar-dropdown .navbar-item { background: var(--bg) !important; }
+.nacht .navbar-dropdown .navbar-item:hover,
+.nacht .navbar-dropdown .navbar-item:focus-visible,
+.nacht .navbar-dropdown .navbar-item.is-active,
+.nacht .navbar-dropdown .navbar-item.router-link-active { background: var(--card) !important; }
+
+/* Typografie */
+.nacht .title,
+.nacht .content h2,
+.nacht .content h3,
+.nacht .content p.is-size-4.has-text-weight-bold,
+.nacht .content p.is-size-5.has-text-weight-bold,
+.nacht h2.is-size-4.has-text-weight-bold {
+  font-family: var(--cond) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  line-height: 0.98 !important;
+  color: var(--text-stark) !important;
+}
+.nacht h2.title { font-size: 2.1rem; }
+.nacht h2.title::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: var(--gold);
+}
+.nacht .content p.is-size-5.has-text-weight-bold { color: var(--gold-text) !important; }
+.nacht .content p.is-size-5 { color: var(--text-mittel); }
+.nacht strong { color: var(--text-stark); }
+/* Links gold, aber nicht die Navigation: dort sind alle Einträge in Textfarbe, die aktive Seite unterstrichen */
+.nacht a:not(.button):not(.navbar-item):not(.navbar-link) { color: var(--gold-text); }
+.nacht .navbar-link { color: var(--text-stark); font: 700 1rem var(--cond); text-transform: uppercase; letter-spacing: 0.06em; }
+.nacht .navbar-link:not(.is-arrowless)::after { border-color: var(--gold) !important; }
+
+/* Faktenleiste wie bisher (Linie oben, zentriert), nur in der Schrift der Überschriften */
+.nacht .fakten-leiste .title { font-family: var(--cond) !important; font-weight: 800 !important; text-transform: none !important; color: var(--gold-text) !important; }
+
+/* Kästen als Karten */
+.nacht .hinweis,
+.nacht .einladung-hinweis,
+.nacht .notification {
+  background: var(--card) !important;
+  border: 1px solid var(--rahmen) !important;
+  border-left: 1px solid var(--rahmen) !important;
+  border-radius: 16px !important;
+  color: var(--text) !important;
+}
+.nacht .hinweis-titel {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 99px;
+  background: hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-l) / 0.15);
+  color: var(--gold-text) !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+}
+
+/* Buttons */
+.nacht .button.cta,
+.nacht .button.is-primary {
+  background: var(--gold) !important;
+  border: 0 !important;
+  color: var(--auf-gold) !important;
+  border-radius: 12px !important;
+  font: 700 1.2rem var(--cond) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.nacht .button.cta:hover { filter: brightness(1.08); }
+
+/* Fotos: runde Ecken */
+.nacht .has-radius-normal,
+.nacht figure img { border-radius: 14px !important; }
+.nacht figcaption { color: var(--text-schwach) !important; }
+
+/* Zitate als Karte */
+.nacht .message { background: transparent !important; }
+.nacht .message-body {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  color: var(--text-stark) !important;
+  font: 600 1.25rem/1.35 "Barlow";
+}
+
+/* Formulare */
+.nacht .input,
+.nacht .textarea { background: var(--card); border-color: var(--rahmen-feld); color: var(--text-stark); border-radius: 12px; }
+
+/* Anmelde-Leiste */
+.nacht .anmelde-leiste { background: var(--bg) !important; }
+/* wie bestehend: Streifen in Hintergrundfarbe über der Linie, freier Teil der Linie grau */
+.nacht .anmelde-leiste::before { background: var(--bg) !important; }
+@media (max-width: 1023px) { .nacht .anmelde-leiste .spur { background: var(--rahmen-feld) !important; } }
+.nacht .anmelde-leiste .belegt { background: var(--gold) !important; }
+.nacht .anmelde-leiste .frei strong { color: var(--gold-text) !important; }
+/* Desktop: Grund wie der Body (nicht durchsichtig), die Linie liegt direkt darüber auf dem Bild,
+   ihr freier Teil durchsichtig (wie bisher) */
+@media (min-width: 1024px) {
+  .nacht .anmelde-leiste { background: var(--bg) !important; backdrop-filter: none; }
+  .nacht .anmelde-leiste .spur { background: transparent !important; }
+}
+
+/* Footer, Liste */
+.nacht .footer,
+.nacht .kontakt-footer { background: var(--bg) !important; }
+
+.nacht .message-body .mt-2 { font: 500 0.9rem "Barlow"; color: var(--text-schwach); }
+
+
+/* Veranstaltungsliste ganz unten (CompetitionsListe, sonst grau): schwarz, hebt sich vom dunkelgrauen Rest ab */
+.nacht .footer:not(.kontakt-footer) { background: var(--liste) !important; }
+/* Partnerlogos: hell/dunkel regelt PartnerGrid selbst per prefers-color-scheme */

@@ -53,7 +53,7 @@ const zuletzt = computed(() => {
 
 <style scoped>
 .verkauft {
-  --gebucht: #8c6a22;
+  --gebucht: var(--akzent-text);
   color: var(--bulma-text);
 }
 
@@ -70,7 +70,7 @@ const zuletzt = computed(() => {
 
 @media (prefers-color-scheme: dark) {
   .verkauft {
-    --gebucht: #dab15e;
+    --gebucht: var(--akzent);
   }
 }
 </style>

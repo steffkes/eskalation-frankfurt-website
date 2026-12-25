@@ -85,7 +85,7 @@ const karte =
 <style scoped>
 .adresse {
   font-style: normal;
-  border-left: 3px solid #dab15e;
+  border-left: 3px solid var(--akzent);
   padding-left: 1rem;
   margin-bottom: 1.5rem;
 }

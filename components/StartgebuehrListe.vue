@@ -43,8 +43,8 @@ const gebuehren = computed(() =>
 
 <style scoped>
 .gebuehren {
-  border-top: 3px solid #dab15e;
-  border-bottom: 3px solid #dab15e;
+  border-top: 3px solid var(--akzent);
+  border-bottom: 3px solid var(--akzent);
 }
 
 .gebuehr-zeile {
@@ -94,7 +94,7 @@ const gebuehren = computed(() =>
   font-weight: 800;
   line-height: 1.1;
   font-size: clamp(1.3rem, 6vw, 1.75rem);
-  color: #8c6a22;
+  color: var(--akzent-text);
 }
 
 .gebuehr.abgelaufen .gebuehr-name,
@@ -103,11 +103,11 @@ const gebuehren = computed(() =>
 }
 
 .gebuehr.aktiv {
-  background: rgba(218, 177, 94, 0.12);
+  background: hsl(var(--bulma-primary-h) var(--bulma-primary-s) var(--bulma-primary-l) / 0.12);
 }
 
 .gebuehr.aktiv .fakt-label {
-  background: #dab15e;
+  background: var(--akzent);
   color: #09090b;
 }
 
@@ -118,7 +118,7 @@ const gebuehren = computed(() =>
 
 @media (prefers-color-scheme: dark) {
   .fakt-zahl {
-    color: #dab15e;
+    color: var(--akzent);
   }
 }
 </style>

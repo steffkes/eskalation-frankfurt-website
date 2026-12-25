@@ -222,14 +222,14 @@ useSeoMeta({
 
 <style scoped>
 .cta {
-  background: #dab15e;
-  border-color: #dab15e;
+  background: var(--akzent);
+  border-color: var(--akzent);
   color: #09090b;
   font-weight: 700;
 }
 
 .cta:hover {
-  background: #c99c3f;
+  background: var(--akzent-hover);
   color: #09090b;
 }
 
@@ -248,7 +248,7 @@ useSeoMeta({
 }
 
 .hinweis {
-  border: 3px solid #dab15e;
+  border: 3px solid var(--akzent);
   border-radius: 6px;
   padding: 1rem 1.25rem;
 }

@@ -62,7 +62,7 @@ useSeoMeta({
   letter-spacing: 0.05em;
   padding: 0.1em 0.5em;
   border-radius: 3px;
-  background: #dab15e;
+  background: var(--akzent);
   color: #09090b;
 }
 </style>

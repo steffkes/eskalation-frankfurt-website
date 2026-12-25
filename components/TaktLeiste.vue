@@ -143,10 +143,10 @@ const t = computed(() =>
 
 /* unsere Takte: Kalibrierung heller, Abnahme volles Gold */
 .kalibrierung {
-  background: #ecd6a8;
+  background: hsl(var(--bulma-primary-h) var(--bulma-primary-s) calc(var(--bulma-primary-l) + 18%));
 }
 .abnahme {
-  background: #dab15e;
+  background: var(--akzent);
 }
 /* Besucher: feine Schraffur, die Treppe gehört nicht uns */
 .besucher {
@@ -155,11 +155,11 @@ const t = computed(() =>
 
 
 .takt-leiste {
-  --gold-text: #8c6a22;
+  --gold-text: var(--akzent-text);
 }
 @media (prefers-color-scheme: dark) {
   .takt-leiste {
-    --gold-text: #dab15e;
+    --gold-text: var(--akzent);
   }
 }
 </style>
