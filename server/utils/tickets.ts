@@ -27,7 +27,10 @@ async function bezahlt(key: string, paymentLink: string, signal?: AbortSignal) {
     );
 
     for (const session of page.data) {
-      if (session.payment_status !== "paid") continue;
+      // Lastschrift (SEPA) bleibt einige Tage "unpaid", bis das Geld da ist. Der Platz
+      // ist trotzdem vergeben, sonst würde überbucht. Platzt eine Lastschrift, die
+      // Session-ID in keinStartplatz (startgebuehr.js) eintragen.
+      if (session.payment_status !== "paid" && session.payment_status !== "unpaid") continue;
       if (keinStartplatz.includes(session.id)) continue;
       count++;
       last = Math.max(last, session.created);
