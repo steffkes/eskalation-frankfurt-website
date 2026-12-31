@@ -1,7 +1,7 @@
 <!-- Anmelde-Leiste: mobil/Tablet unten am Bildschirm, am Desktop unten in der Bild-Spalte
      (Slot hero-unten von CompetitionsLayout, klebt mit dem Bild und scrollt am Seitenende mit weg).
      Einzige Stelle mit Anmelde-Button. Ausgebucht: roter, nicht klickbarer Button an derselben
-     Stelle, ohne Frist, freie Plätze und Linie. Ob die Leiste überhaupt da ist (Stufe, Seite nach
+     Stelle, ohne Frist; die Linie ist voll, darunter „Alle 106 Startplätze belegt“. Ob die Leiste überhaupt da ist (Stufe, Seite nach
      der Anmeldung), entscheidet die Seite mit v-if.
 
      Kennt keine Preise, Fristen oder Tickets des Projekts, alles kommt als Prop. So kann sie
@@ -46,10 +46,10 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
 </script>
 
 <template>
-  <div class="anmelde-leiste" :class="{ 'ohne-spur': !mitPlaetzen || ausgebucht }">
+  <div class="anmelde-leiste" :class="{ 'ohne-spur': !mitPlaetzen }">
     <!-- freie Plätze als dünne Linie über der Leiste, der freie Teil ist durchsichtig -->
-    <div v-if="mitPlaetzen && !ausgebucht" class="spur">
-      <div class="belegt" :style="{ width: `${anteil * 100}%` }"></div>
+    <div v-if="mitPlaetzen" class="spur">
+      <div class="belegt" :style="{ width: `${ausgebucht ? 100 : anteil * 100}%` }"></div>
     </div>
     <span v-if="ausgebucht" class="button is-danger is-fullwidth has-text-weight-bold voll">
       {{ englisch ? "Sold out" : "Ausgebucht" }}
@@ -57,7 +57,17 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
     <a v-else :href="href" class="button is-primary is-fullwidth cta has-text-weight-bold">
       {{ englisch ? "Sign up" : "Anmelden" }}: {{ preis }}
     </a>
-    <p v-if="!ausgebucht" class="mt-1 is-flex is-justify-content-space-between zeile">
+    <p v-if="ausgebucht && mitPlaetzen" class="mt-1 zeile">
+      <span class="frei">
+        <template v-if="englisch">
+          <strong>All {{ plaetze }}</strong> spots taken
+        </template>
+        <template v-else>
+          <strong>Alle {{ plaetze }}</strong> Startplätze belegt
+        </template>
+      </span>
+    </p>
+    <p v-else-if="!ausgebucht" class="mt-1 is-flex is-justify-content-space-between zeile">
       <span v-if="restTage && naechsterPreis">
         <template v-if="englisch">
           <strong>{{ restTage === 1 ? "Today only" : `${restTage} days left` }}</strong
