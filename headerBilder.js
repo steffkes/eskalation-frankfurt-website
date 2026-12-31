@@ -1,15 +1,16 @@
 // Header-Bilder (Stefan, 25.12.2026): jeden Tag ein anderes, für alle gleich, nie zweimal
-// hintereinander dasselbe. Alle aus eskalation-frankfurt-bild-videomaterial.
+// hintereinander dasselbe. Alle aus eskalation-frankfurt-bild-videomaterial, nur Fotos in voller
+// Auflösung (Standbilder aus den WhatsApp-Videos sind zu unscharf, Stefan 31.12.2026); lange Seite 2000 px.
 // position: Bildausschnitt mobil (Hero quer, 40 % hoch) und am Desktop (hohe Bild-Spalte).
 // mobil geprüft bei echter Handy-Höhe (ca. 412 × 240 px Hero): Person oberhalb von Logo/Datum
 export const headerBilder = [
   { image: "/images/hero.jpg", position: { mobil: "50% 35%", desktop: "50% 0%" } }, // bisheriges Titelbild
-  { image: "/images/header/moritz-oben.jpg", position: { mobil: "50% 36%", desktop: "50% 55%" } }, // Video 10.07.02: Moritz sitzt oben
-  { image: "/images/header/maskottchen.jpg", position: { mobil: "50% 40%", desktop: "50% 55%" } }, // 10.00.48 (1), oben beschnitten: nur eine Person
+  { image: "/images/header/maskottchen.jpg", position: { mobil: "50% 30%", desktop: "50% 55%" } }, // 10.00.48 (1), oben beschnitten: nur eine Person
   { image: "/images/header/oben-angekommen.jpg", position: { mobil: "50% 45%", desktop: "50% 55%" } }, // 10.18.10
-  { image: "/images/header/gelb-stehende-treppe.jpg", position: { mobil: "50% 20%", desktop: "50% 55%" } }, // Video 10.06.27
   { image: "/images/header/von-oben.jpg", position: { mobil: "50% 55%", desktop: "50% 55%" } }, // 10.18.09
-  { image: "/images/header/weihnachtsbaum.jpg", position: { mobil: "50% 15%", desktop: "50% 55%" } }, // Video 10.06.31
+  { image: "/images/header/aufstieg-fern.jpg", position: { mobil: "50% 70%", desktop: "50% 60%" } }, // 10.18.10 (1)
+  { image: "/images/header/maskottchen-mitte.jpg", position: { mobil: "50% 70%", desktop: "50% 55%" } }, // 10.00.48
+  { image: "/images/header/von-oben-weit.jpg", position: { mobil: "50% 60%", desktop: "50% 55%" } }, // 10.00.47
 ];
 
 // Tag als "2026-12-25" in deutscher Zeit (der Server läuft in UTC)
