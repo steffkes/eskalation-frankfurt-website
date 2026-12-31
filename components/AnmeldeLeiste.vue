@@ -57,7 +57,7 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
     <a v-else :href="href" class="button is-primary is-fullwidth cta has-text-weight-bold">
       {{ englisch ? "Sign up" : "Anmelden" }}: {{ preis }}
     </a>
-    <p v-if="ausgebucht && mitPlaetzen" class="mt-1 zeile">
+    <p v-if="ausgebucht && mitPlaetzen" class="mt-1 has-text-right zeile">
       <span class="frei">
         <template v-if="englisch">
           <strong>All {{ plaetze }}</strong> spots taken
