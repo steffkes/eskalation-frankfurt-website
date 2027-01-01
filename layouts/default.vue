@@ -3,7 +3,7 @@
 // (CompetitionsLayout). Hier steht nur, was Frankfurt anders macht:
 // die Nullserie unter eigener Subdomain mit Navigation, Hinweis und Anmelde-Button.
 import { istNullserie, navigation as nullserieNavigation } from "~/nullserie.js";
-import { stufen, aktiveStufe, restTage, STARTPLAETZE } from "~/startgebuehr.js";
+import { stufen, aktiveStufe, restTage, STARTPLAETZE, WARTELISTE } from "~/startgebuehr.js";
 import { headerBilder, heuteInBerlin, bildDesTages } from "~/headerBilder.js";
 const { event, subline } = await useEvent();
 
@@ -66,6 +66,7 @@ const zeigeHinweis = computed(
         :naechster-preis="stufen[aktiv + 1]?.preis"
         :rest-tage="restTage(aktiv)"
         :plaetze="STARTPLAETZE"
+        :warteliste="WARTELISTE"
         :belegt="tickets?.count ?? null"
         :ausgebucht="ausgebucht"
         :englisch="englisch"

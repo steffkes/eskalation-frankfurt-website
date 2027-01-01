@@ -68,6 +68,10 @@ export const keinStartplatz = [
 // Startplätze der Nullserie (Hausnummer vom MyZeil): danach ist ausgebucht
 export const STARTPLAETZE = 106;
 
+// Nachrücker auf der Warteliste, von Hand gepflegt (Namen stehen in Airtable).
+// Steht ausgebucht in der Anmelde-Leiste, 0 = keine Anzeige
+export const WARTELISTE = 2;
+
 // heutiges Datum in Frankfurt als YYYY-MM-DD (vergleichbar mit `bis`).
 // Welcher Tag es ist, bestimmt die Zeitzone; "sv-SE" liefert nur das
 // ISO-Format. Später: Temporal.Now.plainDateISO("Europe/Berlin").toString()
