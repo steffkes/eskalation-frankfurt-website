@@ -1,8 +1,13 @@
 <!-- Wartelisten-/Interessenformular, landet in Airtable.
      nullserie: Variante für Leute ohne bisherigen Wettkampf, markiert den Eintrag.
+     warteliste: Reserve, wenn ausgebucht (/teilnehmende/reserve), markiert warteliste und nullserie.
      Auf /en/… englisch (oder mit en erzwungen). -->
 <script setup>
-const { nullserie, en } = defineProps({ nullserie: Boolean, en: Boolean });
+const { nullserie, warteliste, en } = defineProps({
+  nullserie: Boolean,
+  warteliste: Boolean,
+  en: Boolean,
+});
 const englisch = useEnglisch();
 const t = computed(() =>
   en || englisch.value
@@ -21,6 +26,9 @@ const t = computed(() =>
       handy: "Mobile number",
       handyHinweis: "For WhatsApp",
       senden: "Let me know when it starts!",
+      reserveDanke: "Thanks, you're on the standby list.",
+      reserveDankeText: "If a spot opens up, we'll contact you via WhatsApp, in order.",
+      reserveSenden: "Join the standby list",
     }
   : {
       danke2Titel: "Danke =) Wir freuen uns, dass du dich freust!",
@@ -37,6 +45,9 @@ const t = computed(() =>
       handy: "Handynummer",
       handyHinweis: "Für WhatsApp",
       senden: "Sagt mir Bescheid, wenn's losgeht!",
+      reserveDanke: "Danke, du stehst auf der Reserveliste.",
+      reserveDankeText: "Wird ein Platz frei, melden wir uns der Reihe nach per WhatsApp.",
+      reserveSenden: "Als Reserve eintragen",
     },
 );
 
@@ -65,7 +76,8 @@ async function contactForm() {
         phone: phone.value,
         origin: origin.value,
         website: website.value,
-        ...(nullserie && { nullserie: true }),
+        ...((nullserie || warteliste) && { nullserie: true }),
+        ...(warteliste && { warteliste: true }),
       },
     });
     isSent.value = true;
@@ -78,7 +90,13 @@ async function contactForm() {
 </script>
 
 <template>
-  <div v-if="isSent && nullserie" class="notification is-success">
+  <div v-if="isSent && warteliste" class="notification is-success">
+    <p>
+      <strong>{{ t.reserveDanke }}</strong> {{ t.reserveDankeText }}
+    </p>
+  </div>
+
+  <div v-else-if="isSent && nullserie" class="notification is-success">
     <p>
       <strong>{{ t.dankeTitel }}</strong> {{ t.danke }}
     </p>
@@ -173,7 +191,7 @@ async function contactForm() {
               'is-loading': isLoading,
             }"
           >
-            {{ t.senden }}
+            {{ warteliste ? t.reserveSenden : t.senden }}
           </button>
         </div>
       </div>

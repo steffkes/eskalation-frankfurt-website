@@ -69,6 +69,7 @@ const zeigeHinweis = computed(
         :warteliste="WARTELISTE"
         :belegt="tickets?.count ?? null"
         :ausgebucht="ausgebucht"
+        :reserve-href="englisch ? '/en/participants/standby' : '/teilnehmende/reserve'"
         :englisch="englisch"
       />
     </template>

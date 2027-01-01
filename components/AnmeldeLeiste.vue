@@ -1,7 +1,8 @@
 <!-- Anmelde-Leiste: mobil/Tablet unten am Bildschirm, am Desktop unten in der Bild-Spalte
      (Slot hero-unten von CompetitionsLayout, klebt mit dem Bild und scrollt am Seitenende mit weg).
      Einzige Stelle mit Anmelde-Button. Ausgebucht: roter, nicht klickbarer Button an derselben
-     Stelle, ohne Frist; die Linie ist voll, darunter rechtsbündig „Alle 106 Startplätze belegt,
+     Stelle, ohne Frist (mit reserve-href klickbar: „Ausgebucht – Reserve werden“ führt zur
+     Reserve-Eintragung); die Linie ist voll, darunter rechtsbündig „Alle 106 Startplätze belegt,
      2 in Reserve“ (der Teil mit Reserve nur, wenn warteliste > 0). Ob die Leiste überhaupt da ist (Stufe, Seite nach
      der Anmeldung), entscheidet die Seite mit v-if.
 
@@ -33,6 +34,8 @@ const props = defineProps({
   // Anzahl Reserve (Warteliste), nur ausgebucht angezeigt, 0 = keine Anzeige
   warteliste: { type: Number, default: 0 },
   ausgebucht: Boolean,
+  // Ziel des Ausgebucht-Buttons (Eintragung als Reserve), null = nicht klickbar
+  reserveHref: { type: String, default: null },
   englisch: Boolean,
 });
 
@@ -54,7 +57,14 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
     <div v-if="mitPlaetzen" class="spur">
       <div class="belegt" :style="{ width: `${ausgebucht ? 100 : anteil * 100}%` }"></div>
     </div>
-    <span v-if="ausgebucht" class="button is-danger is-fullwidth has-text-weight-bold voll">
+    <a
+      v-if="ausgebucht && reserveHref"
+      :href="reserveHref"
+      class="button is-danger is-fullwidth has-text-weight-bold"
+    >
+      {{ englisch ? "Sold out – join standby" : "Ausgebucht – Reserve werden" }}
+    </a>
+    <span v-else-if="ausgebucht" class="button is-danger is-fullwidth has-text-weight-bold voll">
       {{ englisch ? "Sold out" : "Ausgebucht" }}
     </span>
     <a v-else :href="href" class="button is-primary is-fullwidth cta has-text-weight-bold">

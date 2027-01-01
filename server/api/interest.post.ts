@@ -10,6 +10,8 @@ const Schema = z.strictObject({
   origin: required,
   // set automatically by the form on /nullserie
   nullserie: z.boolean().optional(),
+  // set by the standby form on /teilnehmende/reserve (sold out)
+  warteliste: z.literal(true).optional(),
   // honeypot: hidden in the form, only bots fill it in
   website: z.string().optional(),
 });
@@ -36,7 +38,7 @@ export default defineEventHandler(async (event) => {
     return { status: 400, message: z.treeifyError(result.error) };
   }
 
-  const { website, nullserie, ...data } = result.data;
+  const { website, nullserie, warteliste, ...data } = result.data;
 
   // pretend it worked, so bots don't retry
   if (website) {
@@ -47,7 +49,12 @@ export default defineEventHandler(async (event) => {
     await new Airtable()
       .base("appNZZJx2wyLsROCg")
       .table("tblkn6qNqYB98nImM")
-      .create({ ...data, ...(nullserie && { nullserie }), url: pageUrl(event) });
+      .create({
+        ...data,
+        ...(nullserie && { nullserie }),
+        ...(warteliste && { warteliste }),
+        url: pageUrl(event),
+      });
 
     return setResponseStatus(event, 202);
   } catch (error) {
