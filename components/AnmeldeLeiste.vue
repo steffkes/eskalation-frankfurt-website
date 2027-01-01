@@ -1,7 +1,7 @@
 <!-- Anmelde-Leiste: mobil/Tablet unten am Bildschirm, am Desktop unten in der Bild-Spalte
      (Slot hero-unten von CompetitionsLayout, klebt mit dem Bild und scrollt am Seitenende mit weg).
      Einzige Stelle mit Anmelde-Button. Ausgebucht: roter, nicht klickbarer Button an derselben
-     Stelle, ohne Frist; die Linie ist voll, darunter „Alle 106 Startplätze belegt“, links daneben „+2 Nachrücker“,
+     Stelle, ohne Frist; die Linie ist voll, darunter „Alle 106 Startplätze belegt“, links daneben „2 Reserve“,
      wenn warteliste > 0. Ob die Leiste überhaupt da ist (Stufe, Seite nach
      der Anmeldung), entscheidet die Seite mit v-if.
 
@@ -30,7 +30,7 @@ const props = defineProps({
   plaetze: { type: Number, default: 0 },
   // davon vergeben, null = noch nicht geladen
   belegt: { type: Number, default: null },
-  // Anzahl Nachrücker, nur ausgebucht angezeigt, 0 = keine Anzeige
+  // Anzahl Reserve (Warteliste), nur ausgebucht angezeigt, 0 = keine Anzeige
   warteliste: { type: Number, default: 0 },
   ausgebucht: Boolean,
   englisch: Boolean,
@@ -62,7 +62,7 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
     </a>
     <p v-if="ausgebucht && mitPlaetzen" class="mt-1 is-flex is-justify-content-space-between zeile">
       <span v-if="warteliste > 0" class="frei">
-        <strong>+{{ warteliste }}</strong> {{ englisch ? "on waitlist" : "Nachrücker" }}
+        <strong>{{ warteliste }}</strong> {{ englisch ? "on standby" : "Reserve" }}
       </span>
       <span class="frei ml-auto">
         <template v-if="englisch">

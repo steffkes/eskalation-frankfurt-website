@@ -68,7 +68,7 @@ export const keinStartplatz = [
 // Startplätze der Nullserie (Hausnummer vom MyZeil): danach ist ausgebucht
 export const STARTPLAETZE = 106;
 
-// Nachrücker auf der Warteliste, von Hand gepflegt (Namen stehen in Airtable).
+// Reserve (Warteliste) für frei werdende Plätze, von Hand gepflegt (Namen stehen in Airtable).
 // Steht ausgebucht in der Anmelde-Leiste, 0 = keine Anzeige
 export const WARTELISTE = 2;
 
