@@ -1,8 +1,8 @@
 <!-- Anmelde-Leiste: mobil/Tablet unten am Bildschirm, am Desktop unten in der Bild-Spalte
      (Slot hero-unten von CompetitionsLayout, klebt mit dem Bild und scrollt am Seitenende mit weg).
      Einzige Stelle mit Anmelde-Button. Ausgebucht: roter, nicht klickbarer Button an derselben
-     Stelle, ohne Frist; die Linie ist voll, darunter „Alle 106 Startplätze belegt“, links daneben „2 Reserve“,
-     wenn warteliste > 0. Ob die Leiste überhaupt da ist (Stufe, Seite nach
+     Stelle, ohne Frist; die Linie ist voll, darunter rechtsbündig „Alle 106 Startplätze belegt,
+     2 in Reserve“ (der Teil mit Reserve nur, wenn warteliste > 0). Ob die Leiste überhaupt da ist (Stufe, Seite nach
      der Anmeldung), entscheidet die Seite mit v-if.
 
      Kennt keine Preise, Fristen oder Tickets des Projekts, alles kommt als Prop. So kann sie
@@ -60,16 +60,17 @@ useHead({ bodyAttrs: { class: "mit-anmelde-leiste" } });
     <a v-else :href="href" class="button is-primary is-fullwidth cta has-text-weight-bold">
       {{ englisch ? "Sign up" : "Anmelden" }}: {{ preis }}
     </a>
-    <p v-if="ausgebucht && mitPlaetzen" class="mt-1 is-flex is-justify-content-space-between zeile">
-      <span v-if="warteliste > 0" class="frei">
-        <strong>{{ warteliste }}</strong> {{ englisch ? "on standby" : "Reserve" }}
-      </span>
-      <span class="frei ml-auto">
+    <p v-if="ausgebucht && mitPlaetzen" class="mt-1 has-text-right zeile">
+      <span class="frei">
         <template v-if="englisch">
-          <strong>All {{ plaetze }}</strong> spots taken
+          <strong>All {{ plaetze }}</strong> spots taken<template v-if="warteliste > 0"
+            >, <strong>{{ warteliste }}</strong> on standby</template
+          >
         </template>
         <template v-else>
-          <strong>Alle {{ plaetze }}</strong> Startplätze belegt
+          <strong>Alle {{ plaetze }}</strong> Startplätze belegt<template v-if="warteliste > 0"
+            >, <strong>{{ warteliste }}</strong> in Reserve</template
+          >
         </template>
       </span>
     </p>
